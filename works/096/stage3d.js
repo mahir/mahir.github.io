@@ -258,7 +258,10 @@ world.sky = new THREE.Mesh(new THREE.SphereGeometry(200, 48, 24), new THREE.Shad
     void main(){ float y = vP.y; vec3 c = y > .08 ? mix(mid, top, smoothstep(.08, .6, y)) : mix(low, mid, smoothstep(-.05, .08, y));
       vec3 g = vP * 1500.; vec3 q = floor(g); float r = h(q + 3.); vec3 o = fract(g) - .5 - (vec3(h(q + 5.), h(q + 7.), h(q + 9.)) - .5) * .5;
       float s = step(.993, r) * stars * smoothstep(0., .15, y) * (.35 + .65 * h(q + 1.)) * smoothstep(.22, .05, length(o));
-      gl_FragColor = vec4(c + s, 1.); }`,
+      gl_FragColor = vec4(c + s, 1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
 }));
 scene.add(world.sky);
 
@@ -420,7 +423,7 @@ function build(A, pare, holes) {
     });
   }
   // moss and coral, scattered over the surfaces
-  const N = 900, rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+  const N = 1600, rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
   const growth = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: .95, vertexColors: false }), N);
   const m = new THREE.Matrix4(), col = new THREE.Color();
   const solids = items.filter(it => it.o);
@@ -428,10 +431,10 @@ function build(A, pare, holes) {
     // base pieces take the first share of the instances, so the growth can leave with the figure
     const pool = i < N * .55 ? solids.filter(x => x.base) : solids.filter(x => !x.base); const it = (pool.length ? pool : solids)[Math.floor(rnd() * (pool.length || solids.length))]; if (!it) break;
     const [px, py, pz] = surfacePoint(it.o.pc.type, it.o.h, it.o.w, pare, rnd);
-    const s = (.018 + .05 * Math.pow(rnd(), 2)) * (it.o.w > .5 ? 1.4 : 1);
-    m.compose(new THREE.Vector3(px + it.mesh.position.x, py + it.mesh.position.y, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, 0)), new THREE.Vector3(s, s * (.6 + rnd() * .8), s));
+    const s = (.009 + .032 * Math.pow(rnd(), 3)) * (it.o.w > .5 ? 1.4 : 1);
+    m.compose(new THREE.Vector3(px + it.mesh.position.x, py + it.mesh.position.y, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, 0)), new THREE.Vector3(s, s * (.35 + rnd() * .5), s));
     growth.setMatrixAt(i, m);
-    growth.setColorAt(i, rnd() < .72 ? col.setHSL(.22 + rnd() * .08, .35 + rnd() * .2, .26 + rnd() * .12) : col.setHSL(.02 + rnd() * .04, .55, .58 + rnd() * .1));
+    growth.setColorAt(i, rnd() < .78 ? col.setHSL(.2 + rnd() * .1, .28 + rnd() * .2, .2 + rnd() * .14) : col.setHSL(.03 + rnd() * .04, .45, .5 + rnd() * .12));
   }
   growth.castShadow = true; growth.count = 0; stackG.add(growth);
   // a person who can stand on the base, and the base turned over
@@ -448,6 +451,7 @@ function build(A, pare, holes) {
   const upside = new THREE.Mesh(new RoundedBoxGeometry(A.plinthW * 1.5, .8, A.plinthW * 1.5, 4, .02), upsideMat); upside.castShadow = true; stackG.add(upside);
   built = { sig, stackG, plinthH: A.plinthH, items, cages, growth, person, upside, plinthMat, pieceMats, figBase: A.pieces.filter(o => !o.fig).reduce((mm, o) => Math.max(mm, o.y + o.h), A.plinthH) };
 }
+const N_GROWTH = 1600;
 const KITMAT = { egg: 'marble', bird: 'bronze', cube: 'trav', cylinder: 'stone', cross: 'oak', zigzag: 'oak', disk: 'marble' };
 
 /* ---------- camera ---------- */
@@ -578,7 +582,7 @@ function frame(s, A, opts) {
     if (!it.base) { mat.opacity *= s.own; cm.opacity *= s.own; it.mesh.visible = it.mesh.visible && s.own > .01; }
   }
   // growth
-  const gN = Math.floor(clamp(s.alive) * 900 * (s.own > .5 ? 1 : .55)); built.growth.count = gN; built.growth.visible = gN > 0;
+  const gN = Math.floor(clamp(s.alive) * N_GROWTH * (s.own > .5 ? 1 : .55)); built.growth.count = gN; built.growth.visible = gN > 0;
   // the person, and the base turned over
   built.person.visible = s.person > .01; personMat.opacity = s.person * solidVis; built.person.position.set(0, built.figBase, 0);
   built.upside.visible = s.upside > .01; built.upside.position.set(0, built.figBase + .4, 0); built.upside.rotation.x = Math.PI;
