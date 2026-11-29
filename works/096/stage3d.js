@@ -139,7 +139,7 @@ const MAT = {
 const PAPER = C('#f3f0e8');
 
 const holeChunk = {
-  pars: 'uniform vec4 uHole[3]; uniform float uHoleN; uniform float uHoleW; varying vec3 vLocal;',
+  pars: 'uniform vec4 uHole[3]; uniform float uHoleN; uniform float uHoleW; uniform float uAO; uniform float uAOk; varying vec3 vLocal;',
   test: `
     for (int i = 0; i < 3; i++) {
       if (float(i) >= uHoleN) break;
@@ -155,13 +155,15 @@ function physical(kind) {
     clearcoat: m.clearcoat || 0, clearcoatRoughness: m.clearcoatRoughness || 0, sheen: m.sheen || 0, envMapIntensity: m.env,
   });
   mat.userData.kind = kind;
-  mat.userData.u = { uHole: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uHoleN: { value: 0 }, uHoleW: { value: 0 } };
+  mat.userData.u = { uHole: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uHoleN: { value: 0 }, uHoleW: { value: 0 }, uAO: { value: 0 }, uAOk: { value: 1 } };
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, mat.userData.u);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + holeChunk.pars)
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + holeChunk.test);
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + holeChunk.test)
+      // where a piece rests on another, its foot sits in its own shadow
+      .replace('#include <opaque_fragment>', 'outgoingLight *= mix(1. - uAO * uAOk, 1., smoothstep(0., .09, vLocal.y));\n#include <opaque_fragment>');
   };
   return mat;
 }
@@ -332,11 +334,11 @@ const pool = new THREE.SpotLight(C('#ffe9c8'), 0, 30, .42, 1, 1.4); scene.add(po
 
 // a soft contact shadow under the work, for weight where it meets the floor
 const blobTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(.5, 'rgba(0,0,0,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); })();
-world.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
-world.blob.rotation.x = -Math.PI / 2; world.blob.position.y = .003; scene.add(world.blob);
+world.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -20 }));
+world.blob.rotation.x = -Math.PI / 2; world.blob.position.y = .012; world.blob.renderOrder = 5; scene.add(world.blob);
 // the cut in the ground when the work sinks
-world.trench = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: C('#3d3428'), roughness: 1, transparent: true, opacity: 0, depthWrite: false }));
-world.trench.rotation.x = -Math.PI / 2; world.trench.position.y = .004; scene.add(world.trench);
+world.trench = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: C('#3d3428'), roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -20 }));
+world.trench.rotation.x = -Math.PI / 2; world.trench.position.y = .012; world.trench.renderOrder = 4; scene.add(world.trench);
 // a glow for when the material thins to light
 const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,240,205,1)'); gr.addColorStop(.25, 'rgba(255,226,170,.45)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 world.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
@@ -419,6 +421,7 @@ function build(A, pare, holes) {
       stackG.add(mesh);
       const cage = new THREE.LineSegments(cageGeometry(o.pc.type, o.h, o.w, pare), new THREE.LineBasicMaterial({ color: C('#2b2925'), transparent: true, opacity: 0, depthWrite: false }));
       cage.position.copy(mesh.position); stackG.add(cage); cages.push(cage);
+      mat.userData.u.uAO.value = o.y > .01 ? .38 : .2;
       items.push({ mesh, o, kind, base: !o.fig, cage });
     });
   }
@@ -470,12 +473,12 @@ function frame(s, A, opts) {
   const t = (performance.now() - start) / 1000;
   const ex = s.extent;
   const wRoom = clamp(1 - Math.max(0, ex - 1) / .9) * (1 - s.map);
-  const wLand = clamp(1 - Math.abs(ex - 2)) * (1 - s.map);
-  const wNet = clamp(ex - 3);
-  const wSpace = clamp((ex - 2.2) / .7) * (1 - s.map);
-  // orbit belongs to the way up (moves 13 to 16); coming back down from the network passes through without it
-  const upward = clamp(15.5 - (opts.pos ?? 0));
-  const wMoon = wSpace * (1 - wNet) * s.moon, wOrbit = wSpace * (1 - wNet) * (1 - s.moon) * upward * (1 - s.reef);
+  // orbit belongs to the way up (moves 13 to 16); coming back down from the network, the world goes straight to land
+  const upward = clamp(15.5 - (opts.pos ?? 0)), down = 1 - upward;
+  const wNet = lerp(clamp(ex - 3), clamp((ex - 2) / 2), down);
+  const wLand = lerp(clamp(1 - Math.abs(ex - 2)), ex > 2 ? 1 - wNet : clamp(1 - Math.abs(ex - 2)), down) * (1 - s.map);
+  const wSpace = clamp((ex - 2.2) / .7) * (1 - s.map) * upward;
+  const wMoon = wSpace * (1 - wNet) * s.moon, wOrbit = wSpace * (1 - wNet) * (1 - s.moon) * (1 - s.reef);
   const reef = s.reef, spec = s.spec;
   const glowE = clamp((.42 - s.matter) / .32) * (1 - spec) * (1 - s.text) * (1 - clamp(ex - 2.2)); // the work turns to light: the room goes dim
 
@@ -534,7 +537,7 @@ function frame(s, A, opts) {
   const restUp = Math.sin(ang) * maxW;
   const sinkDepth = (s.lift < 0 ? -s.lift : 0) * (Math.cos(ang) * (A.top + .05) + Math.sin(ang) * maxW * 2 + .05);
   work.rotation.set(0, 0, -ang);
-  work.position.set(-Math.sin(ang) * len / 2 + (opts.tear || 0) * .035 * Math.sin(t * 190), lifted + restUp - sinkDepth, 0);
+  work.position.set(-Math.sin(ang) * len / 2 + (reduced ? 0 : (opts.tear || 0) * .035 * Math.sin(t * 190)), lifted + restUp - sinkDepth, 0);
   work.updateMatrixWorld(true);
 
   /* materials: fuse, open, dissolve, pencil, carve, overgrow */
@@ -574,6 +577,7 @@ function frame(s, A, opts) {
     mat.clippingPlanes = s.file > .01 ? [clipPlane] : null;
     mat.userData.u.uHoleW.value = s.holes;
     it.mesh.visible = op > .01; it.mesh.castShadow = op > .4;
+    mat.userData.u.uAOk.value = (1 - spec) * (1 - glowW);
     const cm = it.cage.material;
     cm.color.copy(lineCol).lerp(C('#4aa3c8'), s.file);
     cm.opacity = Math.max(openness * .75, spec * .85, s.file * .9) * (1 - textW);
@@ -607,7 +611,7 @@ function frame(s, A, opts) {
     const tip = new THREE.Vector3(work.position.x + rad + (done ? .5 : 0), ct * (A.top + .05) + work.position.y, .05);
     reach(new THREE.Vector3(tip.x + 2.1 * k, 0, -.9 * k), tip, k);
     paint.opacity = steel.opacity = s.file; paint.transparent = steel.transparent = s.file < .999;
-    spark.position.copy(tip); spark.material.opacity = opts.carving ? .9 * s.file * (.75 + .25 * Math.sin(t * 60)) : 0;
+    spark.position.copy(tip); spark.material.opacity = opts.carving ? .9 * s.file * (reduced ? 1 : .75 + .25 * Math.sin(t * 60)) : 0;
   } else spark.material.opacity = 0;
   world.wire.position.set(work.position.x, box.max.y, 0); world.wire.material.opacity = s.hang * solidVis; world.wire.visible = s.hang > .02;
 
@@ -631,6 +635,7 @@ function frame(s, A, opts) {
 
   renderer.render(scene, camera);
   window.Stage3D.frames++;
+  if (window.Stage3D.frames === 2) canvas.classList.add('on');
 
   /* what the 2D overlay needs: where the ground, the top and the sides of the work fall on screen */
   const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight;

@@ -106,6 +106,9 @@
   }
 
   /* ---------- the stage ---------- */
+  let lastDark = false;
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WANT3D = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })(), WAIT3D = performance.now() + 6000;
   const cv = document.getElementById('stage'), cx = cv.getContext('2d'), oc = document.createElement('canvas'), octx = oc.getContext('2d');
   let W = 0, H = 0, DPR = 1;
   function size() {
@@ -252,7 +255,7 @@
     g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = a;
     const lines = (instr ?? instructions()).split('\n').slice(0, 12);
     const fs = Math.max(13, Math.min(18, W / 46)); g.font = `italic 400 ${fs}px 'Iowan Old Style', Palatino, Georgia, serif`;
-    g.fillStyle = s.extent > 2.5 ? '#e8e4da' : '#1c1b18';
+    g.fillStyle = (window.Stage3D ? lastDark : s.extent > 2.5) ? '#e8e4da' : '#1c1b18';
     const x = W * .5 - Math.min(W * .32, 210);
     lines.forEach((l, i) => g.fillText(l, x, H * .22 + i * fs * 1.5));
     g.restore();
@@ -262,6 +265,8 @@
     const s = blendState(p); let g = cx;
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (window.Stage3D) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(DPR, 0, 0, DPR, 0, 0); return draw3d(g, s); }
+    // while the 3D stage loads, hold the paper; draw in 2D only if it has not come within a few seconds
+    if (WANT3D && performance.now() < WAIT3D) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); return; }
     const ground = scene(s);
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, ground - 40); g.textAlign = 'left'; return; }
     // marks walked into the land
@@ -410,8 +415,8 @@
   function draw3d(g, s) {
     const A = assemble(s);
     const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p });
-    const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = Date.now();
-    cv.parentElement.classList.toggle('dark', !!r.dark);
+    const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
+    lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, H * .6); g.textAlign = 'left'; return; }
     const wLandNow = Math.max(0, 1 - Math.abs(s.extent - 2));
     const wMarks = wLandNow * Math.max(0, 1 - Math.abs(p - 8) / 2.2);
@@ -692,16 +697,17 @@
 
   /* ---------- the stage: drag to tip it over, draw on the land, or try to move a site-bound work ---------- */
   let drawing = null, tipFrom = null;
-  const markPt = (u, v) => { const a = [u, v]; if (window.Stage3D) a.g = window.Stage3D.toGround(u, v); return a; };
+  // with the 3D stage, a mark is a point on the ground; a point that misses the ground is dropped
+  const markPt = (u, v) => { const a = [u, v]; if (window.Stage3D) { a.g = window.Stage3D.toGround(u, v); if (!a.g) return null; } return a; };
   cv.addEventListener('pointerdown', e => {
     const i = Math.round(p), r = cv.getBoundingClientRect();
     dragTry = e.clientX;
     if (i === 6) { tipFrom = { x: e.clientX, t: ov[6].turn ?? 90 }; cv.setPointerCapture(e.pointerId); }
-    if (i === 8) { drawing = [markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)]; marks.push(drawing); cv.setPointerCapture(e.pointerId); }
+    if (i === 8) { drawing = [markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)].filter(Boolean); marks.push(drawing); cv.setPointerCapture(e.pointerId); }
   });
   cv.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
-    if (drawing) { drawing.push(markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)); return; }
+    if (drawing) { const pt = markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (pt) drawing.push(pt); return; }
     if (tipFrom) { ov[6].turn = Math.max(0, Math.min(90, tipFrom.t + (e.clientX - tipFrom.x) / r.width * 180)); target = p = 6; syncAct(); return; }
     if (dragTry == null) return;
     if (blendState(p).site > .6 && Math.abs(e.clientX - dragTry) > 30 && Math.round(p) === 10) {
