@@ -409,8 +409,9 @@
   // With the 3D stage: it draws the world and the work; this canvas draws only what sits on top of it.
   function draw3d(g, s) {
     const A = assemble(s);
-    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving });
+    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p });
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = Date.now();
+    cv.parentElement.classList.toggle('dark', !!r.dark);
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, H * .6); g.textAlign = 'left'; return; }
     const wLandNow = Math.max(0, 1 - Math.abs(s.extent - 2));
     const wMarks = wLandNow * Math.max(0, 1 - Math.abs(p - 8) / 2.2);
@@ -418,23 +419,29 @@
       g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
       [['rgba(92,74,48,.28)', 7, 1.5], ['rgba(244,236,214,.85)', 4.5, 0]].forEach(([c, lw, dy]) => {
         g.globalAlpha = wMarks; g.strokeStyle = c; g.lineWidth = lw;
-        marks.forEach(m => { g.beginPath(); m.forEach(([u, v], k) => (k ? g.lineTo(u * W, v * H + dy) : g.moveTo(u * W, v * H + dy))); g.stroke(); });
+        marks.forEach(m => { g.beginPath(); m.forEach((pt, k) => { const [u, v] = pt.g ? window.Stage3D.toScreen(pt.g[0], pt.g[1]) : pt; k ? g.lineTo(u * W, v * H + dy) : g.moveTo(u * W, v * H + dy); }); g.stroke(); });
       });
       g.restore();
     }
-    if (s.site > .01) { // a hidden base reaching down to rock
-      g.save(); g.globalAlpha = .45 * s.site; g.strokeStyle = '#5b4f3d'; g.lineWidth = 1; g.setLineDash([2, 4]);
-      for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(mid + k * footW / 2.2, ground + 2); g.lineTo(mid + k * footW / 1.6, ground + (H - ground) * .9); g.stroke(); }
-      g.setLineDash([]); g.restore();
+    if (s.site > .01) { // a hidden base reaching down to rock: roots that fade into the ground
+      g.save(); g.globalAlpha = .55 * s.site; g.lineWidth = 1; g.lineCap = 'round';
+      const depth = (H - ground) * .85, gr = g.createLinearGradient(0, ground, 0, ground + depth);
+      gr.addColorStop(0, r.dark ? 'rgba(220,214,200,.7)' : 'rgba(80,68,52,.65)'); gr.addColorStop(1, 'rgba(80,68,52,0)'); g.strokeStyle = gr;
+      for (let k = -3; k <= 3; k++) { const x0 = mid + k * footW / 3.2, x1 = mid + k * footW / 1.7; g.beginPath(); g.moveTo(x0, ground + 2); g.bezierCurveTo(x0, ground + depth * .35, x1 + k * 4, ground + depth * .6, x1, ground + depth); g.stroke(); }
+      g.restore();
     }
     if (tear > .01) { // trying to move a site-bound work breaks it
       g.save(); g.strokeStyle = `rgba(28,27,24,${tear})`; g.lineWidth = 1.2; const rnd = seeded(3);
       for (let k = 0; k < 5; k++) { let x = mid + (rnd() - .5) * footW * 1.6, y = top + rnd() * (ground - top) * .6; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 6; j++) { x += (rnd() - .5) * 16; y += 8 + rnd() * 12; g.lineTo(x, y); } g.stroke(); }
       g.restore();
     }
-    if (s.reef > .01) { // light from the surface
-      g.save(); g.globalAlpha = .16 * s.reef; g.strokeStyle = '#e4f6f6'; g.lineWidth = 1.2;
-      for (let k = 0; k < 8; k++) { g.beginPath(); for (let x = 0; x <= W; x += 16) { const y = H * .05 * k + 8 + 5 * Math.sin(x / 47 + k * 1.7 + now / 1100) + 3 * Math.sin(x / 19 - now / 700); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    if (s.reef > .01) { // light from the surface, in slow shafts
+      g.save(); g.globalCompositeOperation = 'screen';
+      for (let k = 0; k < 7; k++) {
+        const x = W * (.08 + .14 * k) + 40 * Math.sin(now / 2600 + k * 1.9), w = 30 + 50 * (.5 + .5 * Math.sin(k * 2.3 + now / 3100));
+        const gr = g.createLinearGradient(0, 0, 0, H * .9); gr.addColorStop(0, `rgba(200,236,236,${.16 * s.reef})`); gr.addColorStop(1, 'rgba(200,236,236,0)');
+        g.fillStyle = gr; g.beginPath(); g.moveTo(x - w / 2, 0); g.lineTo(x + w / 2, 0); g.lineTo(x + w * 1.4 + 60, H * .9); g.lineTo(x + w * .2 + 60, H * .9); g.fill();
+      }
       g.restore();
     }
     if (s.map > .01) { // a phone held up to a street: the base is a point on a map
@@ -685,15 +692,16 @@
 
   /* ---------- the stage: drag to tip it over, draw on the land, or try to move a site-bound work ---------- */
   let drawing = null, tipFrom = null;
+  const markPt = (u, v) => { const a = [u, v]; if (window.Stage3D) a.g = window.Stage3D.toGround(u, v); return a; };
   cv.addEventListener('pointerdown', e => {
     const i = Math.round(p), r = cv.getBoundingClientRect();
     dragTry = e.clientX;
     if (i === 6) { tipFrom = { x: e.clientX, t: ov[6].turn ?? 90 }; cv.setPointerCapture(e.pointerId); }
-    if (i === 8) { drawing = [[(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]]; marks.push(drawing); cv.setPointerCapture(e.pointerId); }
+    if (i === 8) { drawing = [markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)]; marks.push(drawing); cv.setPointerCapture(e.pointerId); }
   });
   cv.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
-    if (drawing) { drawing.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); return; }
+    if (drawing) { drawing.push(markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)); return; }
     if (tipFrom) { ov[6].turn = Math.max(0, Math.min(90, tipFrom.t + (e.clientX - tipFrom.x) / r.width * 180)); target = p = 6; syncAct(); return; }
     if (dragTry == null) return;
     if (blendState(p).site > .6 && Math.abs(e.clientX - dragTry) > 30 && Math.round(p) === 10) {

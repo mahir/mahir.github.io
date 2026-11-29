@@ -36,7 +36,8 @@ i { font-style: italic; }
 .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .stage canvas.gl { position: absolute; inset: 0; pointer-events: none; }
 .stage #stage { position: relative; }
-.stage .seed { position: absolute; left: 14px; bottom: 10px; font-size: 12px; color: var(--soft); }
+.stage .seed { position: absolute; left: 14px; bottom: 10px; font-size: 12px; color: var(--soft); transition: color .4s; }
+.stage.dark .seed { color: rgba(232, 228, 218, .72); }
 .stage .toast { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); max-width: 80%; padding: 6px 12px; border-radius: 15px; background: var(--ink); color: var(--ground); font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
 .stage .toast.on { opacity: 1; }
 

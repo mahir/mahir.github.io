@@ -3,7 +3,6 @@
    and this module draws it: carved pieces in bronze, marble, limestone and oak, lit like a gallery,
    then a landscape, then the Moon. If this module fails to load, main.js keeps drawing in 2D. */
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const host = document.querySelector('.stage');
@@ -25,14 +24,28 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.localClippingEnabled = true;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(22, 1, .1, 400);
+const camera = new THREE.PerspectiveCamera(22, 1, .4, 2000);
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), .035).texture;
+
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = (h) => new THREE.Color(h);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+
+// a studio for reflections: a dark room with a large softbox overhead, a tall strip to the left, a low warm bounce
+function studio() {
+  const s = new THREE.Scene(), box = new THREE.BoxGeometry(1, 1, 1);
+  const room = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: C('#3a3631'), side: THREE.BackSide })); room.scale.set(30, 16, 30); room.position.y = 6; s.add(room);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ color: C('#8a8174') })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.9; s.add(floor);
+  const panel = (w, h, x, y, z, ry, rx, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: C(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); s.add(m); };
+  panel(9, 6, -1, 13.5, 1, 0, Math.PI / 2, '#fff6ea', 5);      // overhead
+  panel(2.2, 10, -12, 5, 3, Math.PI / 2, 0, '#fff1dc', 7);      // tall strip, key side
+  panel(1.4, 8, 11, 5, -6, -Math.PI / 2.6, 0, '#e3ecff', 3.2);  // rim strip
+  panel(14, 3, 0, 1.4, 14, Math.PI, 0, '#f0e6d8', 1.1);         // soft front fill
+  return s;
+}
+scene.environment = pmrem.fromScene(studio(), .02).texture;
 
 /* ---------- textures, made once in code ---------- */
 function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -73,7 +86,8 @@ const TEX = {
   stone: makeTex(512, (u, v) => {
     const n = tile(u, v, 3, fbm3), m = tile(u, v, 11, fbm3);
     const fossil = m > .72 ? -18 : 0;
-    const k = 205 + 22 * n + 10 * m + fossil;
+    const grit = hash(u * 1013, v * 977);
+    const k = 214 + 11 * n + 7 * m + fossil * .6 + 6 * (grit - .5);
     return [k + 6, k + 1, k - 12];
   }, [1.5, 1.5]),
   stoneRough: makeTex(256, (u, v) => { const r = 190 + 60 * tile(u, v, 8, fbm3); return [r, r, r]; }, [1.5, 1.5], false),
@@ -84,26 +98,42 @@ const TEX = {
     return [k + 2, k, k - 6];
   }),
   bronzeRough: makeTex(256, (u, v) => { const r = 40 + 50 * Math.pow(tile(u, v, 6, fbm3), 2); return [r, r, r]; }, [1, 1], false),
-  floor: makeTex(1024, (u, v) => {
+  floor: makeTex(512, (u, v) => {
     const n = tile(u, v, 6, fbm3), m = tile(u, v, 30, fbm3);
     const k = 226 + 12 * n + 6 * m;
     return [k, k - 4, k - 13];
   }, [10, 10]),
-  regolith: makeTex(1024, (u, v) => {
-    let k = 118 + 34 * tile(u, v, 6, fbm3) + 18 * tile(u, v, 28, fbm3) + 10 * hash(u * 997, v * 991);
-    for (let i = 0; i < 70; i++) { const cx = hash(i, 1), cy = hash(i, 2), r = .004 + .03 * Math.pow(hash(i, 3), 3);
-      let dx = Math.abs(u - cx), dy = Math.abs(v - cy); dx = Math.min(dx, 1 - dx); dy = Math.min(dy, 1 - dy);
-      const d = Math.hypot(dx, dy) / r; if (d < 1.3) k += d < 1 ? -14 * (1 - d * d) : 16 * (1.3 - d) / .3; }
-    return [k, k * .99, k * .97];
-  }, [16, 16]),
-  sand: makeTex(1024, (u, v) => { const k = 196 + 28 * tile(u, v, 14, fbm3) + 8 * Math.sin(v * 220 + tile(u, v, 3, fbm3) * 20); return [k, k - 12, k - 40]; }, [12, 12]),
+
 };
+
+
+// the far grounds are made after the first frame, or on the spot if the rail gets there first
+const LAZY = {
+  sand: () => makeTex(512, (u, v) => { const k = 196 + 28 * tile(u, v, 14, fbm3) + 8 * Math.sin(v * 220 + tile(u, v, 3, fbm3) * 20); return [k, k - 12, k - 40]; }, [24, 24]),
+  regolith: () => {
+    const size = 512, tex = makeTex(size, (u, v) => { const k = 118 + 34 * tile(u, v, 6, fbm3) + 18 * tile(u, v, 28, fbm3) + 10 * hash(u * 997, v * 991); return [k, k * .99, k * .97]; }, [32, 32]);
+    // craters, each splatted once over its own patch, wrapping at the edges
+    const cv = tex.image, g = cv.getContext('2d'), img = g.getImageData(0, 0, size, size), d = img.data;
+    for (let i = 0; i < 70; i++) {
+      const cx = hash(i, 1) * size, cy = hash(i, 2) * size, r = (.004 + .03 * Math.pow(hash(i, 3), 3)) * size, R = Math.ceil(r * 1.3);
+      for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+        const dd = Math.hypot(x, y) / r; if (dd >= 1.3) continue;
+        const dk = dd < 1 ? -14 * (1 - dd * dd) : 16 * (1.3 - dd) / .3;
+        const px = ((Math.round(cx + x) % size) + size) % size, py = ((Math.round(cy + y) % size) + size) % size, j = (py * size + px) * 4;
+        d[j] += dk; d[j + 1] += dk * .99; d[j + 2] += dk * .97;
+      }
+    }
+    g.putImageData(img, 0, 0); tex.needsUpdate = true; return tex;
+  },
+};
+function lazyTex(k) { if (!TEX[k]) TEX[k] = LAZY[k](); return TEX[k]; }
 
 /* ---------- materials ---------- */
 const MAT = {
   bronze: { color: C('#b08440'), metalness: 1, roughness: .2, roughnessMap: TEX.bronzeRough, clearcoat: .4, clearcoatRoughness: .25, env: 1.25 },
   marble: { color: C('#f1ede6'), map: TEX.marble, metalness: 0, roughness: .16, clearcoat: .5, clearcoatRoughness: .2, sheen: .2, env: .9 },
   stone: { color: C('#d9d2c4'), map: TEX.stone, metalness: 0, roughness: .92, roughnessMap: TEX.stoneRough, env: .55 },
+  trav: { color: C('#bba98a'), map: TEX.stone, metalness: 0, roughness: .8, roughnessMap: TEX.stoneRough, env: .55 },
   oak: { color: C('#ffffff'), map: TEX.oak, metalness: 0, roughness: .62, roughnessMap: TEX.oakRough, clearcoat: .15, env: .6 },
 };
 const PAPER = C('#f3f0e8');
@@ -226,7 +256,8 @@ world.sky = new THREE.Mesh(new THREE.SphereGeometry(200, 48, 24), new THREE.Shad
   fragmentShader: `uniform vec3 top; uniform vec3 mid; uniform vec3 low; uniform float stars; varying vec3 vP;
     float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
     void main(){ float y = vP.y; vec3 c = y > .08 ? mix(mid, top, smoothstep(.08, .6, y)) : mix(low, mid, smoothstep(-.05, .08, y));
-      vec3 q = floor(vP * 420.); float s = step(.9965, h(q)) * stars * smoothstep(0., .2, y) * (.5 + .5 * h(q + 1.));
+      vec3 g = vP * 1500.; vec3 q = floor(g); float r = h(q + 3.); vec3 o = fract(g) - .5 - (vec3(h(q + 5.), h(q + 7.), h(q + 9.)) - .5) * .5;
+      float s = step(.993, r) * stars * smoothstep(0., .15, y) * (.35 + .65 * h(q + 1.)) * smoothstep(.22, .05, length(o));
       gl_FragColor = vec4(c + s, 1.); }`,
 }));
 scene.add(world.sky);
@@ -235,12 +266,33 @@ scene.add(world.sky);
 const floorMat = new THREE.MeshStandardMaterial({ color: C('#ffffff'), map: TEX.floor, roughness: .8, metalness: 0, envMapIntensity: .5 });
 world.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), floorMat);
 world.floor.rotation.x = -Math.PI / 2; world.floor.receiveShadow = true; scene.add(world.floor);
-const altFloorMat = new THREE.MeshStandardMaterial({ color: C('#ffffff'), map: TEX.sand, roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-world.altFloor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), altFloorMat);
-world.altFloor.rotation.x = -Math.PI / 2; world.altFloor.position.y = .001; world.altFloor.receiveShadow = true; scene.add(world.altFloor);
+// sand and regolith lie over the plaster floor, each with its own fade; the floor underneath hides once covered
+const groundLayer = (tex, k) => { const m = new THREE.MeshStandardMaterial({ color: C('#ffffff'), map: tex, roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 * k, polygonOffsetUnits: -4 * k });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), m); mesh.rotation.x = -Math.PI / 2; mesh.receiveShadow = true; mesh.renderOrder = k; scene.add(mesh); return mesh; };
+world.sand = groundLayer(null, 1); world.regolith = groundLayer(null, 2);
+// the Earth, far below, for a work in orbit
+world.earth = new THREE.Mesh(new THREE.SphereGeometry(520, 128, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { op: { value: 0 }, sun: { value: new THREE.Vector3(-.6, .5, .4).normalize() } },
+  vertexShader: 'varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(normalMatrix * normal); vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `uniform float op; uniform vec3 sun; varying vec3 vN; varying vec3 vW;
+    float h(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+    float n(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+      return mix(mix(mix(h(i), h(i+vec3(1,0,0)), f.x), mix(h(i+vec3(0,1,0)), h(i+vec3(1,1,0)), f.x), f.y),
+                 mix(mix(h(i+vec3(0,0,1)), h(i+vec3(1,0,1)), f.x), mix(h(i+vec3(0,1,1)), h(i+vec3(1,1,1)), f.x), f.y), f.z); }
+    float fbm(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 6; i++) { s += a * n(p); p = p * 2.03 + 1.7; a *= .5; } return s; }
+    void main(){ vec3 N = normalize(vW - vec3(0., -620., -700.)); float l = clamp(dot(N, sun) * 1.1 + .15, 0., 1.);
+      vec3 q = N * 7.;
+      float f = fbm(q), land = smoothstep(.52, .56, f);
+      float g = fbm(q * vec3(1., 2.2, 1.) * 1.6 + f * 1.8 + 9.), cloud = smoothstep(.5, .78, g);
+      vec3 sea = mix(vec3(.02,.06,.15), vec3(.03,.11,.24), n(q * 3.));
+      vec3 ground = mix(vec3(.17,.19,.11), vec3(.36,.31,.21), n(q * 9.));
+      vec3 c = mix(sea, ground, land); c = mix(c, vec3(.9,.92,.95), cloud * .8) * l;
+      float rim = pow(1. - abs(dot(normalize(vN), vec3(0.,0.,1.))), 2.5); c += vec3(.3,.55,1.) * rim * .8 * (l + .1);
+      gl_FragColor = vec4(c, op); }`,
+}));
+world.earth.position.set(0, -620, -700); world.earth.visible = false; world.earth.renderOrder = -1; scene.add(world.earth);
 
 // the gallery: a back wall and a soft shadow line where it meets the floor
-const wallMat = new THREE.MeshStandardMaterial({ color: C('#dcd6ca'), roughness: 1, transparent: true, envMapIntensity: .4 });
+const wallMat = new THREE.MeshStandardMaterial({ color: C('#f3efe7'), roughness: 1, transparent: true, envMapIntensity: .4 });
 world.wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), wallMat);
 world.wall.position.set(0, 13, -7); world.wall.receiveShadow = true; scene.add(world.wall);
 const sideWallMat = wallMat.clone();
@@ -272,6 +324,8 @@ Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near:
 scene.add(key, key.target);
 const hemi = new THREE.HemisphereLight(C('#f4efe6'), C('#b8ab95'), .55); scene.add(hemi);
 const rim = new THREE.DirectionalLight(C('#dfe8ff'), .6); scene.add(rim);
+// a ceiling spot that washes the wall behind the work
+const pool = new THREE.SpotLight(C('#ffe9c8'), 0, 30, .42, 1, 1.4); scene.add(pool, pool.target);
 
 // a soft contact shadow under the work, for weight where it meets the floor
 const blobTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(.5, 'rgba(0,0,0,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); })();
@@ -330,19 +384,24 @@ const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1000);
 const personMat = new THREE.MeshStandardMaterial({ color: C('#2a2926'), roughness: .7, transparent: true });
 const upsideMat = physical('stone');
 
+const plinthGeos = new Map();
+function plinthGeo(w) { const k = w.toFixed(3); if (!plinthGeos.has(k)) { const g = new RoundedBoxGeometry(w * 2, 1, w * 2, 4, .012); g.translate(0, .5, 0); plinthGeos.set(k, g); geoCache.set('plinth' + k, g); } return plinthGeos.get(k); }
+function setMap(mat, tex) { if (mat.map === tex) return; if (!!mat.map !== !!tex) mat.needsUpdate = true; mat.map = tex; }
 function build(A, pare, holes) {
-  const sig = JSON.stringify([A.pieces.map(o => [o.pc.type, o.fig ? 1 : 0, o.rep ? 1 : 0, +o.y.toFixed(3)]), A.cols, +A.plinthH.toFixed(2), +A.plinthW.toFixed(2), Math.round(pare * 40), holes]);
+  // the plinth's height blends every frame; it only moves the stack, so it is not part of what forces a rebuild
+  const sig = JSON.stringify([A.pieces.map(o => [o.pc.type, o.fig ? 1 : 0, o.rep ? 1 : 0]), A.cols, +A.plinthW.toFixed(3), Math.round(pare * 40), holes]);
   if (sig === built.sig) return;
+  const cached = new Set(geoCache.values());
+  work.traverse(o => { if (o.geometry && !cached.has(o.geometry)) o.geometry.dispose(); if (o.material && o.material !== personMat && o.material !== upsideMat) o.material.dispose(); });
   work.clear();
+  const stackG = new THREE.Group(); work.add(stackG);
   const items = [], cages = [], gap = A.plinthW * 2.2;
   const plinthMat = physical('stone');
   const pieceMats = [];
   for (let c = 0; c < A.cols; c++) {
     const x = (c - (A.cols - 1) / 2) * gap;
-    if (A.plinthH > .01) {
-      const pm = new THREE.Mesh(new RoundedBoxGeometry(A.plinthW * 2, A.plinthH, A.plinthW * 2, 4, .025), plinthMat);
-      pm.position.set(x, A.plinthH / 2, 0); pm.castShadow = pm.receiveShadow = true; work.add(pm); items.push({ mesh: pm, plinth: true });
-    }
+    { const pm = new THREE.Mesh(plinthGeo(A.plinthW), plinthMat);
+      pm.position.set(x, 0, 0); pm.castShadow = pm.receiveShadow = true; work.add(pm); items.push({ mesh: pm, plinth: true }); }
     A.pieces.forEach((o, idx) => {
       const kind = o.fig ? (o.pc.type === 'egg' || o.pc.type === 'disk' ? 'marble' : 'bronze') : KITMAT[o.pc.type];
       const mat = physical(kind); pieceMats.push(mat);
@@ -354,9 +413,9 @@ function build(A, pare, holes) {
         for (let k = 0; k < holes; k++) { const cy = o.h * (holes === 1 ? .5 : .28 + .44 * k / (holes - 1)); mat.userData.u.uHole.value[k].set(cy, Math.min(o.w * .42, .2), Math.min(o.h * .15, .2), 0); }
         mat.side = THREE.DoubleSide;
       }
-      work.add(mesh);
+      stackG.add(mesh);
       const cage = new THREE.LineSegments(cageGeometry(o.pc.type, o.h, o.w, pare), new THREE.LineBasicMaterial({ color: C('#2b2925'), transparent: true, opacity: 0, depthWrite: false }));
-      cage.position.copy(mesh.position); work.add(cage); cages.push(cage);
+      cage.position.copy(mesh.position); stackG.add(cage); cages.push(cage);
       items.push({ mesh, o, kind, base: !o.fig, cage });
     });
   }
@@ -374,7 +433,7 @@ function build(A, pare, holes) {
     growth.setMatrixAt(i, m);
     growth.setColorAt(i, rnd() < .72 ? col.setHSL(.22 + rnd() * .08, .35 + rnd() * .2, .26 + rnd() * .12) : col.setHSL(.02 + rnd() * .04, .55, .58 + rnd() * .1));
   }
-  growth.castShadow = true; growth.count = 0; work.add(growth);
+  growth.castShadow = true; growth.count = 0; stackG.add(growth);
   // a person who can stand on the base, and the base turned over
   const person = new THREE.Group();
   // a plain standing figure, a little under life size against the kit, weight on one leg
@@ -385,11 +444,11 @@ function build(A, pare, holes) {
   limb(.042, .56, -.21, .98, 0, .07); limb(.042, .56, .21, .98, 0, -.07);                // arms
   limb(.045, .06, 0, 1.3, 0);                                                             // neck
   const head = new THREE.Mesh(new THREE.SphereGeometry(.098, 32, 20), personMat); head.scale.set(.9, 1.12, 1); head.position.y = 1.43; head.castShadow = true; person.add(head);
-  work.add(person);
-  const upside = new THREE.Mesh(new RoundedBoxGeometry(A.plinthW * 1.5, .8, A.plinthW * 1.5, 4, .02), upsideMat); upside.castShadow = true; work.add(upside);
-  built = { sig, items, cages, growth, person, upside, plinthMat, pieceMats, figBase: A.pieces.filter(o => !o.fig).reduce((mm, o) => Math.max(mm, o.y + o.h), A.plinthH) };
+  stackG.add(person);
+  const upside = new THREE.Mesh(new RoundedBoxGeometry(A.plinthW * 1.5, .8, A.plinthW * 1.5, 4, .02), upsideMat); upside.castShadow = true; stackG.add(upside);
+  built = { sig, stackG, plinthH: A.plinthH, items, cages, growth, person, upside, plinthMat, pieceMats, figBase: A.pieces.filter(o => !o.fig).reduce((mm, o) => Math.max(mm, o.y + o.h), A.plinthH) };
 }
-const KITMAT = { egg: 'marble', bird: 'bronze', cube: 'stone', cylinder: 'stone', cross: 'oak', zigzag: 'oak', disk: 'marble' };
+const KITMAT = { egg: 'marble', bird: 'bronze', cube: 'trav', cylinder: 'stone', cross: 'oak', zigzag: 'oak', disk: 'marble' };
 
 /* ---------- camera ---------- */
 const cam = { target: new THREE.Vector3(0, 1.4, 0), dist: 14, ready: false };
@@ -408,8 +467,11 @@ function frame(s, A, opts) {
   const ex = s.extent;
   const wRoom = clamp(1 - Math.max(0, ex - 1) / .9) * (1 - s.map);
   const wLand = clamp(1 - Math.abs(ex - 2)) * (1 - s.map);
-  const wSpace = clamp(ex - 2.2) * (1 - s.map);
   const wNet = clamp(ex - 3);
+  const wSpace = clamp((ex - 2.2) / .7) * (1 - s.map);
+  // orbit belongs to the way up (moves 13 to 16); coming back down from the network passes through without it
+  const upward = clamp(15.5 - (opts.pos ?? 0));
+  const wMoon = wSpace * (1 - wNet) * s.moon, wOrbit = wSpace * (1 - wNet) * (1 - s.moon) * upward * (1 - s.reef);
   const reef = s.reef, spec = s.spec;
   const glowE = clamp((.42 - s.matter) / .32) * (1 - spec) * (1 - s.text) * (1 - clamp(ex - 2.2)); // the work turns to light: the room goes dim
 
@@ -426,16 +488,24 @@ function frame(s, A, opts) {
   mixc(sk, ['#dfe3e6', '#e2e3e0', '#e6e3dc'], s.map);
   skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet) * (1 - reef);
   wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = wRoom > .01;
-  wallMat.color.copy(C('#dcd6ca')).lerp(C('#efece6'), spec * .5);
+  wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5);
   scene.environmentIntensity = 1 - glowE * .75;
   hillMat.opacity = wLand * (1 - reef); world.hills.visible = hillMat.opacity > .01;
   cityMat.opacity = s.map; world.city.visible = s.map > .01;
   world.net.material.opacity = wNet * .8; world.net.visible = wNet > .01;
   // floor: plaster, then sand or regolith on top of it
-  floorMat.color.copy(C('#e6e0d4')).lerp(C('#d6c6a6'), wLand).lerp(C('#6d685f'), glowE * .7).lerp(C('#8f8c87'), s.map).lerp(C('#3c3f45'), wNet * (1 - wSpace) * .8);
-  const alt = wSpace > wLand ? wSpace : wLand;
-  altFloorMat.map = wSpace > wLand ? TEX.regolith : TEX.sand; altFloorMat.opacity = Math.max(alt, reef) * (1 - s.map); altFloorMat.color.copy(C('#ffffff')).lerp(C('#a9a7a1'), wSpace > wLand ? wSpace : 0).lerp(C('#bfe0dc'), reef * .4).lerp(C('#3a3935'), s.text * .75).lerp(C('#77716a'), glowE * .7);
-  world.altFloor.visible = altFloorMat.opacity > .01;
+  floorMat.color.copy(C('#e6e0d4')).lerp(C('#d6c6a6'), wLand).lerp(C('#6d685f'), glowE * .7).lerp(C('#8f8c87'), s.map)
+    .lerp(C('#030405'), wOrbit).lerp(C('#141922'), wNet).lerp(C('#2b2a27'), s.text * .8);
+  floorMat.roughness = lerp(.8, .35, wNet); // the network floor is a dark glass
+  const tint = m => m.color.copy(C('#ffffff')).lerp(C('#bfe0dc'), reef * .4).lerp(C('#3a3935'), s.text * .75).lerp(C('#77716a'), glowE * .7);
+  world.sand.material.opacity = Math.max(wLand * (1 - wSpace), reef) * (1 - s.map) * (1 - wNet); tint(world.sand.material);
+  world.regolith.material.opacity = wMoon * (1 - reef); tint(world.regolith.material).multiply(C('#b3b1aa'));
+  if (world.sand.material.opacity > .01) setMap(world.sand.material, lazyTex('sand'));
+  if (world.regolith.material.opacity > .01) setMap(world.regolith.material, lazyTex('regolith'));
+  [world.sand, world.regolith].forEach(m => { m.visible = m.material.opacity > .01; m.material.transparent = m.material.opacity < .995; m.material.depthWrite = !m.material.transparent; });
+  floorMat.opacity = 1 - wOrbit; floorMat.transparent = wOrbit > .001; floorMat.depthWrite = !floorMat.transparent;
+  world.floor.visible = wOrbit < .995 && !(world.sand.material.opacity > .995 || world.regolith.material.opacity > .995);
+  world.earth.visible = wOrbit > .01; world.earth.material.uniforms.op.value = wOrbit;
   // fog carries the sky color, thick under water
   const fogCol = sk[2].clone();
   scene.fog = scene.fog || new THREE.Fog(fogCol, 30, 160);
@@ -451,6 +521,7 @@ function frame(s, A, opts) {
   hemi.intensity = lerp(lerp(.65, .7, wLand), .12, wSpace) * (1 - glowE * .7);
   rim.intensity = lerp(.6, 1.4, wSpace);
   rim.position.set(6, 4, -8);
+  pool.intensity = 70 * wRoom * (1 - glowE) * (1 - spec * .6); pool.position.set(cam.target.x + .5, 9.5, 3.5); pool.target.position.set(cam.target.x, 2.6, -7); pool.target.updateMatrixWorld();
 
   /* the work: lay out, turn, lift, sink */
   const ang = s.turn * Math.PI / 180;
@@ -466,15 +537,19 @@ function frame(s, A, opts) {
   const glowW = glowE;
   const openness = clamp((1 - s.matter) * 1.6) * (1 - glowW) * (1 - s.file) * (1 - reef);
   const textW = s.text, solidVis = (1 - textW) * (1 - s.hidden * .0);
-  const darkScene = Math.max(wSpace, wNet, reef * .6);
+  const darkScene = Math.max(wSpace, wNet, reef * .6, glowE * .8);
   const lineCol = C('#2b2925').lerp(C('#d9d4c8'), darkScene);
   const carveY = s.file > .01 ? opts.carve * (A.top + .05) : 1000;
   clipPlane.constant = carveY + (1 - s.file) * 1000;
   const fuseT = s.fuse;
+  built.stackG.position.y = A.plinthH - built.plinthH;
   for (const it of built.items) {
     const mat = it.mesh.material;
     if (it.plinth) {
-      mat.color.copy(C('#cfc7b6')).lerp(PAPER, spec); mat.map = spec > .6 ? null : TEX.stone; mat.roughness = .92;
+      // fuse: the painted gallery plinth becomes a block of the same stone as the kit
+      const f = clamp(fuseT * 2);
+      it.mesh.scale.y = Math.max(.001, A.plinthH); it.mesh.visible = A.plinthH > .01;
+      mat.color.copy(C('#f2efe9')).lerp(C('#cfc7b6'), f).lerp(PAPER, spec); setMap(mat, spec > .6 ? null : TEX.stone); mat.roughness = lerp(.75, .92, f);
       mat.opacity = solidVis * (1 - glowW * .9); mat.transparent = mat.opacity < .999; mat.depthWrite = !mat.transparent;
       mat.clippingPlanes = s.file > .01 ? [clipPlane] : null;
       continue;
@@ -486,9 +561,9 @@ function frame(s, A, opts) {
     mat.color.copy(base.color).lerp(ref.color, toward);
     mat.metalness = lerp(base.metalness, ref.metalness, toward);
     mat.roughness = lerp(base.roughness, ref.roughness, toward);
-    mat.map = toward > .5 ? ref.map || null : base.map || null;
+    setMap(mat, toward > .5 ? ref.map || null : base.map || null);
     // pencil: the solid becomes paper, the cage becomes the drawing
-    mat.color.lerp(PAPER, spec * .92); mat.metalness *= 1 - spec; mat.roughness = lerp(mat.roughness, 1, spec); if (spec > .6) mat.map = null;
+    mat.color.lerp(PAPER, spec * .92); mat.metalness *= 1 - spec; mat.roughness = lerp(mat.roughness, 1, spec); if (spec > .6) setMap(mat, null);
     mat.emissive.copy(C('#ffd79a')); mat.emissiveIntensity = glowW * 1.1;
     const op = solidVis * clamp(1 - openness * .85) * (1 - glowW * .3);
     mat.opacity = op; mat.transparent = op < .999; mat.depthWrite = !mat.transparent || op > .5;
@@ -513,7 +588,7 @@ function frame(s, A, opts) {
   box.makeEmpty(); work.traverse(o => { if ((o.isMesh || o.isLineSegments) && o.visible && o.parent.visible && o !== built.growth && (o.material.opacity ?? 1) > .05) box.expandByObject(o, false); });
   if (box.isEmpty()) box.set(new THREE.Vector3(-.5, 0, -.5), new THREE.Vector3(.5, 2, .5));
   const ctr = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
-  const onFloor = clamp(1 - (box.min.y - .02) / .6) * (1 - wSpace * .5);
+  const onFloor = clamp(1 - (box.min.y - .02) / .6) * (1 - wOrbit);
   world.blob.scale.set(sz.x * 1.5 + .4, Math.max(sz.z, .6) * 1.6 + .3, 1); world.blob.position.x = ctr.x; world.blob.material.opacity = onFloor * solidVis * (1 - glowW) * (1 - s.hidden);
   const sinkW = s.lift < 0 ? -s.lift : 0;
   world.trench.scale.set(Math.max(sz.x, .5) + .25, Math.max(sz.z, .5) + .25, 1); world.trench.position.x = ctr.x; world.trench.material.opacity = sinkW * .85 * (1 - reef) * (1 - s.hidden * .75);
@@ -561,6 +636,12 @@ function frame(s, A, opts) {
   return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5 };
 }
 
-window.Stage3D = { ok: true, frames: 0, frame, scene, world, renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
+// marks walked into the land are kept on the ground, so they stay put while the camera moves
+const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function toGround(u, v) { ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera); const hit = ray.ray.intersectPlane(groundPlane, new THREE.Vector3()); return hit && hit.distanceTo(camera.position) < 150 ? [hit.x, hit.z] : null; }
+function toScreen(x, z) { tmp.set(x, 0, z).project(camera); return [(tmp.x + 1) / 2, (1 - tmp.y) / 2]; }
+window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
 document.documentElement.dataset.stage = '3d';
 window.dispatchEvent(new Event('stage3d'));
+const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
+idle(() => { lazyTex('sand'); idle(() => lazyTex('regolith')); });
