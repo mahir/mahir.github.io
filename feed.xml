@@ -5,8 +5,17 @@
   <link href="https://mahiryavuz.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://mahiryavuz.com/" rel="alternate" type="text/html"/>
   <id>https://mahiryavuz.com/</id>
-  <updated>2026-11-27T12:00:00Z</updated>
+  <updated>2026-11-29T12:00:00Z</updated>
   <author><name>Mahir Yavuz</name><uri>https://mahiryavuz.com/</uri></author>
+  <entry>
+    <title>No. 025 · A sculpture, off its pedestal</title>
+    <link href="https://mahiryavuz.com/works/025/" rel="alternate" type="text/html"/>
+    <link href="https://mahiryavuz.com/works/025/og.jpg" rel="enclosure" type="image/jpeg"/>
+    <id>https://mahiryavuz.com/works/025/</id>
+    <published>2026-11-29T12:00:00Z</published>
+    <updated>2026-11-29T12:00:00Z</updated>
+    <summary>Build a sculpture in Brancusi’s studio, piece by piece, then carry it from 1884 to 2100, past the works that changed what a base is, and watch the line between sculpture and pedestal dissolve.</summary>
+  </entry>
   <entry>
     <title>No. 024 · Cities, in print</title>
     <link href="https://mahiryavuz.com/works/024/" rel="alternate" type="text/html"/>

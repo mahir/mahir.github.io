@@ -106,6 +106,10 @@ window.Works = (() => {
       n: 24, title: 'Cities, in print', date: '2026-11-27', medium: 'Canvas drawing and animation',
       about: 'A hundred city posters drawn on the page one after another, each in a print tradition of its own: New York as an engraving, Tokyo as a woodblock, Kraków as a Polish School poster; watch one print itself, or open the wall of them all and pick a city.',
     },
+    {
+      n: 25, title: 'A sculpture, off its pedestal', date: '2026-11-29', medium: 'Interactive WebGL and Web Audio',
+      about: 'Build a sculpture in Brancusi’s studio, piece by piece, then carry it from 1884 to 2100, past the works that changed what a base is, and watch the line between sculpture and pedestal dissolve.',
+    },
   ];
 
   const pad = (x, w) => String(x).padStart(w, '0');
