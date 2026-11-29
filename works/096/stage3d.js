@@ -251,13 +251,14 @@ function surfacePoint(type, h, w, pare, rnd) {
 /* ---------- the world ---------- */
 const world = {};
 // sky: a large sphere whose colors are set every frame
-const skyU = { top: { value: C('#ece7dc') }, mid: { value: C('#e8e2d6') }, low: { value: C('#e4ddd0') }, stars: { value: 0 } };
+const skyU = { top: { value: C('#ece7dc') }, mid: { value: C('#e8e2d6') }, low: { value: C('#e4ddd0') }, stars: { value: 0 }, hazeC: { value: C('#000000') } };
 world.sky = new THREE.Mesh(new THREE.SphereGeometry(200, 48, 24), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, uniforms: skyU,
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-  fragmentShader: `uniform vec3 top; uniform vec3 mid; uniform vec3 low; uniform float stars; varying vec3 vP;
+  fragmentShader: `uniform vec3 top; uniform vec3 mid; uniform vec3 low; uniform float stars; uniform vec3 hazeC; varying vec3 vP;
     float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,45.164))) * 43758.5453); }
-    void main(){ float y = vP.y; vec3 c = y > .08 ? mix(mid, top, smoothstep(.08, .6, y)) : mix(low, mid, smoothstep(-.05, .08, y));
+    void main(){ float y = vP.y; vec3 c = y > .0 ? mix(mid, top, pow(smoothstep(0., .16, y), .75)) : mix(low, mid, smoothstep(-.06, 0., y));
+      c += hazeC * exp(-abs(y) * 28.); // the air thickens toward the horizon
       vec3 g = vP * 1500.; vec3 q = floor(g); float r = h(q + 3.); vec3 o = fract(g) - .5 - (vec3(h(q + 5.), h(q + 7.), h(q + 9.)) - .5) * .5;
       float s = step(.993, r) * stars * smoothstep(0., .15, y) * (.35 + .65 * h(q + 1.)) * smoothstep(.22, .05, length(o));
       gl_FragColor = vec4(c + s, 1.);
@@ -276,24 +277,53 @@ const groundLayer = (tex, k) => { const m = new THREE.MeshStandardMaterial({ col
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), m); mesh.rotation.x = -Math.PI / 2; mesh.receiveShadow = true; mesh.renderOrder = k; scene.add(mesh); return mesh; };
 world.sand = groundLayer(null, 1); world.regolith = groundLayer(null, 2);
 // the Earth, far below, for a work in orbit
-world.earth = new THREE.Mesh(new THREE.SphereGeometry(520, 128, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { op: { value: 0 }, sun: { value: new THREE.Vector3(-.6, .5, .4).normalize() } },
-  vertexShader: 'varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(normalMatrix * normal); vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-  fragmentShader: `uniform float op; uniform vec3 sun; varying vec3 vN; varying vec3 vW;
+const EARTH_C = new THREE.Vector3(0, -620, -700), EARTH_SUN = new THREE.Vector3(-.9, .38, -.12).normalize();
+world.earth = new THREE.Mesh(new THREE.SphereGeometry(520, 160, 80), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { op: { value: 0 }, sun: { value: EARTH_SUN }, cen: { value: EARTH_C } },
+  vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `uniform float op; uniform vec3 sun; uniform vec3 cen; varying vec3 vW;
     float h(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
     float n(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
       return mix(mix(mix(h(i), h(i+vec3(1,0,0)), f.x), mix(h(i+vec3(0,1,0)), h(i+vec3(1,1,0)), f.x), f.y),
                  mix(mix(h(i+vec3(0,0,1)), h(i+vec3(1,0,1)), f.x), mix(h(i+vec3(0,1,1)), h(i+vec3(1,1,1)), f.x), f.y), f.z); }
     float fbm(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 6; i++) { s += a * n(p); p = p * 2.03 + 1.7; a *= .5; } return s; }
-    void main(){ vec3 N = normalize(vW - vec3(0., -620., -700.)); float l = clamp(dot(N, sun) * 1.1 + .15, 0., 1.);
-      vec3 q = N * 7.;
-      float f = fbm(q), land = smoothstep(.52, .56, f);
-      float g = fbm(q * vec3(1., 2.2, 1.) * 1.6 + f * 1.8 + 9.), cloud = smoothstep(.5, .78, g);
-      vec3 sea = mix(vec3(.02,.06,.15), vec3(.03,.11,.24), n(q * 3.));
-      vec3 ground = mix(vec3(.17,.19,.11), vec3(.36,.31,.21), n(q * 9.));
-      vec3 c = mix(sea, ground, land); c = mix(c, vec3(.9,.92,.95), cloud * .8) * l;
-      float rim = pow(1. - abs(dot(normalize(vN), vec3(0.,0.,1.))), 2.5); c += vec3(.3,.55,1.) * rim * .8 * (l + .1);
-      gl_FragColor = vec4(c, op); }`,
+    void main(){ vec3 N = normalize(vW - cen), V = normalize(cameraPosition - vW);
+      float nd = dot(N, sun), lam = max(nd, 0.), day = smoothstep(-.1, .18, nd), mu = max(dot(N, V), 0.);
+      vec3 q = N * 6.;
+      float f = fbm(q + fbm(q * 1.7) * .35), land = smoothstep(.535, .55, f), shelf = smoothstep(.46, .535, f) * (1. - land);
+      float g = fbm(q * vec3(1., 2.4, 1.) * 1.7 + f * 2.2 + 9.), cloud = smoothstep(.5, .74, g) * (.55 + .45 * n(q * 11.));
+      float dry = smoothstep(.4, .68, n(q * 2.1 + 4.));
+      vec3 sea = mix(vec3(.003,.014,.04), vec3(.006,.03,.075), n(q * 3.)) + vec3(.004,.05,.06) * shelf;
+      vec3 ground = mix(vec3(.035,.06,.025), vec3(.26,.2,.11), dry) * (.75 + .5 * n(q * 16.));
+      vec3 c = mix(sea, ground, land) * (lam * 1.5 + .004);
+      vec3 H = normalize(sun + V); c += vec3(1., .86, .66) * pow(max(dot(N, H), 0.), 90.) * 1.6 * (1. - land) * (1. - cloud) * day;
+      // clouds, and the shadow each casts a little to the night side
+      float cs = smoothstep(.5, .74, fbm((q - sun * .04) * vec3(1., 2.4, 1.) * 1.7 + f * 2.2 + 9.));
+      c *= 1. - cs * .45 * (1. - cloud);
+      c = mix(c, vec3(.92,.93,.95) * (lam * 1.25 + .006), cloud * .92);
+      // cities on the night side
+      c += vec3(1., .62, .28) * smoothstep(.68, .86, n(q * 46.)) * smoothstep(.45, .7, n(q * 5.)) * land * (1. - cloud) * (1. - day) * .35;
+      // the air: blue toward the limb on the day side, a thin orange band at the terminator
+      float limb = pow(1. - mu, 2.6);
+      vec3 atm = vec3(.22,.48,1.) * limb * 1.25 * smoothstep(-.2, .35, nd) + vec3(1.,.42,.16) * pow(1. - mu, 4.) * smoothstep(-.12, 0., nd) * smoothstep(.1, 0., nd) * .45;
+      c = c * (1. - limb * .5) + atm;
+      gl_FragColor = vec4(c, op);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
 }));
+// the thin shell of air that shows past the Earth's edge
+world.air = new THREE.Mesh(new THREE.SphereGeometry(536, 128, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: { op: { value: 0 }, sun: { value: EARTH_SUN }, cen: { value: EARTH_C } },
+  vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `uniform float op; uniform vec3 sun; uniform vec3 cen; varying vec3 vW;
+    void main(){ vec3 N = normalize(vW - cen), V = normalize(cameraPosition - vW);
+      float m = -dot(N, V), a = pow(smoothstep(0., .25, m), 2.2) * smoothstep(.27, .2, m);
+      vec3 c = vec3(.28,.55,1.) * a * smoothstep(-.25, .4, dot(N, sun)) * 1.1;
+      gl_FragColor = vec4(c * op, 1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+}));
+world.air.position.copy(EARTH_C); world.air.visible = false; world.air.renderOrder = -2; scene.add(world.air);
 world.earth.position.set(0, -620, -700); world.earth.visible = false; world.earth.renderOrder = -1; scene.add(world.earth);
 
 // the gallery: a back wall and a soft shadow line where it meets the floor
@@ -304,11 +334,16 @@ const sideWallMat = wallMat.clone();
 world.side = new THREE.Mesh(new THREE.PlaneGeometry(30, 26), sideWallMat);
 world.side.position.set(-16, 13, 6); world.side.rotation.y = Math.PI / 2; world.side.receiveShadow = true; scene.add(world.side);
 
+const cornerTex = (() => { const cv = document.createElement('canvas'); cv.width = 4; cv.height = 128; const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 128, 0, 0); gr.addColorStop(0, 'rgba(40,32,24,.32)'); gr.addColorStop(.25, 'rgba(40,32,24,.12)'); gr.addColorStop(1, 'rgba(40,32,24,0)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 128); return new THREE.CanvasTexture(cv); })();
+const cornerMat = new THREE.MeshBasicMaterial({ map: cornerTex, transparent: true, depthWrite: false, opacity: 0, fog: false });
+world.cornerW = new THREE.Mesh(new THREE.PlaneGeometry(60, 1.6), cornerMat); world.cornerW.position.set(0, .8, -6.98); scene.add(world.cornerW);
+world.cornerF = new THREE.Mesh(new THREE.PlaneGeometry(60, 1.1), cornerMat); world.cornerF.rotation.x = -Math.PI / 2; world.cornerF.rotation.z = Math.PI; world.cornerF.position.set(0, .006, -6.45); world.cornerF.renderOrder = 3; scene.add(world.cornerF);
+
 // the land: low hills far off
 const hillGeo = new THREE.PlaneGeometry(320, 40, 160, 20); hillGeo.rotateX(-Math.PI / 2);
-{ const p = hillGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); const back = clamp((-z + 20) / 40); p.setY(i, back * (3 + 7 * fbm(x * .02 + 3, 1.7) + 2 * fbm(x * .09, 4))); } hillGeo.computeVertexNormals(); }
-const hillMat = new THREE.MeshStandardMaterial({ color: C('#a7a58c'), roughness: 1, transparent: true, opacity: 0 });
-world.hills = new THREE.Mesh(hillGeo, hillMat); world.hills.position.z = -70; scene.add(world.hills);
+{ const p = hillGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); const back = clamp((-z + 20) / 40); p.setY(i, back * (1.2 + 4.2 * fbm(x * .02 + 3, 1.7) + 1.4 * fbm(x * .09, 4))); } hillGeo.computeVertexNormals(); }
+const hillMat = new THREE.MeshStandardMaterial({ color: C('#bda986'), roughness: 1, transparent: true, opacity: 0 });
+world.hills = new THREE.Mesh(hillGeo, hillMat); world.hills.position.z = -95; scene.add(world.hills);
 
 // a city for the phone to look at
 const cityMat = new THREE.MeshStandardMaterial({ color: C('#b9bcb8'), roughness: .9, transparent: true, opacity: 0 });
@@ -337,7 +372,12 @@ const blobTex = (() => { const cv = document.createElement('canvas'); cv.width =
 world.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -20 }));
 world.blob.rotation.x = -Math.PI / 2; world.blob.position.y = .012; world.blob.renderOrder = 5; scene.add(world.blob);
 // the cut in the ground when the work sinks
-world.trench = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: C('#3d3428'), roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -20 }));
+const pitTex = (() => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const g = cv.getContext('2d');
+  let gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#9a8564'); gr.addColorStop(.3, '#6e5c43'); gr.addColorStop(.36, '#2c241a'); gr.addColorStop(1, '#1d1811'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  for (const [x0, x1] of [[0, 22], [256, 234]]) { gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, 'rgba(60,48,34,.9)'); gr.addColorStop(1, 'rgba(60,48,34,0)'); g.fillStyle = gr; g.fillRect(Math.min(x0, x1), 0, 22, 256); }
+  g.fillStyle = 'rgba(235,220,190,.55)'; g.fillRect(0, 252, 256, 4);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+world.trench = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: C('#ffffff'), map: pitTex, roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -20 }));
 world.trench.rotation.x = -Math.PI / 2; world.trench.position.y = .012; world.trench.renderOrder = 4; scene.add(world.trench);
 // a glow for when the material thins to light
 const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,240,205,1)'); gr.addColorStop(.25, 'rgba(255,226,170,.45)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
@@ -487,13 +527,15 @@ function frame(s, A, opts) {
   let [top, mid, low] = sky('#ece7dc', '#e9e3d8', '#e2dbcd');
   const mixc = (arr, to, w) => arr.forEach((cc, i) => cc.lerp(C(to[i]), w));
   const sk = [top, mid, low];
-  mixc(sk, ['#b9c8d0', '#e4e2da', '#e9e0cc'], wLand);
+  mixc(sk, ['#86a9c2', '#d3dad8', '#eadbbd'], wLand);
   mixc(sk, ['#040507', '#07080b', '#0c0d10'], wSpace);
-  mixc(sk, ['#0b1220', '#0e1626', '#121b2c'], wNet * .6);
+  mixc(sk, ['#03050a', '#070c16', '#14203a'], wNet);
   mixc(sk, ['#2f6a79', '#2c5f6d', '#1f4652'], reef);
   mixc(sk, ['#3b3935', '#34322e', '#2d2b28'], glowE * .85);
   mixc(sk, ['#dfe3e6', '#e2e3e0', '#e6e3dc'], s.map);
+  skyU.hazeC.value.copy(C('#f2dfbd')).multiplyScalar(.22 * wLand * (1 - reef) * (1 - glowE)).add(C('#2c4f86').multiplyScalar(.35 * wNet * (1 - reef)));
   skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet) * (1 - reef);
+  cornerMat.opacity = wRoom * (1 - glowE * .5); world.cornerW.visible = world.cornerF.visible = wRoom > .01;
   wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = wRoom > .01;
   wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5);
   scene.environmentIntensity = 1 - glowE * .75;
@@ -502,8 +544,8 @@ function frame(s, A, opts) {
   world.net.material.opacity = wNet * .8; world.net.visible = wNet > .01;
   // floor: plaster, then sand or regolith on top of it
   floorMat.color.copy(C('#e6e0d4')).lerp(C('#d6c6a6'), wLand).lerp(C('#6d685f'), glowE * .7).lerp(C('#8f8c87'), s.map)
-    .lerp(C('#030405'), wOrbit).lerp(C('#141922'), wNet).lerp(C('#2b2a27'), s.text * .8);
-  floorMat.roughness = lerp(.8, .35, wNet); // the network floor is a dark glass
+    .lerp(C('#030405'), wOrbit).lerp(C('#0d121b'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8);
+  floorMat.roughness = lerp(.8, .35, wNet); floorMat.envMapIntensity = lerp(.5, .06, wNet); // the network floor is a dark glass
   const tint = m => m.color.copy(C('#ffffff')).lerp(C('#bfe0dc'), reef * .4).lerp(C('#3a3935'), s.text * .75).lerp(C('#77716a'), glowE * .7);
   world.sand.material.opacity = Math.max(wLand * (1 - wSpace), reef) * (1 - s.map) * (1 - wNet); tint(world.sand.material);
   world.regolith.material.opacity = wMoon * (1 - reef); tint(world.regolith.material).multiply(C('#b3b1aa'));
@@ -512,14 +554,14 @@ function frame(s, A, opts) {
   [world.sand, world.regolith].forEach(m => { m.visible = m.material.opacity > .01; m.material.transparent = m.material.opacity < .995; m.material.depthWrite = !m.material.transparent; });
   floorMat.opacity = 1 - wOrbit; floorMat.transparent = wOrbit > .001; floorMat.depthWrite = !floorMat.transparent;
   world.floor.visible = wOrbit < .995 && !(world.sand.material.opacity > .995 || world.regolith.material.opacity > .995);
-  world.earth.visible = wOrbit > .01; world.earth.material.uniforms.op.value = wOrbit;
+  world.earth.visible = world.air.visible = wOrbit > .01; world.earth.material.uniforms.op.value = world.air.material.uniforms.op.value = wOrbit;
   // fog carries the sky color, thick under water
   const fogCol = sk[2].clone();
   scene.fog = scene.fog || new THREE.Fog(fogCol, 30, 160);
   scene.fog.color.copy(fogCol); scene.fog.near = lerp(lerp(40, 24, wLand), 6, reef); scene.fog.far = lerp(lerp(160, 120, wLand), 30, reef) + wSpace * 200;
 
   // light: a high gallery window; a low warm sun on the land; a hard sun in space
-  key.position.set(lerp(-8, -9, wLand), lerp(10, 5, wLand), lerp(4.5, 4, wLand)).lerp(new THREE.Vector3(-8, 6, 3), wSpace);
+  key.position.set(lerp(-5.5, -9, wLand), lerp(14, 5, wLand), lerp(6, 4, wLand)).lerp(new THREE.Vector3(-8, 6, 3), wSpace);
   key.color.copy(C('#fff4e2')).lerp(C('#ffd9a8'), wLand).lerp(C('#ffffff'), wSpace).lerp(C('#bfe6ee'), reef);
   key.intensity = lerp(lerp(2.7, 3.3, wLand), 4.2, wSpace) * lerp(1, .55, reef) * (1 - glowE * .85);
   key.shadow.radius = lerp(lerp(7, 3, wLand), 1.2, wSpace);

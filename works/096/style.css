@@ -38,6 +38,8 @@ i { font-style: italic; }
 .stage canvas.gl.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .stage canvas.gl { transition: none; } }
 .stage #stage { position: relative; }
+/* a soft falloff at the corners, as a lens gives */
+[data-stage="3d"] .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 42%, transparent 58%, rgba(28, 22, 14, .13) 100%); }
 .stage .seed { position: absolute; left: 14px; bottom: 10px; font-size: 12px; color: var(--soft); transition: color .4s; }
 .stage.dark .seed { color: rgba(232, 228, 218, .72); }
 .stage .toast { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); max-width: 80%; padding: 6px 12px; border-radius: 15px; background: var(--ink); color: var(--ground); font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
