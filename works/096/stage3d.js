@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createNeighbors } from './neighbors.js';
+import { createHandKit } from './handkit.js';
 
 const host = document.querySelector('.stage');
 const overlay = document.getElementById('stage');
@@ -531,6 +532,8 @@ new ResizeObserver(size).observe(host); size();
 const tmp = new THREE.Vector3(), box = new THREE.Box3();
 // the works of each stop, standing around yours
 const nb = createNeighbors({ THREE, scene, pieceGeometry, MAT, blobTex, fade, clamp, lerp, smoothstep, C });
+const hk = createHandKit({ THREE, scene, pieceGeometry, physical, fade, clamp, lerp, smoothstep, C, blobTex });
+const workAt = { x: 0, r: 1 };
 const start = performance.now();
 function frame(s, A, opts) {
   build(A, opts.pare, opts.holes);
@@ -749,6 +752,8 @@ function frame(s, A, opts) {
 
   camera.updateMatrixWorld();
   const neighbors = nb.update(opts.pos ?? 0, { workHalfW: Math.max(sz.x, sz.z) / 2, glowE, hidden: s.hidden, wSpace, dark: darkScene > .5, camera, keepOut: opts.keepOut, constellation: opts.century || 0 });
+  const kit = hk.update(opts.handKit || 0, { workHalfW: Math.max(sz.x, sz.z) / 2, camera });
+  workAt.x = ctr.x; workAt.top = box.max.y; workAt.r = Math.max(.9, Math.max(sz.x, sz.z) / 2 + .55);
   renderer.render(scene, camera);
   window.Stage3D.frames++;
   if (window.Stage3D.frames === 2) canvas.classList.add('on');
@@ -758,7 +763,7 @@ function frame(s, A, opts) {
   const proj = v => { tmp.copy(v).project(camera); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; };
   const g0 = proj(new THREE.Vector3(ctr.x, 0, 0)), gt = proj(new THREE.Vector3(ctr.x, Math.max(box.max.y, .1), 0));
   const gl = proj(new THREE.Vector3(box.min.x, 0, 0)), gr = proj(new THREE.Vector3(box.max.x, 0, 0));
-  return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5, neighbors };
+  return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5, neighbors, kit };
 }
 
 // marks walked into the land are kept on the ground, so they stay put while the camera moves
@@ -766,7 +771,16 @@ const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vecto
 function toGround(u, v) { ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera); const hit = ray.ray.intersectPlane(groundPlane, new THREE.Vector3()); return hit && hit.distanceTo(camera.position) < 150 ? [hit.x, hit.z] : null; }
 function toScreen(x, z) { tmp.set(x, 0, z).project(camera); return [(tmp.x + 1) / 2, (1 - tmp.y) / 2]; }
 window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, view, setView,
-  pick: (u, v) => nb.pick(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera), hover: id => nb.setHover(id), select: id => nb.setSelected(id), anchor: id => nb.anchor(id, camera), renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
+  pick: (u, v) => nb.pick(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera), hover: id => nb.setHover(id), select: id => nb.setSelected(id), anchor: id => nb.anchor(id, camera),
+  // the kit on the floor: pick a piece up, carry it over the floor, and tell whether it is over your stack
+  pickKit: (u, v) => hk.pick(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera), hoverKit: t => hk.setHover(t),
+  carry: (type, u, v) => {
+    let gr = type ? toGround(u, v) : null;
+    const over = !!type && (window.Stage3D.pickWork(u, v) || (!!gr && Math.hypot(gr[0] - workAt.x, gr[1]) < workAt.r));
+    // over your stack, the piece hovers just above its top, where it will go
+    hk.setCarry(type, over ? [workAt.x, 0] : gr, over, over ? workAt.top + .2 : null); return over; },
+  pickWork: (u, v) => { ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera); return ray.intersectObject(work, true).some(h => h.object.visible && (h.object.material.opacity ?? 1) > .3); },
+  renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
 document.documentElement.dataset.stage = '3d';
 window.dispatchEvent(new Event('stage3d'));
 const idle = window.requestIdleCallback || (f => setTimeout(f, 400));

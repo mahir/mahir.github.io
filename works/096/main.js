@@ -18,6 +18,7 @@
     disk:     { name: 'Disk',     h: .24, w: .78, kind: 'lathe', mat: 'marble' },
   };
   const TYPES = Object.keys(KIT);
+  window.KIT = KIT; // the 3D stage lays the same kit on the floor
   const MATS = {
     bronze: ['#4a3414', '#a8792c', '#f3d79a', '#7a5520'],
     marble: ['#9b958a', '#ddd7ca', '#fbf8f1', '#c2bcb0'],
@@ -46,6 +47,7 @@
   /* ---------- state ---------- */
   const NUM = ['plinth', 'fuse', 'lift', 'hang', 'turn', 'units', 'extent', 'matter', 'alive', 'site'];
   let stack = [], pare = .4, choice = 'none', reentry = 2041, p = 0, target = 0, playing = false;
+  let kitW = 0, carrying = null, paring = null, kitUsed = false, pareUsed = false; // the kit on the floor, and the piece in hand
   let cen = 0, cenT = 0; // the century overview: its target, and where the scene is on the way there
   let openCard = null, place = null, tear = 0, dragTry = null;
   // what the visitor has done at each stop: per-move overrides of the state, keyed by move index
@@ -483,10 +485,16 @@
   // With the 3D stage: it draws the world and the work; this canvas draws only what sits on top of it.
   function draw3d(g, s) {
     const A = assemble(s);
-    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad(), keepOut: keepOut(), century: cen });
+    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad(), keepOut: keepOut(), century: cen, handKit: kitW });
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
     lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
     drawNeighbors(g, r.neighbors || [], r);
+    // the kit on the floor says what it is for, until it has been used once
+    if (r.kit && r.kit.length && !kitUsed && !carrying) {
+      const xs = r.kit.map(k => k.u * W), y = Math.max(...r.kit.map(k => k.v * H)) + 34, x = Math.max(110, Math.min(W - 110, xs.reduce((a, b) => a + b, 0) / xs.length));
+      g.save(); g.globalAlpha = r.kit[0].a * .9; g.textAlign = 'center'; g.fillStyle = lastDark ? 'rgba(239,235,226,.85)' : 'rgba(28,27,24,.75)';
+      g.font = 'italic 14px Iowan Old Style, Palatino, Georgia, serif'; g.fillText('Pick up a piece, set it on your stack', x, Math.min(H - 20, y)); g.restore();
+    }
     if (cen > .05) { // in the century, your work is named at its place on the ring
       g.save(); g.globalAlpha = Math.min(1, cen * 1.5); g.textAlign = 'center'; g.fillStyle = 'rgba(255,226,176,.95)'; g.font = '600 12px Helvetica, Arial, sans-serif';
       g.fillText('Your work', r.cx, r.ground + 20); g.fillStyle = 'rgba(239,235,226,.6)'; g.font = '11px Helvetica, Arial, sans-serif'; g.fillText(MOVES[Math.round(p)].span, r.cx, r.ground + 34); g.restore();
@@ -801,6 +809,12 @@
     if (i === 8) { drawing = [markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)].filter(Boolean); marks.push(drawing); cv.setPointerCapture(e.pointerId); }
     // anywhere else, dragging the stage turns the camera around the work; two fingers zoom
     const own = i === 6 || i === 8 || (i === 10 && blendState(p).site > .6);
+    if (window.Stage3D && window.Stage3D.view && touches.size === 0) {
+      const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+      const t = kitW > .5 && Stage3D.pickKit?.(u, v);
+      if (t) { carrying = { type: t, over: false }; Stage3D.carry(t, u, v); cv.setPointerCapture(e.pointerId); cv.classList.add('turning'); return; }
+      if (i >= 0 && i <= 2 && stack.length && e.pointerType === 'mouse' && Stage3D.pickWork?.(u, v)) { paring = { y: e.clientY, pare }; cv.setPointerCapture(e.pointerId); return; }
+    }
     if (window.Stage3D && window.Stage3D.view) {
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: Stage3D.view.zoom }; orbit = null; }
@@ -811,6 +825,10 @@
   cv.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
     if (drawing) { const pt = markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (pt) drawing.push(pt); return; }
+    if (carrying) { carrying.over = Stage3D.carry(carrying.type, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); return; }
+    if (paring) { pare = Math.max(0, Math.min(1, paring.pare + (paring.y - e.clientY) / r.height * 1.6)); pareUsed = true; $('pare').value = pare; $('pare').dispatchEvent(new Event('input')); return; }
+    if (e.pointerType === 'mouse' && !orbit && kitW > .5 && window.Stage3D?.pickKit) { const t = Stage3D.pickKit((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); Stage3D.hoverKit(t); if (t) { cv.classList.add('over'); return; } }
+    if (e.pointerType === 'mouse' && !orbit && Math.round(p) <= 2 && !cenT && window.Stage3D?.pickWork) cv.classList.toggle('pare', Stage3D.pickWork((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height));
     if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
     if (tapAt && Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 6) tapAt = null;
     if (!orbit && !drawing && !tipFrom && e.pointerType === 'mouse' && window.Stage3D?.pick) { const id = Stage3D.pick((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); Stage3D.hover(id); cv.classList.toggle('over', !!id); }
@@ -822,7 +840,12 @@
       tear = 1; dragTry = null; toast('Moved, it is destroyed. Serra said so of Tilted Arc, removed in 1989.');
     }
   });
-  const endPointer = e => { if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; if (cenT && byId[id] && openCard !== id) goTo(MOVES.findIndex(m => m.n === byId[id].move)); openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  const endPointer = e => {
+    if (carrying) { const c = carrying; carrying = null; Stage3D.carry(null); cv.classList.remove('turning');
+      if (c.over && e.type === 'pointerup' && stack.length < 6) { stack.push({ type: c.type, base: !['bird', 'egg', 'disk'].includes(c.type) }); kitUsed = true; changed(); toast(`${KIT[c.type].name} goes on top. Drag your stack up or down to pare it.`); }
+      return; }
+    if (paring) { paring = null; return; }
+    if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; if (cenT && byId[id] && openCard !== id) goTo(MOVES.findIndex(m => m.n === byId[id].move)); openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
   window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
   // zoom with a trackpad pinch or ctrl + wheel; a plain wheel still scrolls the page
   cv.addEventListener('wheel', e => { if (!e.ctrlKey || !window.Stage3D?.view) return; e.preventDefault(); setView({ zoom: Stage3D.view.zoom * Math.exp(e.deltaY * .01) }); }, { passive: false });
@@ -877,6 +900,9 @@
     } else tw = null;
     soften(blendState(p), dt);
     cen += (cenT - cen) * (REDUCED ? 1 : 1 - Math.exp(-dt / .6)); if (Math.abs(cenT - cen) < .002) cen = cenT;
+    // the kit lies on the floor at the first two stops, while there is room on the stack
+    const kitT = Math.max(0, Math.min(1, (1.6 - p) / .5)) * (1 - cen) * (stack.length < 6 || carrying ? 1 : 0);
+    kitW += (kitT - kitW) * (REDUCED ? 1 : 1 - Math.exp(-dt / .35)); if (Math.abs(kitT - kitW) < .002) kitW = kitT;
     tear = Math.max(0, tear - dt * .5);
     if (playing && Math.abs(p - 15) < .3 && !carving && carve < 1) carving = true; // Play sends the toolpath on its own
     if (carving) { carve = Math.min(1, carve + dt / 4); if (carve >= 1) { carving = false; if (Math.round(p) === 15) renderAct(15); } }
