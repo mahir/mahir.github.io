@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createNeighbors } from './neighbors.js';
 import { createHandKit } from './handkit.js';
+import { createStudio } from './studio.js';
 
 const host = document.querySelector('.stage');
 const overlay = document.getElementById('stage');
@@ -534,12 +535,15 @@ const tmp = new THREE.Vector3(), box = new THREE.Box3();
 const nb = createNeighbors({ THREE, scene, pieceGeometry, MAT, blobTex, fade, clamp, lerp, smoothstep, C });
 const hk = createHandKit({ THREE, scene, pieceGeometry, physical, fade, clamp, lerp, smoothstep, C, blobTex });
 const workAt = { x: 0, r: 1 };
+const skylight = createStudio({ THREE, scene, C, glowTex });
 const start = performance.now();
 function frame(s, A, opts) {
   build(A, opts.pare, opts.holes);
   const t = (performance.now() - start) / 1000;
   const ex = s.extent, cen = smoothstep(0, 1, opts.century || 0), keep = 1 - cen;
   const wRoom = clamp(1 - Math.max(0, ex - 1) / .9) * (1 - s.map) * keep;
+  // the first stops are a studio: grey plaster, a skylight, dust in the light
+  const wStudio = smoothstep(0, 1, clamp((1.8 - (opts.pos ?? 0)) / .8)) * wRoom;
   // orbit belongs to the way up (moves 13 to 16); coming back down from the network, the world goes straight to land
   const upward = clamp(15.5 - (opts.pos ?? 0)), down = 1 - upward;
   const wNet = lerp(clamp(ex - 3), clamp((ex - 2) / 2), down) * keep;
@@ -562,19 +566,20 @@ function frame(s, A, opts) {
   mixc(sk, ['#2f6a79', '#2c5f6d', '#1f4652'], reef);
   mixc(sk, ['#3b3935', '#34322e', '#2d2b28'], glowE * .85);
   mixc(sk, ['#dfe3e6', '#e2e3e0', '#e6e3dc'], s.map * keep);
-  mixc(sk, ['#04060b', '#080d18', '#121a2b'], cen); // the century, seen from above at night
+  mixc(sk, ['#04060b', '#080d18', '#121a2b'], cen);
+  mixc(sk, ['#c9c4bb', '#c6c0b6', '#bdb6aa'], wStudio * .85); // the century, seen from above at night
   skyU.hazeC.value.copy(C('#f2dfbd')).multiplyScalar(.22 * wLand * (1 - reef) * (1 - glowE) * (1 - wSpace)).add(C('#2c4f86').multiplyScalar(.35 * wNet * (1 - reef)));
   skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet, cen) * (1 - reef * keep);
   cornerMat.opacity = wRoom * (1 - glowE * .5); world.cornerW.visible = world.cornerF.visible = wRoom > .01;
   wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = world.side2.visible = wRoom > .01;
-  wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5);
+  wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5).lerp(C('#d3cdc2'), wStudio * .85);
   scene.environmentIntensity = 1 - glowE * .75;
   hillMat.opacity = wLand * (1 - reef) * (1 - smoothstep(0, .45, wSpace)); world.hills.visible = hillMat.opacity > .01;
   cityMat.opacity = s.map * keep; world.city.visible = cityMat.opacity > .01;
   world.net.material.opacity = wNet * .8; world.net.visible = wNet > .01;
   // floor: plaster, then sand or regolith on top of it
   floorMat.color.copy(C('#e6e0d4')).lerp(C('#d6c6a6'), wLand).lerp(C('#6d685f'), glowE * .7).lerp(C('#8f8c87'), s.map)
-    .lerp(C('#06080b'), Math.max(wOrbit, wSpace)).lerp(C('#080b11'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8 * keep).lerp(C('#0a0d14'), cen);
+    .lerp(C('#06080b'), Math.max(wOrbit, wSpace)).lerp(C('#080b11'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8 * keep).lerp(C('#0a0d14'), cen).lerp(C('#c4bcae'), wStudio * .6);
   floorMat.roughness = lerp(lerp(.8, .35, wNet), .4, cen); floorMat.envMapIntensity = lerp(lerp(.5, .06, wNet), .05, cen); // the network floor is a dark glass
   const tint = m => m.color.copy(C('#ffffff')).lerp(C('#bfe0dc'), reef * .4).lerp(C('#3a3935'), s.text * .75).lerp(C('#77716a'), glowE * .7);
   world.sand.material.opacity = Math.max(wLand * (1 - wSpace), reef * keep) * (1 - s.map) * (1 - wNet); tint(world.sand.material);
@@ -600,6 +605,9 @@ function frame(s, A, opts) {
   hemi.groundColor.copy(C('#b8ab95')).lerp(C('#a88d63'), wLand).lerp(C('#222'), wSpace);
   hemi.intensity = lerp(lerp(.65, .7, wLand), .12, wSpace) * (1 - glowE * .7) * lerp(1, .55, cen);
   hemi.color.lerp(C('#4a5a78'), cen * .6); key.intensity *= lerp(1, .8, cen);
+  // under the skylight: the light comes from high above, and the room around it falls a little dim
+  hemi.intensity *= lerp(1, .62, wStudio); key.position.lerp(new THREE.Vector3(-2.6, 15, -1.2), wStudio); key.intensity *= lerp(1, 1.15, wStudio);
+  skylight.update(wStudio, t, reduced);
   rim.intensity = lerp(.6, 1.4, wSpace);
   rim.position.set(6, 4, -8);
   pool.intensity = 70 * wRoom * (1 - glowE) * (1 - spec * .6); pool.position.set(cam.target.x + .5, 9.5, 3.5); pool.target.position.set(cam.target.x, 2.6, -7); pool.target.updateMatrixWorld();
@@ -741,8 +749,10 @@ function frame(s, A, opts) {
   // the visitor's own view: an offset from the framed one, eased a little so a drag feels weighted
   const vk = 1 - Math.exp(-dtc / .09);
   for (const k of ['az', 'el', 'zoom']) viewNow[k] = lerp(viewNow[k], view[k], opts.jump ? 1 : vk);
-  const az = (reduced || view.held ? -.18 : -.18 + Math.sin(t * .07) * .07) + viewNow.az, el = clamp(.085 + wLand * .03 + cen * .46 + viewNow.el, .02, 1.25);
-  const dv = cam.dist * viewNow.zoom;
+  const az = (reduced || view.held ? -.18 : -.18 + Math.sin(t * .07) * .07) + viewNow.az, el = clamp(.085 + wLand * .03 + cen * .46 + viewNow.el, .02, 1.25) + .09 * (reduced ? 0 : smoothstep(0, 1, clamp(1 - t / 4.5)));
+  // on arrival the camera drifts in from a little farther and higher, settling over four seconds
+  const intro = reduced ? 0 : smoothstep(0, 1, clamp(1 - t / 4.5));
+  const dv = cam.dist * viewNow.zoom * (1 + .42 * intro);
   camera.position.set(cam.target.x + Math.sin(az) * dv * Math.cos(el), cam.target.y + Math.sin(el) * dv + .3 * Math.cos(el), cam.target.z + Math.cos(az) * dv * Math.cos(el));
   camera.lookAt(cam.target);
   const kT = cam.target.clone().setZ(0); // the light stays on your work while the camera backs away
