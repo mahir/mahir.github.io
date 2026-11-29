@@ -8,55 +8,42 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
+<div class="dark">
 <header class="top">
   <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
   <p class="work"><span>Sketch</span>One test, five graders</p>
 </header>
 
-<main>
-  <section class="lede">
-    <h1>One test, five graders</h1>
+<section class="lede">
+  <h1>One test, five graders</h1>
+  <div class="pitch">
     <p class="dek">Before you read on: which answer would you send?</p>
-    <p class="setup">Tern Street Cycles is a made-up bike shop with a help page, and a system that answers its customers from that page. Here are five questions with three answers each. Pick the answer you would want sent. <a href="#story" id="skip">Skip to the result</a></p>
-  </section>
+    <p class="setup">Tern Street Cycles is a made-up bike shop with a help page, and a system that answers its customers from that page. Here are five questions with three answers each. Pick the answer you would want sent. <a href="#lab" id="skip">Skip to the test</a></p>
+  </div>
+</section>
 
-  <section class="quiz" id="quiz" aria-live="polite"></section>
+<section class="quiz" id="quiz" aria-live="polite"></section>
+<section class="yours" id="you" hidden></section>
 
-  <section class="yours" id="you" hidden></section>
-
-  <section class="lede after" id="story">
-    <div class="story">
-      <p>Now say the team has three versions of that system. One answers at length, one in a line or two, one in a paragraph. To pick one, the team runs a test: all three answer the same 200 questions, and a grader marks every answer out of 5.</p>
-      <p>To mark an answer, the grader needs a rubric: how much it counts to be correct, to be complete and to be brief. You just used one, whether you chose it or not. A fact-checker and a reader in a hurry would not weigh those the same.</p>
-    </div>
-    <p class="claim"><b>The point.</b> A test result is usually read like a thermometer: this version scored 3.9, so it is the best. This page shows that the result mostly reflects the rubric. Weigh brevity and the short version wins. Weigh completeness and the long one wins. Under many rubrics the gap is too small to name a winner at all. So &ldquo;which is better?&rdquo; has no answer until someone decides what the product is for. This is false when one version is better at everything, and a switch below lets you check that.</p>
-  </section>
-
-  <section class="how" aria-label="How to read the page">
-    <h2>How to read it</h2>
-    <ol>
-      <li><b>The triangle</b> is every possible rubric. Each corner puts all the weight on one quality.</li>
-      <li><b>The colors</b> show which version is ahead there. Strong color is a clear win; pale color is ahead, but too close to call.</li>
-      <li><b>The white dot</b> is your rubric. Drag it and the scoreboard changes.</li>
-      <li><b>The five numbered dots</b> are five graders a team might ask. They do not agree.</li>
-    </ol>
-  </section>
-
-  <section class="lab" id="lab">
+<section class="lab" id="lab">
+  <div class="intro">
+    <h2>Now the test</h2>
+    <p>The team has three versions of that system. One answers at length, one in a line or two, one in a paragraph. To pick one, all three answer the same set of questions, 200 to begin with, and a grader marks every answer out of 5. To mark an answer the grader needs a rubric: how much it counts to be correct, to be complete and to be brief. You just used one, whether you chose it or not.</p>
+    <p class="do">Every dot below is one answer, placed by its mark. Drag the white dot in the triangle to change the rubric, and the same answers are marked again.</p>
+  </div>
+  <div class="bench">
     <div class="map">
       <canvas id="tri" tabindex="0" role="application" aria-label="The rubric, as a point in a triangle of three weights. Drag it, or use the arrow keys."></canvas>
-      <p class="key"><span class="sw solid"></span>a clear win <span class="sw pale"></span>ahead, but too close to call <span class="dot">1</span>a grader's rubric <span class="dot you"></span>your rubric <span class="fit" id="fitkey" hidden><span class="stip"></span>rubrics that fit your picks</span></p>
-    </div>
-
-    <div class="read">
       <dl class="weights" id="weights" aria-live="polite"></dl>
-      <ol class="board" id="board"></ol>
-      <p class="scale" aria-hidden="true"><span>2.5</span><span>3</span><span>3.5</span><span>4</span><span>4.5</span></p>
+      <p class="key"><span class="sw solid"></span>a clear win <span class="sw pale"></span>ahead, but too close to call <span class="dot">1</span>a grader&rsquo;s rubric <span class="dot you"></span>your rubric <span class="fit" id="fitkey" hidden><span class="stip"></span>rubrics that fit your picks</span></p>
+    </div>
+    <div class="read">
+      <canvas id="test" role="img" aria-label="The marks of every answer from each version, under the rubric chosen."></canvas>
       <p class="verdict" id="verdict" aria-live="polite"></p>
       <p class="flip" id="flip"></p>
-
       <div class="controls">
         <div class="seg" role="group" aria-label="Answers in the test">
           <span>Answers</span>
@@ -66,23 +53,61 @@
         </div>
         <label class="swap"><input type="checkbox" id="best"> Swap Middle for a version that is better at all three</label>
       </div>
-      <p class="shares" id="shares"></p>
+      <p class="peek" id="peek"></p>
     </div>
+  </div>
+  <noscript><p class="plain">The five questions and the test need scripts: the answers are marked in your browser. What the test shows is written out below.</p></noscript>
+</section>
+</div>
+
+<main>
+  <section class="point">
+    <h2>What the test measured</h2>
+    <div class="cols">
+      <p class="claim">A test result is usually read like a thermometer: this version scored 3.9, so it is the best. This page shows that the result mostly reflects the rubric. Weigh brevity and the short version wins. Weigh completeness and the long one wins. Under many rubrics the gap is too small to name a winner at all.</p>
+      <p class="claim">So &ldquo;which is better?&rdquo; has no answer until someone decides what the product is for. This is false when one version is better at everything, and the switch under the test lets you check that: with it on, the whole triangle is one color.</p>
+    </div>
+    <p class="shares" id="shares"><!-- gen:shares -->Of every rubric in the triangle, at 200 answers: Long wins 18%, Short wins 32%, Middle wins 5%, and 44% name no winner.<!-- /gen:shares --></p>
   </section>
 
   <section class="graders">
     <h2>The same test, under five rubrics</h2>
-    <p class="note" id="gsum"></p>
-    <table>
-      <thead><tr><th></th><th>Grader</th><th>Correct / Complete / Brief</th><th>Order, with average marks out of 5</th><th>Result</th></tr></thead>
-      <tbody id="gbody"></tbody>
-    </table>
+    <p class="note" id="gsum"><!-- gen:gsum -->Five rubrics a team could defend, each used to mark all 200 answers from each version. They put 3 different versions ahead, and 2 of the five have a gap wide enough to call a win.<!-- /gen:gsum --></p>
+    <div class="five" id="five">
+      <table class="plaintable">
+        <thead><tr><th>Grader</th><th>Correct / Complete / Brief</th><th>Order, with average marks out of 5</th><th>Result</th></tr></thead>
+        <tbody>
+<!-- gen:graders -->
+          <tr><td><b>Fact-checker</b><small>wrong is wrong, the rest is style</small></td><td>70 / 20 / 10</td><td>Long 4.03, Middle 4.00, Short 3.99</td><td>Too close to call</td></tr>
+          <tr><td><b>Support lead</b><small>nobody should have to ask twice</small></td><td>35 / 50 / 15</td><td>Long 4.02, Middle 3.94, Short 3.66</td><td>Too close to call</td></tr>
+          <tr><td><b>All-rounder</b><small>a third each</small></td><td>34 / 33 / 33</td><td>Middle 3.93, Short 3.89, Long 3.69</td><td>Too close to call</td></tr>
+          <tr><td><b>Editor</b><small>right, and no longer than it needs to be</small></td><td>35 / 20 / 45</td><td>Short 4.06, Middle 3.92, Long 3.47</td><td>Short wins</td></tr>
+          <tr><td><b>Reader in a hurry</b><small>the answer, now</small></td><td>20 / 15 / 65</td><td>Short 4.15, Middle 3.88, Long 3.14</td><td>Short wins</td></tr>
+<!-- /gen:graders -->
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <noscript><p class="note">This sketch needs scripts: it marks the answers in your browser.</p></noscript>
+  <section class="keep" id="keep" hidden>
+    <h2>Your rubric, in one line</h2>
+    <p class="line" id="line"></p>
+    <p class="link"><button type="button" class="btn" id="copy">Copy a link to this rubric</button><span id="copied" aria-live="polite"></span></p>
+  </section>
+
+  <section class="made">
+    <h2>How this page works</h2>
+    <ul>
+      <li><b>Everything is made up.</b> The shop, its help page, the three versions, the five graders and every answer. No real system was tested.</li>
+      <li><b>An answer in the test is three numbers.</b> How correct, how complete and how brief it is, each from 0 to 1. Only the fifteen answers in the opening questions have words.</li>
+      <li><b>A mark is worked out, not typed in.</b> It is 1 plus 4 times the rubric&rsquo;s weights applied to those three numbers. The marks are computed in your browser.</li>
+      <li><b>&ldquo;Too close to call&rdquo; is a rule.</b> The gap between the top two versions must be more than twice its standard error, counted over the answers to the same questions, with the grader&rsquo;s own noise added.</li>
+      <li><b>The claim is about this model.</b> It shows how a result can follow the rubric. It does not say how often that happens in real tests.</li>
+    </ul>
+  </section>
 </main>
 
-<footer><p>A sketch, not yet numbered. Every version, grader and answer here is made up, and the marks are worked out in your browser. <a href="/">Home</a></p></footer>
+<footer><p>A sketch by <a href="/">Mahir Yavuz</a>. It is not one of the numbered experiments.</p></footer>
 
 <script src="model.js"></script>
 <script src="quiz.js"></script>
