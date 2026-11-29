@@ -276,42 +276,60 @@ function bigCanvas(w, h) {
   c.fillStyle = '#f00'; c.fillRect(w - 1, h - 1, 1, 1);
   return c.getImageData(w - 1, h - 1, 1, 1).data[0] === 255 ? cv : (cv.width = cv.height = 0, null);
 }
-async function save() {
-  if (!cur || saving) return;
-  saving = true;
-  const btn = $('save'), label = btn.innerHTML, made = cur;
-  btn.disabled = true; btn.textContent = 'Printing…';
-  const pause = () => new Promise((r) => setTimeout(r, 30));
+// one print at n × the sheet; null when the browser could not make it at that size
+async function printAt(made, n) {
+  const out = bigCanvas(W * n, H * n);
+  if (!out) return null;
+  const oc = out.getContext('2d');
+  const tile = document.createElement('canvas');
+  tile.width = W; tile.height = H;
   try {
-    await pause();
-    let n = 3, out = bigCanvas(W * 3, H * 3);
-    if (!out) { n = 2; out = bigCanvas(W * 2, H * 2); }
-    if (!out) { n = 1; out = bigCanvas(W, H); }
-    const oc = out.getContext('2d');
-    const tile = document.createElement('canvas');
-    tile.width = W; tile.height = H;
     for (let ty = 0; ty < n; ty++) for (let tx = 0; tx < n; tx++) {
       const pr = new Press(made.plate, tile, n > 1 ? { x: tx * W, y: ty * H, k: n, paper: W * 1.5 } : null);
       pr.frame(made.plate.end + 60);
       oc.drawImage(tile, tx * W, ty * H);
       pr.dispose();
-      await pause();
+      await new Promise((r) => setTimeout(r, 30));
     }
+    return await new Promise((r) => out.toBlob(r, 'image/jpeg', 0.92));
+  } finally {
     tile.width = tile.height = 0;
-    const blob = await new Promise((r) => out.toBlob(r, 'image/jpeg', 0.92));
     out.width = out.height = 0;
-    if (!blob) throw new Error('no picture');
+  }
+}
+async function save() {
+  if (!cur || saving) return;
+  saving = true;
+  const btn = $('save'), label = btn.innerHTML, made = cur;
+  btn.disabled = true; btn.textContent = 'Printing…';
+  let said = label;
+  try {
+    await new Promise((r) => setTimeout(r, 30));
+    // the largest print this browser can hold; a failure at one size tries the next
+    let blob = null, n = 3;
+    for (; n >= 1 && !blob; n--) {
+      try { blob = await printAt(made, n); } catch (e) { console.warn('print at', n, e); }
+    }
+    n++;
+    if (!blob) throw new Error('no picture at any size');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `${made.city.id}-no-024-print.jpg`;
+    a.hidden = true;
+    document.body.append(a);
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     status.textContent = `${made.city.name} saved, ${W * n} by ${H * n} pixels.`;
+    said = 'Saved';
   } catch (e) {
     console.error(e);
     status.textContent = 'The poster could not be saved.';
+    said = 'Not saved';
   } finally {
-    btn.innerHTML = label; btn.disabled = false; saving = false;
+    // say how it went on the button itself, then put the label back
+    btn.textContent = said;
+    setTimeout(() => { btn.innerHTML = label; btn.disabled = false; saving = false; }, said === label ? 0 : 2200);
   }
 }
 
