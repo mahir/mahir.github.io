@@ -32,6 +32,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = (h) => new THREE.Color(h);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 // a studio for reflections: a dark room with a large softbox overhead, a tall strip to the left, a low warm bounce
 function studio() {
@@ -137,6 +138,15 @@ const MAT = {
   oak: { color: C('#ffffff'), map: TEX.oak, metalness: 0, roughness: .62, roughnessMap: TEX.oakRough, clearcoat: .15, env: .6 },
 };
 const PAPER = C('#f3f0e8');
+const WHITE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); WHITE.colorSpace = TEX.oak.colorSpace; WHITE.needsUpdate = true;
+// a shadow that thins with its piece: the depth pass drops a dithered share of fragments
+function fadingShadow(u) {
+  const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  d.onBeforeCompile = sh => { sh.uniforms.uOp = u;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uOp;')
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) > uOp) discard;'); };
+  return d;
+}
 
 const holeChunk = {
   pars: 'uniform vec4 uHole[3]; uniform float uHoleN; uniform float uHoleW; uniform float uAO; uniform float uAOk; varying vec3 vLocal;',
@@ -151,16 +161,18 @@ const holeChunk = {
 function physical(kind) {
   const m = MAT[kind];
   const mat = new THREE.MeshPhysicalMaterial({
-    color: m.color.clone(), map: m.map || null, metalness: m.metalness, roughness: m.roughness, roughnessMap: m.roughnessMap || null,
+    color: m.color.clone(), map: m.map || WHITE, metalness: m.metalness, roughness: m.roughness, roughnessMap: m.roughnessMap || null,
     clearcoat: m.clearcoat || 0, clearcoatRoughness: m.clearcoatRoughness || 0, sheen: m.sheen || 0, envMapIntensity: m.env,
   });
   mat.userData.kind = kind;
-  mat.userData.u = { uHole: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uHoleN: { value: 0 }, uHoleW: { value: 0 }, uAO: { value: 0 }, uAOk: { value: 1 } };
+  mat.userData.u = { uHole: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uHoleN: { value: 0 }, uHoleW: { value: 0 }, uAO: { value: 0 }, uAOk: { value: 1 }, uMapK: { value: 1 }, uShadow: { value: 1 } };
+  mat.userData.depth = fadingShadow(mat.userData.u.uShadow);
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, mat.userData.u);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + holeChunk.pars)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uMapK;\n' + holeChunk.pars)
+      .replace('#include <map_fragment>', '#ifdef USE_MAP\n  diffuseColor *= mix(vec4(1.), texture2D(map, vMapUv), uMapK);\n#endif')
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + holeChunk.test)
       // where a piece rests on another, its foot sits in its own shadow
       .replace('#include <opaque_fragment>', 'outgoingLight *= mix(1. - uAO * uAOk, 1., smoothstep(0., .09, vLocal.y));\n#include <opaque_fragment>');
@@ -427,10 +439,13 @@ const work = new THREE.Group(); scene.add(work);
 let built = { sig: '' };
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1000);
 const personMat = new THREE.MeshStandardMaterial({ color: C('#2a2926'), roughness: .7, transparent: true });
+const personShadow = { value: 1 }, personDepth = fadingShadow(personShadow);
 const upsideMat = physical('stone');
 
 const plinthGeos = new Map();
 function plinthGeo(w) { const k = w.toFixed(3); if (!plinthGeos.has(k)) { const g = new RoundedBoxGeometry(w * 2, 1, w * 2, 4, .012); g.translate(0, .5, 0); plinthGeos.set(k, g); geoCache.set('plinth' + k, g); } return plinthGeos.get(k); }
+// set a material's opacity; when it crosses into or out of transparency, the program must be rebuilt, or it keeps drawing opaque
+function fade(mat, op, depthAbove = 1) { const tr = op < .999; if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; } mat.opacity = op; mat.depthWrite = !tr || op > depthAbove; }
 function setMap(mat, tex) { if (mat.map === tex) return; if (!!mat.map !== !!tex) mat.needsUpdate = true; mat.map = tex; }
 function build(A, pare, holes) {
   // the plinth's height blends every frame; it only moves the stack, so it is not part of what forces a rebuild
@@ -446,12 +461,12 @@ function build(A, pare, holes) {
   for (let c = 0; c < A.cols; c++) {
     const x = (c - (A.cols - 1) / 2) * gap;
     { const pm = new THREE.Mesh(plinthGeo(A.plinthW), plinthMat);
-      pm.position.set(x, 0, 0); pm.castShadow = pm.receiveShadow = true; work.add(pm); items.push({ mesh: pm, plinth: true }); }
+      pm.position.set(x, 0, 0); pm.castShadow = pm.receiveShadow = true; pm.customDepthMaterial = plinthMat.userData.depth; work.add(pm); items.push({ mesh: pm, plinth: true, col: c }); }
     A.pieces.forEach((o, idx) => {
       const kind = o.fig ? (o.pc.type === 'egg' || o.pc.type === 'disk' ? 'marble' : 'bronze') : KITMAT[o.pc.type];
       const mat = physical(kind); pieceMats.push(mat);
       const geo = pieceGeometry(o.pc.type, o.h, o.w, pare);
-      const mesh = new THREE.Mesh(geo, mat); mesh.position.set(x, o.y, 0); mesh.castShadow = mesh.receiveShadow = true;
+      const mesh = new THREE.Mesh(geo, mat); mesh.position.set(x, o.y, 0); mesh.castShadow = mesh.receiveShadow = true; mesh.customDepthMaterial = mat.userData.depth;
       // holes through the larger pieces, front to back
       if (holes > 0 && !o.rep && o.h > .3 && o.w > .15) {
         mat.userData.u.uHoleN.value = holes;
@@ -462,7 +477,7 @@ function build(A, pare, holes) {
       const cage = new THREE.LineSegments(cageGeometry(o.pc.type, o.h, o.w, pare), new THREE.LineBasicMaterial({ color: C('#2b2925'), transparent: true, opacity: 0, depthWrite: false }));
       cage.position.copy(mesh.position); stackG.add(cage); cages.push(cage);
       mat.userData.u.uAO.value = o.y > .01 ? .38 : .2;
-      items.push({ mesh, o, kind, base: !o.fig, cage });
+      items.push({ mesh, o, kind, base: !o.fig, cage, col: c, idx });
     });
   }
   // moss and coral, scattered over the surfaces
@@ -483,15 +498,15 @@ function build(A, pare, holes) {
   // a person who can stand on the base, and the base turned over
   const person = new THREE.Group();
   // a plain standing figure, a little under life size against the kit, weight on one leg
-  const limb = (r, len, x, y, z = 0, rz = 0, sx = 1, sz = 1) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 8, 20), personMat); m.position.set(x, y, z); m.rotation.z = rz; m.scale.set(sx, 1, sz); m.castShadow = true; person.add(m); return m; };
+  const limb = (r, len, x, y, z = 0, rz = 0, sx = 1, sz = 1) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 8, 20), personMat); m.position.set(x, y, z); m.rotation.z = rz; m.scale.set(sx, 1, sz); m.castShadow = true; m.customDepthMaterial = personDepth; person.add(m); return m; };
   limb(.062, .66, -.075, .41, 0, .025); limb(.062, .66, .078, .41, .02, -.05);          // legs
   limb(.15, .34, 0, 1.0, 0, 0, 1.02, .62);                                                // torso
   limb(.11, .1, 0, .76, 0, 0, 1.35, .7);                                                  // hips
   limb(.042, .56, -.21, .98, 0, .07); limb(.042, .56, .21, .98, 0, -.07);                // arms
   limb(.045, .06, 0, 1.3, 0);                                                             // neck
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.098, 32, 20), personMat); head.scale.set(.9, 1.12, 1); head.position.y = 1.43; head.castShadow = true; person.add(head);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.098, 32, 20), personMat); head.scale.set(.9, 1.12, 1); head.position.y = 1.43; head.castShadow = true; head.customDepthMaterial = personDepth; person.add(head);
   stackG.add(person);
-  const upside = new THREE.Mesh(new RoundedBoxGeometry(A.plinthW * 1.5, .8, A.plinthW * 1.5, 4, .02), upsideMat); upside.castShadow = true; stackG.add(upside);
+  const upside = new THREE.Mesh(new RoundedBoxGeometry(A.plinthW * 1.5, .8, A.plinthW * 1.5, 4, .02), upsideMat); upside.castShadow = true; upside.customDepthMaterial = upsideMat.userData.depth; stackG.add(upside);
   built = { sig, stackG, plinthH: A.plinthH, items, cages, growth, person, upside, plinthMat, pieceMats, figBase: A.pieces.filter(o => !o.fig).reduce((mm, o) => Math.max(mm, o.y + o.h), A.plinthH) };
 }
 const N_GROWTH = 1600;
@@ -528,33 +543,36 @@ function frame(s, A, opts) {
   const mixc = (arr, to, w) => arr.forEach((cc, i) => cc.lerp(C(to[i]), w));
   const sk = [top, mid, low];
   mixc(sk, ['#86a9c2', '#d3dad8', '#eadbbd'], wLand);
-  mixc(sk, ['#040507', '#07080b', '#0c0d10'], wSpace);
+  // the climb passes through the blue of the upper air before it goes black
+  mixc(sk, ['#0b1d48', '#2f5c9e', '#86a7d2'], Math.sin(Math.PI * clamp(wSpace * 1.25)) * .9 * (1 - wNet));
+  mixc(sk, ['#040507', '#07080b', '#0c0d10'], smoothstep(.15, 1, wSpace));
   mixc(sk, ['#03050a', '#070c16', '#14203a'], wNet);
   mixc(sk, ['#2f6a79', '#2c5f6d', '#1f4652'], reef);
   mixc(sk, ['#3b3935', '#34322e', '#2d2b28'], glowE * .85);
   mixc(sk, ['#dfe3e6', '#e2e3e0', '#e6e3dc'], s.map);
-  skyU.hazeC.value.copy(C('#f2dfbd')).multiplyScalar(.22 * wLand * (1 - reef) * (1 - glowE)).add(C('#2c4f86').multiplyScalar(.35 * wNet * (1 - reef)));
+  skyU.hazeC.value.copy(C('#f2dfbd')).multiplyScalar(.22 * wLand * (1 - reef) * (1 - glowE) * (1 - wSpace)).add(C('#2c4f86').multiplyScalar(.35 * wNet * (1 - reef)));
   skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet) * (1 - reef);
   cornerMat.opacity = wRoom * (1 - glowE * .5); world.cornerW.visible = world.cornerF.visible = wRoom > .01;
   wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = wRoom > .01;
   wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5);
   scene.environmentIntensity = 1 - glowE * .75;
-  hillMat.opacity = wLand * (1 - reef); world.hills.visible = hillMat.opacity > .01;
+  hillMat.opacity = wLand * (1 - reef) * (1 - smoothstep(0, .45, wSpace)); world.hills.visible = hillMat.opacity > .01;
   cityMat.opacity = s.map; world.city.visible = s.map > .01;
   world.net.material.opacity = wNet * .8; world.net.visible = wNet > .01;
   // floor: plaster, then sand or regolith on top of it
   floorMat.color.copy(C('#e6e0d4')).lerp(C('#d6c6a6'), wLand).lerp(C('#6d685f'), glowE * .7).lerp(C('#8f8c87'), s.map)
-    .lerp(C('#030405'), wOrbit).lerp(C('#0d121b'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8);
+    .lerp(C('#06080b'), Math.max(wOrbit, wSpace)).lerp(C('#080b11'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8);
   floorMat.roughness = lerp(.8, .35, wNet); floorMat.envMapIntensity = lerp(.5, .06, wNet); // the network floor is a dark glass
   const tint = m => m.color.copy(C('#ffffff')).lerp(C('#bfe0dc'), reef * .4).lerp(C('#3a3935'), s.text * .75).lerp(C('#77716a'), glowE * .7);
   world.sand.material.opacity = Math.max(wLand * (1 - wSpace), reef) * (1 - s.map) * (1 - wNet); tint(world.sand.material);
   world.regolith.material.opacity = wMoon * (1 - reef); tint(world.regolith.material).multiply(C('#b3b1aa'));
   if (world.sand.material.opacity > .01) setMap(world.sand.material, lazyTex('sand'));
   if (world.regolith.material.opacity > .01) setMap(world.regolith.material, lazyTex('regolith'));
-  [world.sand, world.regolith].forEach(m => { m.visible = m.material.opacity > .01; m.material.transparent = m.material.opacity < .995; m.material.depthWrite = !m.material.transparent; });
-  floorMat.opacity = 1 - wOrbit; floorMat.transparent = wOrbit > .001; floorMat.depthWrite = !floorMat.transparent;
+  [world.sand, world.regolith].forEach(m => { m.visible = m.material.opacity > .01; fade(m.material, m.material.opacity > .995 ? 1 : m.material.opacity); });
+  fade(floorMat, 1 - smoothstep(0, .6, wOrbit));
   world.floor.visible = wOrbit < .995 && !(world.sand.material.opacity > .995 || world.regolith.material.opacity > .995);
-  world.earth.visible = world.air.visible = wOrbit > .01; world.earth.material.uniforms.op.value = world.air.material.uniforms.op.value = wOrbit;
+  const earthOp = smoothstep(.5, 1, wOrbit);
+  world.earth.visible = world.air.visible = earthOp > .01; world.earth.material.uniforms.op.value = world.air.material.uniforms.op.value = earthOp;
   // fog carries the sky color, thick under water
   const fogCol = sk[2].clone();
   scene.fog = scene.fog || new THREE.Fog(fogCol, 30, 160);
@@ -563,7 +581,7 @@ function frame(s, A, opts) {
   // light: a high gallery window; a low warm sun on the land; a hard sun in space
   key.position.set(lerp(-5.5, -9, wLand), lerp(14, 5, wLand), lerp(6, 4, wLand)).lerp(new THREE.Vector3(-8, 6, 3), wSpace);
   key.color.copy(C('#fff4e2')).lerp(C('#ffd9a8'), wLand).lerp(C('#ffffff'), wSpace).lerp(C('#bfe6ee'), reef);
-  key.intensity = lerp(lerp(2.7, 3.3, wLand), 4.2, wSpace) * lerp(1, .55, reef) * (1 - glowE * .85);
+  key.intensity = lerp(lerp(2.7, 3.3, wLand), 4.2, wSpace) * lerp(1, .55, reef) * (1 - glowE * .85) * lerp(1, .72, wNet);
   key.shadow.radius = lerp(lerp(7, 3, wLand), 1.2, wSpace);
   hemi.color.copy(C('#f4efe6')).lerp(C('#bcd2e6'), wLand).lerp(C('#20242c'), wSpace).lerp(C('#7fb7c4'), reef);
   hemi.groundColor.copy(C('#b8ab95')).lerp(C('#a88d63'), wLand).lerp(C('#222'), wSpace);
@@ -589,17 +607,30 @@ function frame(s, A, opts) {
   const darkScene = Math.max(wSpace, wNet, reef * .6, glowE * .8);
   const lineCol = C('#2b2925').lerp(C('#d9d4c8'), darkScene);
   const carveY = s.file > .01 ? opts.carve * (A.top + .05) : 1000;
-  clipPlane.constant = carveY + (1 - s.file) * 1000;
+  clipPlane.constant = s.file > .01 ? carveY + (1 - s.file) * (A.top + .1 + Math.abs(work.position.y)) : 1000;
   const fuseT = s.fuse;
   built.stackG.position.y = A.plinthH - built.plinthH;
+  // columns slide apart as a new one rises; a new piece in the column grows up from nothing
+  const colG = A.colG || [1], nCols = colG.reduce((a, b) => a + b, 0), gap = A.plinthW * 2.2, lift0 = A.plinthH - built.plinthH;
+  for (const it of built.items) {
+    // side by side while standing; as the work tips over, the columns turn to lie side by side in depth, not sink into the floor
+    const g = colG[it.col] ?? 1, off = (it.col - (nCols - 1) / 2) * gap, x = off * Math.cos(ang), z = off * Math.sin(ang);
+    it.mesh.position.x = x; it.mesh.position.z = z;
+    if (it.plinth) continue;
+    const o = A.pieces[it.idx]; if (!o) continue;
+    it.mesh.position.y = it.cage.position.y = o.y * g - lift0;
+    it.mesh.scale.y = it.cage.scale.y = Math.max(.001, (o.grow ?? 1) * g); it.cage.position.x = x; it.cage.position.z = z;
+  }
+  const figBase = A.pieces.filter(o => !o.fig).reduce((mm, o) => Math.max(mm, o.y + o.h * (o.grow ?? 1)), A.plinthH) - lift0;
   for (const it of built.items) {
     const mat = it.mesh.material;
     if (it.plinth) {
       // fuse: the painted gallery plinth becomes a block of the same stone as the kit
       const f = clamp(fuseT * 2);
-      it.mesh.scale.y = Math.max(.001, A.plinthH); it.mesh.visible = A.plinthH > .01;
-      mat.color.copy(C('#f2efe9')).lerp(C('#cfc7b6'), f).lerp(PAPER, spec); setMap(mat, spec > .6 ? null : TEX.stone); mat.roughness = lerp(.75, .92, f);
-      mat.opacity = solidVis * (1 - glowW * .9); mat.transparent = mat.opacity < .999; mat.depthWrite = !mat.transparent;
+      const g = colG[it.col] ?? 1; it.mesh.scale.y = Math.max(.001, A.plinthH * g); it.mesh.visible = A.plinthH * g > .01;
+      mat.color.copy(C('#f2efe9')).lerp(C('#cfc7b6'), f).lerp(PAPER, spec); mat.userData.u.uMapK.value = 1 - smoothstep(.3, .75, spec); mat.roughness = lerp(.75, .92, f);
+      fade(mat, solidVis * (1 - glowW * .9));
+      mat.userData.u.uShadow.value = mat.opacity; it.mesh.castShadow = mat.opacity > .01;
       mat.clippingPlanes = s.file > .01 ? [clipPlane] : null;
       continue;
     }
@@ -610,32 +641,44 @@ function frame(s, A, opts) {
     mat.color.copy(base.color).lerp(ref.color, toward);
     mat.metalness = lerp(base.metalness, ref.metalness, toward);
     mat.roughness = lerp(base.roughness, ref.roughness, toward);
-    setMap(mat, toward > .5 ? ref.map || null : base.map || null);
+    // the old grain fades out before the new one fades in, so no texture ever snaps
+    setMap(mat, toward < .5 ? base.map || WHITE : ref.map || WHITE);
+    let mapK = toward < .5 ? 1 - toward * 2 : clamp((toward - .5) / .35);
     // pencil: the solid becomes paper, the cage becomes the drawing
-    mat.color.lerp(PAPER, spec * .92); mat.metalness *= 1 - spec; mat.roughness = lerp(mat.roughness, 1, spec); if (spec > .6) setMap(mat, null);
+    mat.color.lerp(PAPER, spec * .92); mat.metalness *= 1 - spec; mat.roughness = lerp(mat.roughness, 1, spec); mapK *= 1 - smoothstep(.3, .75, spec); mat.userData.u.uMapK.value = mapK;
     mat.emissive.copy(C('#ffd79a')); mat.emissiveIntensity = glowW * 1.1;
     const op = solidVis * clamp(1 - openness * .85) * (1 - glowW * .3);
-    mat.opacity = op; mat.transparent = op < .999; mat.depthWrite = !mat.transparent || op > .5;
+    const opF = it.base ? op : op * clamp(s.own); fade(mat, opF, .5);
     mat.clippingPlanes = s.file > .01 ? [clipPlane] : null;
     mat.userData.u.uHoleW.value = s.holes;
-    it.mesh.visible = op > .01; it.mesh.castShadow = op > .4;
+    it.mesh.visible = op > .01; it.mesh.castShadow = op > .01;
     mat.userData.u.uAOk.value = (1 - spec) * (1 - glowW);
     const cm = it.cage.material;
     cm.color.copy(lineCol).lerp(C('#4aa3c8'), s.file);
     cm.opacity = Math.max(openness * .75, spec * .85, s.file * .9) * (1 - textW);
     it.cage.visible = cm.opacity > .01;
     // figure pieces fade when the figure leaves
-    if (!it.base) { mat.opacity *= s.own; cm.opacity *= s.own; it.mesh.visible = it.mesh.visible && s.own > .01; }
+    if (!it.base) { cm.opacity *= s.own; it.mesh.visible = it.mesh.visible && s.own > .01; }
+    mat.userData.u.uShadow.value = mat.opacity;
   }
   // growth
-  const gN = Math.floor(clamp(s.alive) * N_GROWTH * (s.own > .5 ? 1 : .55)); built.growth.count = gN; built.growth.visible = gN > 0;
+  const gN = Math.floor(clamp(s.alive) * N_GROWTH * (.55 + .45 * clamp(s.own))); built.growth.count = gN; built.growth.visible = gN > 0;
   // the person, and the base turned over
-  built.person.visible = s.person > .01; personMat.opacity = s.person * solidVis; built.person.position.set(0, built.figBase, 0);
-  built.upside.visible = s.upside > .01; built.upside.position.set(0, built.figBase + .4, 0); built.upside.rotation.x = Math.PI;
-  upsideMat.opacity = s.upside; upsideMat.transparent = s.upside < .999;
+  built.person.visible = s.person > .01; personMat.opacity = s.person * solidVis; personShadow.value = personMat.opacity; built.person.position.set(0, figBase, 0);
+  built.upside.visible = s.upside > .01; built.upside.position.set(0, figBase + .4, 0); upsideMat.userData.u.uShadow.value = s.upside; built.upside.rotation.x = Math.PI;
+  fade(upsideMat, s.upside, .5);
 
   /* bounds, contact shadow, trench, glow, wire */
-  box.makeEmpty(); work.traverse(o => { if ((o.isMesh || o.isLineSegments) && o.visible && o.parent.visible && o !== built.growth && (o.material.opacity ?? 1) > .05) box.expandByObject(o, false); });
+  // what frames the camera: the base counts fully; the figure, a person or the turned base count by how present they are,
+  // so the camera eases as they come and go instead of jumping when one passes a threshold
+  const figSet = new Set(); built.items.forEach(it => { if (it.o && !it.base) { figSet.add(it.mesh); figSet.add(it.cage); } });
+  const fadeBox = (root, w) => { if (w < .001) return; const b = new THREE.Box3().expandByObject(root, false); if (b.isEmpty()) return;
+    if (box.isEmpty()) { box.copy(b); return; } box.min.lerp(box.min.clone().min(b.min), w); box.max.lerp(box.max.clone().max(b.max), w); };
+  box.makeEmpty(); work.traverse(o => { if ((o.isMesh || o.isLineSegments) && o.visible && o.parent.visible && o !== built.growth && !figSet.has(o) && o.parent !== built.person && o !== built.upside && (o.material.opacity ?? 1) > .05) box.expandByObject(o, false); });
+  { const b = new THREE.Box3(); built.items.forEach(it => { if (it.o && !it.base && (it.mesh.visible || it.cage.visible)) b.expandByObject(it.mesh, false); });
+    if (!b.isEmpty()) { const w = clamp(s.own) * clamp(solidVis + s.file + spec); if (box.isEmpty()) box.copy(b); else { box.min.lerp(box.min.clone().min(b.min), w); box.max.lerp(box.max.clone().max(b.max), w); } } }
+  if (built.person.visible) fadeBox(built.person, clamp(s.person));
+  if (built.upside.visible) fadeBox(built.upside, clamp(s.upside));
   if (box.isEmpty()) box.set(new THREE.Vector3(-.5, 0, -.5), new THREE.Vector3(.5, 2, .5));
   const ctr = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
   const onFloor = clamp(1 - (box.min.y - .02) / .6) * (1 - wOrbit);
@@ -652,7 +695,7 @@ function frame(s, A, opts) {
     const ct = idle ? .5 + .45 * Math.sin(t * 1.1) : done ? 1.08 : opts.carve;
     const tip = new THREE.Vector3(work.position.x + rad + (done ? .5 : 0), ct * (A.top + .05) + work.position.y, .05);
     reach(new THREE.Vector3(tip.x + 2.1 * k, 0, -.9 * k), tip, k);
-    paint.opacity = steel.opacity = s.file; paint.transparent = steel.transparent = s.file < .999;
+    fade(paint, s.file, .5); fade(steel, s.file, .5);
     spark.position.copy(tip); spark.material.opacity = opts.carving ? .9 * s.file * (reduced ? 1 : .75 + .25 * Math.sin(t * 60)) : 0;
   } else spark.material.opacity = 0;
   world.wire.position.set(work.position.x, box.max.y, 0); world.wire.material.opacity = s.hang * solidVis; world.wire.visible = s.hang > .02;
@@ -663,7 +706,7 @@ function frame(s, A, opts) {
   const fitV = (standing * .5 + .28) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const fitH = (wide * .5 + .6) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
   const dist = Math.max(fitV, fitH) * 1.1 * zoom;
-  const tgt = new THREE.Vector3(ctr.x, Math.max(box.min.y + standing * .46, standing * .42) + (sinkW > .5 ? .4 : 0), 0);
+  const tgt = new THREE.Vector3(ctr.x, Math.max(box.min.y + standing * .46, standing * .42) + .4 * smoothstep(.3, .7, sinkW), 0);
   if (sinkW > .3 || s.hidden > .3) tgt.y = lerp(tgt.y, .5, Math.max(sinkW, s.hidden));
   if (!cam.ready) { cam.target.copy(tgt); cam.dist = dist; cam.ready = true; }
   const dtc = Math.min(.1, t - (cam.t ?? t)); cam.t = t;

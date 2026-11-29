@@ -169,16 +169,17 @@
     const items = [];
     const base = stack.filter(pc => pc.base), figs = stack.filter(pc => !pc.base);
     const unit = (unitType && base.find(pc => pc.type === unitType)) || base.find(pc => pc.type === 'zigzag') || base[0] || stack[0];
-    const reps = Math.max(1, Math.round(s.units));
-    const tall = Math.min(reps, 9), cols = Math.max(1, Math.ceil(reps / 9));
+    // the column grows a piece at a time, and each new piece rises from nothing, so repeating is continuous
+    const u = Math.max(1, s.units), tallF = Math.min(u, 9), tall = Math.max(1, Math.ceil(tallF - 1e-3)), part = Math.min(1, tallF - (tall - 1));
+    const cols = Math.max(1, Math.ceil(u / 9 - 1e-3)), colG = Array.from({ length: cols }, (_, c) => c ? Math.max(0, Math.min(1, (u - 9 * c) / 1.5)) : 1);
     const pieces = [];
-    base.forEach(pc => { if (pc === unit) for (let k = 0; k < tall; k++) pieces.push({ pc, rep: k > 0 }); else pieces.push({ pc }); });
+    base.forEach(pc => { if (pc === unit) for (let k = 0; k < tall; k++) pieces.push({ pc, rep: k > 0, grow: k && k === tall - 1 ? part : 1 }); else pieces.push({ pc }); });
     figs.forEach(pc => pieces.push({ pc, fig: true }));
     let maxW = .3; pieces.forEach(o => { maxW = Math.max(maxW, KIT[o.pc.type].w); });
     const plinthH = s.plinth * 1.9, plinthW = maxW * 1.35;
     let y = plinthH;
-    pieces.forEach(o => { const k = KIT[o.pc.type]; o.y = y; o.h = k.h; o.w = k.w; y += k.h; });
-    return { pieces, plinthH, plinthW, top: y, cols, unit };
+    pieces.forEach(o => { const k = KIT[o.pc.type]; o.y = y; o.h = k.h; o.w = k.w; y += k.h * (o.grow ?? 1); });
+    return { pieces, plinthH, plinthW, top: y, cols, colG, unit };
   }
 
   function drawPiece(g, o, x, s, pencil) {
