@@ -712,7 +712,7 @@ function frame(s, A, opts) {
   world.glow.position.copy(ctr); world.glow.scale.set(sz.y * 1.15 + .6, sz.y * 1.15 + .6, 1); world.glow.material.opacity = glowW * .22;
   world.glowLight.position.copy(ctr); world.glowLight.intensity = glowW * 6;
   // the arm: in reach only while the work is a file being carved
-  arm.visible = s.file > .01;
+  arm.visible = s.file > .01 && cen < .3; // in the century the arm steps out; it would tower over the ring
   if (arm.visible) {
     const k = clamp((A.top + .2) / 3, .75, 2.2), rad = Math.max(.12, ...A.pieces.map(o => o.w)) + .04;
     const idle = !opts.carving && opts.carve < .001, done = opts.carve >= 1 && !opts.carving;

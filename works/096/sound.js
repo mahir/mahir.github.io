@@ -8,6 +8,8 @@ export function createSound() {
   const master = ctx.createGain(); master.gain.value = 0;
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
   master.connect(comp).connect(ctx.destination);
+  const meter = ctx.createAnalyser(); meter.fftSize = 2048; comp.connect(meter); const buf = new Float32Array(2048);
+  const level = () => { meter.getFloatTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v)); return m; }; // the peak now, for checking
 
   // a little room: a short convolution tail made from decaying noise
   const verb = ctx.createConvolver();
@@ -34,7 +36,7 @@ export function createSound() {
   const burr = bed(loop(whiteBuf), 'bandpass', 2400, 6);
 
   const set = (param, v, tc = .8) => param.setTargetAtTime(v, ctx.currentTime, tc);
-  let t0 = 0;
+  let t0 = -1;
   function mood(m) {
     const now = ctx.currentTime; if (now - t0 < .1) return; t0 = now;
     const free = 1 - (m.cen || 0) * .6;
@@ -59,9 +61,9 @@ export function createSound() {
   function knock() {
     const now = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = whiteBuf;
     const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 3;
-    const g = ctx.createGain(); g.gain.setValueAtTime(.5, now); g.gain.exponentialRampToValueAtTime(.001, now + .12);
+    const g = ctx.createGain(); g.gain.setValueAtTime(.9, now); g.gain.exponentialRampToValueAtTime(.001, now + .12);
     s.connect(f).connect(g).connect(master); send(g, .4); s.start(now); s.stop(now + .15);
-    strike(150, .25, .35);
+    strike(150, .4, .35);
   }
   const carve = on => set(burr.g.gain, on ? .05 : 0, .08);
 
@@ -72,5 +74,5 @@ export function createSound() {
     else { set(master.gain, 0, .15); setTimeout(() => { if (!isOn) ctx.suspend(); }, 800); }
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (isOn) ctx.resume(); });
-  return { enable, mood, arrive, chime, knock, carve };
+  return { enable, mood, arrive, chime, knock, carve, level };
 }

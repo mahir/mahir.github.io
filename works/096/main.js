@@ -49,6 +49,7 @@
   let stack = [], pare = .4, choice = 'none', reentry = 2041, p = 0, target = 0, playing = false;
   let kitW = 0, carrying = null, paring = null, kitUsed = false, pareUsed = false; // the kit on the floor, and the piece in hand
   let cen = 0, cenT = 0;
+  let reached = 0; // the farthest stop the visitor has come to
   let lastFrame = null; // where the work fell on screen in the last frame
   let sound = null; // synthesized, off until the visitor turns it on // the century overview: its target, and where the scene is on the way there
   let openCard = null, place = null, tear = 0, dragTry = null;
@@ -496,7 +497,8 @@
     if (r.kit && r.kit.length && !kitUsed && !carrying) {
       const xs = r.kit.map(k => k.u * W), y = Math.max(...r.kit.map(k => k.v * H)) + 34, x = Math.max(110, Math.min(W - 110, xs.reduce((a, b) => a + b, 0) / xs.length));
       g.save(); g.globalAlpha = r.kit[0].a * .9; g.textAlign = 'center'; g.fillStyle = lastDark ? 'rgba(239,235,226,.85)' : 'rgba(28,27,24,.75)';
-      g.font = 'italic 14px Iowan Old Style, Palatino, Georgia, serif'; g.fillText('Pick up a piece, set it on your stack', x, Math.min(H - 20, y)); g.restore();
+      g.font = 'italic 14px Iowan Old Style, Palatino, Georgia, serif'; const hint = 'Pick up a piece, set it on your stack', hw = g.measureText(hint).width / 2 + 8;
+      g.fillText(hint, Math.max(hw, Math.min(W - hw, x)), Math.min(H - 20, y)); g.restore();
     }
     if (cen > .05) { // in the century, your work is named at its place on the ring
       g.save(); g.globalAlpha = Math.min(1, cen * 1.5); g.textAlign = 'center'; g.fillStyle = 'rgba(255,226,176,.95)'; g.font = '600 12px Helvetica, Arial, sans-serif';
@@ -704,7 +706,9 @@
     wrap(parts.length ? parts.join(', ').replace(/^./, ch => ch.toUpperCase()) + '.' : 'Nothing yet.', '28px Helvetica, Arial, sans-serif', ink, 38);
     y += 10;
     const went = { orbit: 'leased an orbit', moon: 'set down on the Moon', map: 'pinned to a point on a map' }[dest], left = letgo === 'reef' ? 'sunk to a reef' : 'buried, unmarked';
-    wrap(`Built bottom to top, then carried from 1884 to 2100: it ${went}, and was ${left}. Seen here at ${m.verb}, ${m.span}.`, '24px Helvetica, Arial, sans-serif', soft, 34);
+    const did = [reached >= 13 && `it ${went}`, reached >= 17 && `it was ${left}`].filter(Boolean);
+    const far = MOVES[reached].span.split('–').pop();
+    wrap(`Built bottom to top, then carried from 1884 to ${far}${did.length ? ': ' + did.join(', and ') : ''}. Seen here at ${m.verb}, ${m.span}.`, '24px Helvetica, Arial, sans-serif', soft, 34);
     g.fillStyle = soft; g.font = '20px Helvetica, Arial, sans-serif';
     g.fillText(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), x, H - 64);
     g.textAlign = 'right'; g.fillText('A sculpture, off its pedestal · mahiryavuz.com', W - x, H - 64);
@@ -880,7 +884,8 @@
       const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       const t = kitW > .5 && Stage3D.pickKit?.(u, v);
       if (t) { carrying = { type: t, over: false }; Stage3D.carry(t, u, v); cv.setPointerCapture(e.pointerId); cv.classList.add('turning'); return; }
-      if (i >= 0 && i <= 2 && stack.length && e.pointerType === 'mouse' && Stage3D.pickWork?.(u, v)) { paring = { y: e.clientY, pare }; cv.setPointerCapture(e.pointerId); return; }
+      // on your stack, an upward or downward drag pares the bird; any other drag still turns the scene
+      if (i >= 0 && i <= 2 && stack.some(pc => pc.type === 'bird') && e.pointerType === 'mouse' && Stage3D.pickWork?.(u, v)) { paring = { x: e.clientX, y: e.clientY, pare, on: false }; touches.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); return; }
     }
     if (window.Stage3D && window.Stage3D.view) {
       touches.set(e.pointerId, [e.clientX, e.clientY]);
@@ -893,9 +898,13 @@
     const r = cv.getBoundingClientRect();
     if (drawing) { const pt = markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (pt) drawing.push(pt); return; }
     if (carrying) { carrying.over = Stage3D.carry(carrying.type, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); return; }
+    if (paring && !paring.on) { const dx = e.clientX - paring.x, dy = e.clientY - paring.y;
+      if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx) * 1.3) paring.on = true;
+      else if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { orbit = { x: paring.x, y: paring.y, az: Stage3D.view.az, el: Stage3D.view.el }; paring = null; cv.classList.add('turning'); }
+      else return; }
     if (paring) { pare = Math.max(0, Math.min(1, paring.pare + (paring.y - e.clientY) / r.height * 1.6)); pareUsed = true; $('pare').value = pare; $('pare').dispatchEvent(new Event('input')); return; }
     if (e.pointerType === 'mouse' && !orbit && kitW > .5 && window.Stage3D?.pickKit) { const t = Stage3D.pickKit((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); Stage3D.hoverKit(t); if (t) { cv.classList.add('over'); return; } }
-    if (e.pointerType === 'mouse' && !orbit && Math.round(p) <= 2 && !cenT && window.Stage3D?.pickWork) cv.classList.toggle('pare', Stage3D.pickWork((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height));
+    if (e.pointerType === 'mouse' && window.Stage3D?.pickWork) cv.classList.toggle('pare', !orbit && Math.round(p) <= 2 && !cenT && stack.some(pc => pc.type === 'bird') && Stage3D.pickWork((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height));
     if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
     if (tapAt && Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 6) tapAt = null;
     if (!orbit && !drawing && !tipFrom && e.pointerType === 'mouse' && window.Stage3D?.pick) { const id = Stage3D.pick((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); Stage3D.hover(id); cv.classList.toggle('over', !!id); }
@@ -909,9 +918,9 @@
   });
   const endPointer = e => {
     if (carrying) { const c = carrying; carrying = null; Stage3D.carry(null); cv.classList.remove('turning');
-      if (c.over && e.type === 'pointerup' && stack.length < 6) { stack.push({ type: c.type, base: !['bird', 'egg', 'disk'].includes(c.type) }); kitUsed = true; changed(); sound?.knock(); toast(`${KIT[c.type].name} goes on top. Drag your stack up or down to pare it.`); }
+      if (c.over && e.type === 'pointerup' && stack.length < 6) { stack.push({ type: c.type, base: !['bird', 'egg', 'disk'].includes(c.type) }); kitUsed = true; changed(); sound?.knock(); toast(`${KIT[c.type].name} goes on top.${stack.some(pc => pc.type === 'bird') ? ' Drag your stack up or down to pare the bird.' : ''}`); }
       return; }
-    if (paring) { paring = null; return; }
+    if (paring) { paring = null; touches.delete(e.pointerId); return; }
     if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; if (cenT && byId[id] && openCard !== id) goTo(MOVES.findIndex(m => m.n === byId[id].move)); openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
   window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
   // zoom with a trackpad pinch or ctrl + wheel; a plain wheel still scrolls the page
@@ -965,7 +974,7 @@
       p = tw.from + (tw.to - tw.from) * e;
       if (u >= 1) { p = target; tw = null; restT = now; sound?.arrive(Math.round(p)); }
     } else tw = null;
-    soften(blendState(p), dt);
+    soften(blendState(p), dt); reached = Math.max(reached, Math.round(p));
     cen += (cenT - cen) * (REDUCED ? 1 : 1 - Math.exp(-dt / .6)); if (Math.abs(cenT - cen) < .002) cen = cenT;
     // the kit lies on the floor at the first two stops, while there is room on the stack
     const kitT = Math.max(0, Math.min(1, (1.6 - p) / .5)) * (1 - cen) * (stack.length < 6 || carrying ? 1 : 0);
