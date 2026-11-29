@@ -17,6 +17,11 @@ html, body { height: 100%; margin: 0; background: #26303f; color: var(--ink); ov
   box-shadow: 0 2px 3px rgba(0,0,0,.18), 0 26px 60px -18px rgba(0,0,0,.55); }
 .sheet canvas { display: block; width: 100%; height: 100%; }
 .sheet[hidden] { display: none; }
+/* the light in the room: a warm patch of sun and a cool shade, drifting over a finished poster */
+.sheet .light { position: absolute; inset: 0; pointer-events: none; opacity: var(--lo, 0); mix-blend-mode: soft-light;
+  background:
+    radial-gradient(ellipse 58% 44% at var(--lx, 8%) var(--ly, 14%), rgba(255, 224, 168, .95), rgba(255, 224, 168, .35) 45%, rgba(255, 224, 168, 0) 75%),
+    linear-gradient(118deg, rgba(0, 0, 0, 0) 40%, rgba(24, 20, 48, .5) 100%); }
 .sheet.enter { transform: translate3d(70vw, 3vh, 0) rotate(4deg); opacity: 1; }
 .sheet.in { transition: transform 1.25s cubic-bezier(.2, .75, .2, 1); transform: none; }
 .sheet.leave { transition: transform 1.2s cubic-bezier(.55, .05, .6, .2), opacity 1.2s ease-in, filter 1.2s;

@@ -234,15 +234,20 @@ const SPRITE = new Set(['rise', 'fall', 'wipe', 'wipeR', 'wipeL', 'iris']);
 const closed = (ly) => ly.done === ly.L.marks.length && ly.L.lives.length === 0;
 
 export class Press {
-  constructor(plate, canvas) {
+  // view: { x, y, k, paper } draws one tile of a larger sheet: the canvas shows the part of a
+  // sheet at scale k whose corner is at (x, y), and the paper is made once at width `paper`
+  // and stretched over the whole sheet (a print-size poster is made a tile at a time)
+  constructor(plate, canvas, view = null) {
     this.plate = plate;
     this.canvas = canvas;
+    this.view = view;
     this.ctx = canvas.getContext('2d');
     this.size();
   }
   size() {
     const { canvas } = this;
-    this.k = canvas.width / W;
+    this.k = this.view ? this.view.k : canvas.width / W;
+    this.tx = this.view ? -this.view.x : 0; this.ty = this.view ? -this.view.y : 0;
     this.layers = this.plate.order.map((name) => {
       const L = this.plate.layers[name];
       L.marks.forEach((m, i) => { m.i = i; });
@@ -251,7 +256,7 @@ export class Press {
       return { L, cv, cx: cv.getContext('2d'), done: 0 };
     });
     this.st = stockOf(this.plate.stock);
-    this.grain = grainFor(canvas.width, canvas.height, this.st);
+    this.grain = this.view ? grainFor(this.view.paper, Math.round(this.view.paper * H / W), this.st) : grainFor(canvas.width, canvas.height, this.st);
     // out of register: each layer is a plate of its own, laid down a device pixel or two off true
     // (whole pixels, so a mark lands in the same place however it is drawn); the bottom one is the key
     this.offs = new Map();
@@ -271,14 +276,14 @@ export class Press {
     if (raw <= 0) return;
     const q = ease[m.ease](Math.min(1, raw));
     c.save();
-    c.setTransform(this.k, 0, 0, this.k, 0, 0);
+    c.setTransform(this.k, 0, 0, this.k, this.tx, this.ty);
     const cl = this.plate.clip;
     if (cl && L.clip) { c.beginPath(); c.rect(cl.x, cl.y, cl.w, cl.h); c.clip(); }
     const o = this.offs.get(L) || NOOFF;
-    if (o !== NOOFF) c.setTransform(this.k, 0, 0, this.k, o[0], o[1]);
+    if (o !== NOOFF) c.setTransform(this.k, 0, 0, this.k, o[0] + this.tx, o[1] + this.ty);
     if (reveal(c, m, q)) {
       if (live) m.draw(c, time, q);
-      else if (q < 1 && SPRITE.has(m.reveal) && m.draw.length < 2 && !m.direct) this.sprite(c, m, o);
+      else if (q < 1 && !this.view && SPRITE.has(m.reveal) && m.draw.length < 2 && !m.direct) this.sprite(c, m, o);
       else m.draw(c, q);
     }
     c.restore();
@@ -357,10 +362,18 @@ export class Press {
     for (const [key, cv] of this.runs) if (!used.has(key)) { cv.width = cv.height = 0; this.runs.delete(key); }
     // the paper's grain over everything, so the inks sit in it
     ctx.globalCompositeOperation = 'multiply';
-    ctx.drawImage(this.grain.dark, 0, 0);
+    this.lay(this.grain.dark);
     ctx.globalCompositeOperation = 'screen';
-    ctx.drawImage(this.grain.light, 0, 0);
+    this.lay(this.grain.light);
     ctx.globalCompositeOperation = 'source-over';
+  }
+  // the paper over the canvas, or over this tile of it
+  lay(g) {
+    if (!this.view) { this.ctx.drawImage(g, 0, 0); return; }
+    // a little past each edge, so the stretched paper meets the next tile's without a line
+    const f = g.width / (W * this.k), p = 4;
+    this.ctx.drawImage(g, -this.tx * f - p, -this.ty * f - p, this.canvas.width * f + 2 * p, this.canvas.height * f + 2 * p,
+      -p / f, -p / f, this.canvas.width + 2 * p / f, this.canvas.height + 2 * p / f);
   }
   run(i, j, key) {
     if (!this.runs.has(key)) {

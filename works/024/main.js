@@ -5,6 +5,7 @@
 //   ?still                  the finished poster at once, no cycling
 //   ?at=6.5                 (for checks) stop the poster at that second
 //   ?hold=12                seconds a finished poster stays
+//   ?ordered                the cities in their printed order, not a new order each visit
 import { Press, makePaper, W, H } from './print.js';
 import { CITIES, load } from './cities/index.js';
 
@@ -24,6 +25,16 @@ if (bare) document.body.classList.add('bare');
 const $ = (id) => document.getElementById(id);
 const wall = $('wall'), status = $('status'), holdBar = $('holdBar');
 const sheets = [$('sheetA'), $('sheetB')];
+// the light in the room, laid over a sheet (not printed on it): it drifts across the
+// finished poster through the hold, as a patch of sun moves over a wall
+sheets.forEach((el) => { const l = document.createElement('i'); l.className = 'light'; l.setAttribute('aria-hidden', 'true'); el.appendChild(l); });
+function light(el, u) {
+  if (u == null) { el.style.setProperty('--lo', '0'); return; }
+  const e = u * u * (3 - 2 * u);
+  el.style.setProperty('--lx', `${(8 + 84 * e).toFixed(2)}%`);
+  el.style.setProperty('--ly', `${(14 + 22 * Math.sin(e * Math.PI)).toFixed(2)}%`);
+  el.style.setProperty('--lo', Math.min(1, u * 5).toFixed(3));
+}
 let front = 0;
 
 // ---------------------------------------------------------------- a city, when its turn comes
@@ -77,11 +88,34 @@ function place(el, box) {
   return false;
 }
 
+// ---------------------------------------------------------------- the order
+// A new order each visit, so the wall never begins the same way. Each next city is
+// drawn from those whose wall color is unlike the last one's, so two sheets in a row
+// do not hang on near the same wall.
+const N = CITIES.length;
+const SEQ = (() => {
+  if (q.has('ordered')) return CITIES.map((_, i) => i);
+  const rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  const far = (a, b) => { const x = rgb(CITIES[a].wall), y = rgb(CITIES[b].wall); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) > 60; };
+  const left = CITIES.map((_, i) => i), seq = [];
+  while (left.length) {
+    const last = seq[seq.length - 1];
+    const ok = last == null ? left : left.filter((i) => far(i, last));
+    const pick = (ok.length ? ok : left)[Math.floor(Math.random() * (ok.length || left.length))];
+    seq.push(pick); left.splice(left.indexOf(pick), 1);
+  }
+  return seq;
+})();
+const POS = new Map(SEQ.map((c, k) => [c, k]));
+const nextOf = (i) => SEQ[(POS.get(i) + 1) % N];
+const prevOf = (i) => SEQ[(POS.get(i) - 1 + N) % N];
+
 // ---------------------------------------------------------------- the cities
 // At the foot: the city on the wall between a step back and a step on; the name
 // opens the index of every city.
 const list = $('cities'), index = $('index'), here = $('here');
-CITIES.forEach((c, i) => {
+// the index lists them by name, so a city is easy to find
+CITIES.map((c, i) => [c, i]).sort((a, b) => a[0].name.localeCompare(b[0].name)).forEach(([c, i]) => {
   const li = document.createElement('li');
   const b = document.createElement('button');
   b.type = 'button'; b.dataset.i = i;
@@ -102,18 +136,18 @@ function showIndex(open) {
   if (open) (list.querySelector('[aria-current="true"]') || list.querySelector('button'))?.focus({ preventScroll: false });
 }
 here.addEventListener('click', () => showIndex(index.hidden));
-$('prev').addEventListener('click', () => cur && go((cur.i - 1 + CITIES.length) % CITIES.length));
-$('fwd').addEventListener('click', () => cur && go((cur.i + 1) % CITIES.length));
+$('prev').addEventListener('click', () => cur && go(prevOf(cur.i)));
+$('fwd').addEventListener('click', () => cur && go(nextOf(cur.i)));
 function mark(i) {
   list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.i === i)));
   $('hereName').textContent = CITIES[i].name;
-  $('hereCount').textContent = `${i + 1} / ${CITIES.length}`;
+  $('hereCount').textContent = `${POS.get(i) + 1} / ${N}`;
 }
 
 const fromHash = () => {
   const h = decodeURIComponent(location.hash.replace('#', ''));
   const i = CITIES.findIndex((c) => c.id === h);
-  return i < 0 ? 0 : i;
+  return i < 0 ? SEQ[0] : i;
 };
 
 // ---------------------------------------------------------------- the cycle
@@ -152,12 +186,13 @@ async function go(i, opts = {}) {
   document.documentElement.style.background = made.city.wall;
   mark(i);
   if (!opts.keepHash) history.replaceState(null, '', `${location.search}#${made.city.id}`);
-  status.textContent = `${made.city.name}, ${i + 1} of ${CITIES.length}`;
+  status.textContent = `${made.city.name}, ${POS.get(i) + 1} of ${N}`;
   el.querySelector('canvas').setAttribute('aria-label', `A poster of ${made.city.name}. ${made.city.alt || ''}`.trim());
   t = stillMode || reduced ? made.plate.end + 0.01 : atParam != null && !old ? atParam : 0;
   phase = stillMode || atParam != null ? 'still' : t > made.plate.end ? 'hold' : 'draw';
   holdT = 0;
   holdBar.style.transform = 'scaleX(0)';
+  light(el, null);
   made.press.frame(t);
 
   // this sheet may still be leaving from a turn a moment ago: keep its timer from hiding it
@@ -178,7 +213,7 @@ async function go(i, opts = {}) {
   }
   // get the next city's drawing and type ready while this one draws
   // and its paper, made in the hold, when nothing on the wall is drawing
-  const ni = (i + 1) % CITIES.length, cw = el.querySelector('canvas').width;
+  const ni = nextOf(i), cw = el.querySelector('canvas').width;
   warm = null;
   loadCity(ni).then((c) => { if (cur && cur.i === i) warm = () => makePaper(c.build(), cw); }).catch(() => null);
   busy = false;
@@ -197,7 +232,8 @@ function tick(now) {
     else if (phase === 'hold') {
       holdT += dt;
       holdBar.style.transform = `scaleX(${Math.min(1, holdT / holdS)})`;
-      if (holdT >= holdS) go((cur.i + 1) % CITIES.length);
+      if (!reduced) light(cur.el, Math.min(1, holdT / holdS));
+      if (holdT >= holdS) go(nextOf(cur.i));
     }
   }
   cur.press.frame(Math.max(0, t));
@@ -207,15 +243,15 @@ function tick(now) {
 const pauseBtn = $('pause');
 function setPaused(v) { paused = v; pauseBtn.setAttribute('aria-pressed', String(v)); pauseBtn.textContent = v ? 'Play' : 'Pause'; }
 pauseBtn.addEventListener('click', () => setPaused(!paused));
-$('next').addEventListener('click', () => cur && go((cur.i + 1) % CITIES.length));
+$('next').addEventListener('click', () => cur && go(nextOf(cur.i)));
 $('save').addEventListener('click', save);
 addEventListener('keydown', (e) => {
   if (e.target.closest && e.target.closest('input, textarea')) return;
   if (e.key === 'Escape' && !index.hidden) { showIndex(false); here.focus(); return; }
   if (!index.hidden) return;
   if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
-  else if (e.key === 'ArrowRight') cur && go((cur.i + 1) % CITIES.length);
-  else if (e.key === 'ArrowLeft') cur && go((cur.i - 1 + CITIES.length) % CITIES.length);
+  else if (e.key === 'ArrowRight') cur && go(nextOf(cur.i));
+  else if (e.key === 'ArrowLeft') cur && go(prevOf(cur.i));
 });
 
 const info = $('info'), card = $('about-card');
@@ -228,20 +264,55 @@ addEventListener('click', (e) => {
   if (!index.hidden && !index.contains(e.target) && !here.contains(e.target)) showIndex(false);
 });
 
-function save() {
-  if (!cur) return;
-  // the finished poster, at full size
+// the finished poster at print size, 4800 × 6000 (16 × 20 inches at 300 dpi), drawn a tile
+// at a time so no more than one tile's layers are held at once; a browser that cannot hold
+// a canvas that large (Safari on a phone stops near 16 million pixels) gets 3200 × 4000
+let saving = false;
+function bigCanvas(w, h) {
   const cv = document.createElement('canvas');
-  cv.width = W; cv.height = H;
-  const pr = new Press(cur.plate, cv);
-  pr.frame(cur.plate.end + 60);
-  cv.toBlob((b) => {
+  cv.width = w; cv.height = h;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.fillStyle = '#f00'; c.fillRect(w - 1, h - 1, 1, 1);
+  return c.getImageData(w - 1, h - 1, 1, 1).data[0] === 255 ? cv : (cv.width = cv.height = 0, null);
+}
+async function save() {
+  if (!cur || saving) return;
+  saving = true;
+  const btn = $('save'), label = btn.innerHTML, made = cur;
+  btn.disabled = true; btn.textContent = 'Printing…';
+  const pause = () => new Promise((r) => setTimeout(r, 30));
+  try {
+    await pause();
+    let n = 3, out = bigCanvas(W * 3, H * 3);
+    if (!out) { n = 2; out = bigCanvas(W * 2, H * 2); }
+    if (!out) { n = 1; out = bigCanvas(W, H); }
+    const oc = out.getContext('2d');
+    const tile = document.createElement('canvas');
+    tile.width = W; tile.height = H;
+    for (let ty = 0; ty < n; ty++) for (let tx = 0; tx < n; tx++) {
+      const pr = new Press(made.plate, tile, n > 1 ? { x: tx * W, y: ty * H, k: n, paper: W * 1.5 } : null);
+      pr.frame(made.plate.end + 60);
+      oc.drawImage(tile, tx * W, ty * H);
+      pr.dispose();
+      await pause();
+    }
+    tile.width = tile.height = 0;
+    const blob = await new Promise((r) => out.toBlob(r, 'image/jpeg', 0.92));
+    out.width = out.height = 0;
+    if (!blob) throw new Error('no picture');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(b);
-    a.download = `${cur.city.id}-no-024.png`;
+    a.href = URL.createObjectURL(blob);
+    a.download = `${made.city.id}-no-024-print.jpg`;
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  });
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    status.textContent = `${made.city.name} saved, ${W * n} by ${H * n} pixels.`;
+  } catch (e) {
+    console.error(e);
+    status.textContent = 'The poster could not be saved.';
+  } finally {
+    btn.innerHTML = label; btn.disabled = false; saving = false;
+  }
 }
 
 addEventListener('hashchange', () => { const i = fromHash(); if (!cur || i !== cur.i) go(i, { keepHash: true }); });
