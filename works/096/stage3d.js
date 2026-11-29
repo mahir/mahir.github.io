@@ -773,7 +773,7 @@ function frame(s, A, opts) {
   const proj = v => { tmp.copy(v).project(camera); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; };
   const g0 = proj(new THREE.Vector3(ctr.x, 0, 0)), gt = proj(new THREE.Vector3(ctr.x, Math.max(box.max.y, .1), 0));
   const gl = proj(new THREE.Vector3(box.min.x, 0, 0)), gr = proj(new THREE.Vector3(box.max.x, 0, 0));
-  return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5, neighbors, kit };
+  return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5, neighbors, kit, mood: { room: wRoom, land: wLand, space: wSpace, net: wNet, reef, cen } };
 }
 
 // marks walked into the land are kept on the ground, so they stay put while the camera moves

@@ -48,7 +48,8 @@
   const NUM = ['plinth', 'fuse', 'lift', 'hang', 'turn', 'units', 'extent', 'matter', 'alive', 'site'];
   let stack = [], pare = .4, choice = 'none', reentry = 2041, p = 0, target = 0, playing = false;
   let kitW = 0, carrying = null, paring = null, kitUsed = false, pareUsed = false; // the kit on the floor, and the piece in hand
-  let cen = 0, cenT = 0; // the century overview: its target, and where the scene is on the way there
+  let cen = 0, cenT = 0;
+  let sound = null; // synthesized, off until the visitor turns it on // the century overview: its target, and where the scene is on the way there
   let openCard = null, place = null, tear = 0, dragTry = null;
   // what the visitor has done at each stop: per-move overrides of the state, keyed by move index
   const ov = {}; for (let i = 0; i <= LAST; i++) ov[i] = {};
@@ -489,6 +490,7 @@
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
     lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
     drawNeighbors(g, r.neighbors || [], r);
+    if (sound && r.mood) { sound.mood(r.mood); sound.carve(carving); }
     // the kit on the floor says what it is for, until it has been used once
     if (r.kit && r.kit.length && !kitUsed && !carrying) {
       const xs = r.kit.map(k => k.u * W), y = Math.max(...r.kit.map(k => k.v * H)) + 34, x = Math.max(110, Math.min(W - 110, xs.reduce((a, b) => a + b, 0) / xs.length));
@@ -768,7 +770,7 @@
     const d = $('detail');
     window.Stage3D?.select?.(openCard);
     if (!openCard) { d.hidden = true; renderTicks(); renderCards(); return; }
-    setKit(false);
+    setKit(false); sound?.chime();
     const t = byId[id];
     if (t.kind === 'spec') {
       d.innerHTML = `<button type="button" class="close">Close</button><p class="w">Speculation · ${t.when}</p><h3>${t.title}</h3><dl><dt>Present-day trend</dt><dd>${t.trend}</dd></dl>`;
@@ -797,6 +799,14 @@
     theater.classList.toggle('overview', on); $('act').inert = on; if (on) setKit(false);
   }
   cenBtn.onclick = () => setCentury(!cenT);
+  // sound: the engine loads on the first press (a browser plays nothing until the visitor asks)
+  const sndBtn = $('sound');
+  sndBtn.onclick = async () => {
+    const on = sndBtn.getAttribute('aria-pressed') !== 'true';
+    sndBtn.setAttribute('aria-pressed', String(on)); sndBtn.textContent = on ? 'Sound on' : 'Sound off';
+    try { if (!sound) sound = (await import('./sound.js')).createSound(); await sound.enable(on); if (on) sound.arrive(Math.round(p)); }
+    catch (e) { sndBtn.hidden = true; }
+  };
 
   /* ---------- the stage: drag to tip it over, draw on the land, or try to move a site-bound work ---------- */
   let drawing = null, tipFrom = null;
@@ -842,7 +852,7 @@
   });
   const endPointer = e => {
     if (carrying) { const c = carrying; carrying = null; Stage3D.carry(null); cv.classList.remove('turning');
-      if (c.over && e.type === 'pointerup' && stack.length < 6) { stack.push({ type: c.type, base: !['bird', 'egg', 'disk'].includes(c.type) }); kitUsed = true; changed(); toast(`${KIT[c.type].name} goes on top. Drag your stack up or down to pare it.`); }
+      if (c.over && e.type === 'pointerup' && stack.length < 6) { stack.push({ type: c.type, base: !['bird', 'egg', 'disk'].includes(c.type) }); kitUsed = true; changed(); sound?.knock(); toast(`${KIT[c.type].name} goes on top. Drag your stack up or down to pare it.`); }
       return; }
     if (paring) { paring = null; return; }
     if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; if (cenT && byId[id] && openCard !== id) goTo(MOVES.findIndex(m => m.n === byId[id].move)); openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
@@ -896,7 +906,7 @@
       if (!tw || tw.to !== target) { const d = Math.abs(target - p); tw = { from: p, to: target, t0: now, dur: REDUCED ? 250 : Math.min(3000, 1100 + 480 * Math.sqrt(d) + (d > 1.5 ? 300 : 0)) }; }
       const u = Math.min(1, (now - tw.t0) / tw.dur), e = .5 - .5 * Math.cos(Math.PI * u); // gentle: each stop already blends on a smoothstep
       p = tw.from + (tw.to - tw.from) * e;
-      if (u >= 1) { p = target; tw = null; restT = now; }
+      if (u >= 1) { p = target; tw = null; restT = now; sound?.arrive(Math.round(p)); }
     } else tw = null;
     soften(blendState(p), dt);
     cen += (cenT - cen) * (REDUCED ? 1 : 1 - Math.exp(-dt / .6)); if (Math.abs(cenT - cen) < .002) cen = cenT;

@@ -207,3 +207,4 @@ footer a { color: inherit; }
 .act .hint { margin-top: 6px; font-size: 12.5px; }
 .act textarea { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--wash); color: var(--ink); font: italic 400 15px/1.45 var(--serif); resize: vertical; }
 .act .kitrow button { height: 34px; padding: 0 16px; border: 0; border-radius: 17px; background: var(--ink); color: var(--ground); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.view .sound[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
