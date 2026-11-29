@@ -535,13 +535,13 @@ const start = performance.now();
 function frame(s, A, opts) {
   build(A, opts.pare, opts.holes);
   const t = (performance.now() - start) / 1000;
-  const ex = s.extent;
-  const wRoom = clamp(1 - Math.max(0, ex - 1) / .9) * (1 - s.map);
+  const ex = s.extent, cen = smoothstep(0, 1, opts.century || 0), keep = 1 - cen;
+  const wRoom = clamp(1 - Math.max(0, ex - 1) / .9) * (1 - s.map) * keep;
   // orbit belongs to the way up (moves 13 to 16); coming back down from the network, the world goes straight to land
   const upward = clamp(15.5 - (opts.pos ?? 0)), down = 1 - upward;
-  const wNet = lerp(clamp(ex - 3), clamp((ex - 2) / 2), down);
-  const wLand = lerp(clamp(1 - Math.abs(ex - 2)), ex > 2 ? 1 - wNet : clamp(1 - Math.abs(ex - 2)), down) * (1 - s.map);
-  const wSpace = clamp((ex - 2.2) / .7) * (1 - s.map) * upward;
+  const wNet = lerp(clamp(ex - 3), clamp((ex - 2) / 2), down) * keep;
+  const wLand = lerp(clamp(1 - Math.abs(ex - 2)), ex > 2 ? 1 - wNet : clamp(1 - Math.abs(ex - 2)), down) * (1 - s.map) * keep;
+  const wSpace = clamp((ex - 2.2) / .7) * (1 - s.map) * upward * keep;
   const wMoon = wSpace * (1 - wNet) * s.moon, wOrbit = wSpace * (1 - wNet) * (1 - s.moon) * (1 - s.reef);
   const reef = s.reef, spec = s.spec;
   const glowE = clamp((.42 - s.matter) / .32) * (1 - spec) * (1 - s.text) * (1 - clamp(ex - 2.2)); // the work turns to light: the room goes dim
@@ -558,22 +558,23 @@ function frame(s, A, opts) {
   mixc(sk, ['#03050a', '#070c16', '#14203a'], wNet);
   mixc(sk, ['#2f6a79', '#2c5f6d', '#1f4652'], reef);
   mixc(sk, ['#3b3935', '#34322e', '#2d2b28'], glowE * .85);
-  mixc(sk, ['#dfe3e6', '#e2e3e0', '#e6e3dc'], s.map);
+  mixc(sk, ['#dfe3e6', '#e2e3e0', '#e6e3dc'], s.map * keep);
+  mixc(sk, ['#04060b', '#080d18', '#121a2b'], cen); // the century, seen from above at night
   skyU.hazeC.value.copy(C('#f2dfbd')).multiplyScalar(.22 * wLand * (1 - reef) * (1 - glowE) * (1 - wSpace)).add(C('#2c4f86').multiplyScalar(.35 * wNet * (1 - reef)));
-  skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet) * (1 - reef);
+  skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet, cen) * (1 - reef * keep);
   cornerMat.opacity = wRoom * (1 - glowE * .5); world.cornerW.visible = world.cornerF.visible = wRoom > .01;
   wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = world.side2.visible = wRoom > .01;
   wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5);
   scene.environmentIntensity = 1 - glowE * .75;
   hillMat.opacity = wLand * (1 - reef) * (1 - smoothstep(0, .45, wSpace)); world.hills.visible = hillMat.opacity > .01;
-  cityMat.opacity = s.map; world.city.visible = s.map > .01;
+  cityMat.opacity = s.map * keep; world.city.visible = cityMat.opacity > .01;
   world.net.material.opacity = wNet * .8; world.net.visible = wNet > .01;
   // floor: plaster, then sand or regolith on top of it
   floorMat.color.copy(C('#e6e0d4')).lerp(C('#d6c6a6'), wLand).lerp(C('#6d685f'), glowE * .7).lerp(C('#8f8c87'), s.map)
-    .lerp(C('#06080b'), Math.max(wOrbit, wSpace)).lerp(C('#080b11'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8);
-  floorMat.roughness = lerp(.8, .35, wNet); floorMat.envMapIntensity = lerp(.5, .06, wNet); // the network floor is a dark glass
+    .lerp(C('#06080b'), Math.max(wOrbit, wSpace)).lerp(C('#080b11'), wNet).lerp(C('#2b2a27').lerp(C('#0c1018'), wNet), s.text * .8 * keep).lerp(C('#0a0d14'), cen);
+  floorMat.roughness = lerp(lerp(.8, .35, wNet), .4, cen); floorMat.envMapIntensity = lerp(lerp(.5, .06, wNet), .05, cen); // the network floor is a dark glass
   const tint = m => m.color.copy(C('#ffffff')).lerp(C('#bfe0dc'), reef * .4).lerp(C('#3a3935'), s.text * .75).lerp(C('#77716a'), glowE * .7);
-  world.sand.material.opacity = Math.max(wLand * (1 - wSpace), reef) * (1 - s.map) * (1 - wNet); tint(world.sand.material);
+  world.sand.material.opacity = Math.max(wLand * (1 - wSpace), reef * keep) * (1 - s.map) * (1 - wNet); tint(world.sand.material);
   world.regolith.material.opacity = wMoon * (1 - reef); tint(world.regolith.material).multiply(C('#b3b1aa'));
   if (world.sand.material.opacity > .01) setMap(world.sand.material, lazyTex('sand'));
   if (world.regolith.material.opacity > .01) setMap(world.regolith.material, lazyTex('regolith'));
@@ -585,7 +586,7 @@ function frame(s, A, opts) {
   // fog carries the sky color, thick under water
   const fogCol = sk[2].clone();
   scene.fog = scene.fog || new THREE.Fog(fogCol, 30, 160);
-  scene.fog.color.copy(fogCol); scene.fog.near = lerp(lerp(40, 24, wLand), 6, reef); scene.fog.far = lerp(lerp(160, 120, wLand), 30, reef) + wSpace * 200;
+  scene.fog.color.copy(fogCol); scene.fog.near = lerp(lerp(lerp(40, 24, wLand), 6, reef), (cam.dist || 30) * .8, cen); scene.fog.far = lerp(lerp(lerp(160, 120, wLand), 30, reef) + wSpace * 200, (cam.dist || 30) * 1.25 + 30, cen);
 
   // light: a high gallery window; a low warm sun on the land; a hard sun in space
   key.position.set(lerp(-5.5, -9, wLand), lerp(14, 5, wLand), lerp(6, 4, wLand)).lerp(new THREE.Vector3(-8, 6, 3), wSpace);
@@ -594,7 +595,8 @@ function frame(s, A, opts) {
   key.shadow.radius = lerp(lerp(7, 3, wLand), 1.2, wSpace);
   hemi.color.copy(C('#f4efe6')).lerp(C('#bcd2e6'), wLand).lerp(C('#20242c'), wSpace).lerp(C('#7fb7c4'), reef);
   hemi.groundColor.copy(C('#b8ab95')).lerp(C('#a88d63'), wLand).lerp(C('#222'), wSpace);
-  hemi.intensity = lerp(lerp(.65, .7, wLand), .12, wSpace) * (1 - glowE * .7);
+  hemi.intensity = lerp(lerp(.65, .7, wLand), .12, wSpace) * (1 - glowE * .7) * lerp(1, .55, cen);
+  hemi.color.lerp(C('#4a5a78'), cen * .6); key.intensity *= lerp(1, .8, cen);
   rim.intensity = lerp(.6, 1.4, wSpace);
   rim.position.set(6, 4, -8);
   pool.intensity = 70 * wRoom * (1 - glowE) * (1 - spec * .6); pool.position.set(cam.target.x + .5, 9.5, 3.5); pool.target.position.set(cam.target.x, 2.6, -7); pool.target.updateMatrixWorld();
@@ -607,13 +609,15 @@ function frame(s, A, opts) {
   const sinkDepth = (s.lift < 0 ? -s.lift : 0) * (Math.cos(ang) * (A.top + .05) + Math.sin(ang) * maxW * 2 + .05);
   work.rotation.set(0, 0, -ang);
   work.position.set(-Math.sin(ang) * len / 2 + (reduced ? 0 : (opts.tear || 0) * .035 * Math.sin(t * 190)), lifted + restUp - sinkDepth, 0);
+  // in the century your work stands at the size of its neighbors on the ring
+  work.scale.setScalar(lerp(1, Math.min(1, 2.3 / Math.max(.1, A.top, Math.max(...A.pieces.map(o => o.w), .2) * 3)), cen)); work.position.multiplyScalar(work.scale.x); work.updateMatrixWorld(true);
   work.updateMatrixWorld(true);
 
   /* materials: fuse, open, dissolve, pencil, carve, overgrow */
   const glowW = glowE;
   const openness = clamp((1 - s.matter) * 1.6) * (1 - glowW) * (1 - s.file) * (1 - reef);
   const textW = s.text, solidVis = (1 - textW) * (1 - s.hidden * .0);
-  const darkScene = Math.max(wSpace, wNet, reef * .6, glowE * .8);
+  const darkScene = Math.max(wSpace, wNet, reef * .6, glowE * .8, cen);
   const lineCol = C('#2b2925').lerp(C('#d9d4c8'), darkScene);
   const carveY = s.file > .01 ? opts.carve * (A.top + .05) : 1000;
   clipPlane.constant = s.file > .01 ? carveY + (1 - s.file) * (A.top + .1 + Math.abs(work.position.y)) : 1000;
@@ -721,9 +725,12 @@ function frame(s, A, opts) {
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const fitV = (standing * .5 + .28) * FH / (tanV * Math.max(140, H0 - padNow.t - padNow.b));
   const fitH = (wide * .5 + .6) * FW / (tanV * camera.aspect * Math.max(140, W0 - padNow.l - padNow.r));
-  const dist = Math.max(fitV, fitH) * 1.1 * zoom;
+  // the century: the camera rises and backs away until the whole ring is in view
+  const ringFit = (9 + 1.4) * FW / (tanV * camera.aspect * Math.max(140, W0 - padNow.l - padNow.r));
+  const dist = lerp(Math.max(fitV, fitH) * 1.1 * zoom, Math.min(120, Math.max(18, ringFit * .92)), cen);
   const tgt = new THREE.Vector3(ctr.x, Math.max(box.min.y + standing * .46, standing * .42) + .4 * smoothstep(.3, .7, sinkW), 0);
   if (sinkW > .3 || s.hidden > .3) tgt.y = lerp(tgt.y, .5, Math.max(sinkW, s.hidden));
+  tgt.x = lerp(tgt.x, 0, cen); tgt.y = lerp(tgt.y, .4, cen); tgt.z = -9 * cen;
   if (!cam.ready) { cam.target.copy(tgt); cam.dist = dist; cam.ready = true; }
   const dtc = Math.min(.1, t - (cam.t ?? t)); cam.t = t;
   const k = opts.jump ? 1 : 1 - Math.exp(-dtc / .5); // the camera settles in about a second, at any frame rate
@@ -731,16 +738,17 @@ function frame(s, A, opts) {
   // the visitor's own view: an offset from the framed one, eased a little so a drag feels weighted
   const vk = 1 - Math.exp(-dtc / .09);
   for (const k of ['az', 'el', 'zoom']) viewNow[k] = lerp(viewNow[k], view[k], opts.jump ? 1 : vk);
-  const az = (reduced || view.held ? -.18 : -.18 + Math.sin(t * .07) * .07) + viewNow.az, el = clamp(.085 + wLand * .03 + viewNow.el, .02, 1.15);
+  const az = (reduced || view.held ? -.18 : -.18 + Math.sin(t * .07) * .07) + viewNow.az, el = clamp(.085 + wLand * .03 + cen * .46 + viewNow.el, .02, 1.25);
   const dv = cam.dist * viewNow.zoom;
-  camera.position.set(cam.target.x + Math.sin(az) * dv * Math.cos(el), cam.target.y + Math.sin(el) * dv + .3 * Math.cos(el), Math.cos(az) * dv * Math.cos(el));
+  camera.position.set(cam.target.x + Math.sin(az) * dv * Math.cos(el), cam.target.y + Math.sin(el) * dv + .3 * Math.cos(el), cam.target.z + Math.cos(az) * dv * Math.cos(el));
   camera.lookAt(cam.target);
-  key.target.position.copy(cam.target); key.target.updateMatrixWorld();
+  const kT = cam.target.clone().setZ(0); // the light stays on your work while the camera backs away
+  key.target.position.copy(kT); key.target.updateMatrixWorld();
   const sh = Math.max(4, standing, wide) * .9; Object.assign(key.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh }); key.shadow.camera.updateProjectionMatrix();
-  key.position.add(cam.target);
+  key.position.add(kT);
 
   camera.updateMatrixWorld();
-  const neighbors = nb.update(opts.pos ?? 0, { workHalfW: Math.max(sz.x, sz.z) / 2, glowE, hidden: s.hidden, wSpace, dark: darkScene > .5, camera, keepOut: opts.keepOut });
+  const neighbors = nb.update(opts.pos ?? 0, { workHalfW: Math.max(sz.x, sz.z) / 2, glowE, hidden: s.hidden, wSpace, dark: darkScene > .5, camera, keepOut: opts.keepOut, constellation: opts.century || 0 });
   renderer.render(scene, camera);
   window.Stage3D.frames++;
   if (window.Stage3D.frames === 2) canvas.classList.add('on');

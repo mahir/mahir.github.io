@@ -104,6 +104,27 @@ export function createNeighbors(K) {
     });
   });
 
+  // the century: every stop is a node on a ring on the floor, yours at the front; the ring turns as you move along the rail.
+  // ring-local coordinates: center at the origin, the node of stop m at angle m * STEP (0 faces the camera)
+  const MOVES = window.MOVES || [], NM = MOVES.length || 19, RING = 9, STEP = Math.PI * 2 / (NM + 1.5);
+  const ring = new THREE.Group(); ring.position.z = -RING; scene.add(ring);
+  const ringPlace = new Map();
+  byMove.forEach((list, mv) => {
+    const th = (mv - 1) * STEP, N = list.length;
+    list.forEach((c, k) => { const r = seed(c.id + 'c'), cr = RING - 1.6 - (k % 3) * .75 - r() * .3, a = th + ((N === 1 ? .5 : k / (N - 1)) - .5) * STEP * .78;
+      ringPlace.set(c.id, new THREE.Vector3(Math.sin(a) * cr, 0, Math.cos(a) * cr)); });
+  });
+  // the ring itself: a fine line on the floor, a tick at each stop, the future dashed
+  let PAST = MOVES.findIndex(m => parseInt(m.span) > 2026); PAST = (PAST < 0 ? NM : PAST) - .5;
+  const ringMat = new THREE.LineBasicMaterial({ color: C('#ffd9a0'), transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const futMat = new THREE.LineDashedMaterial({ color: C('#ffd9a0'), transparent: true, opacity: 0, depthWrite: false, fog: false, dashSize: .18, gapSize: .14 });
+  const arcPts = (a0, a1) => { const n = Math.max(2, Math.ceil((a1 - a0) / .02)); return Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return new THREE.Vector3(Math.sin(a) * RING, .02, Math.cos(a) * RING); }); };
+  const pastLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(arcPts(-STEP * .5, PAST * STEP)), ringMat);
+  const futLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(arcPts(PAST * STEP, (NM - .5) * STEP)), futMat); futLine.computeLineDistances();
+  const tickPts = []; for (let m = 0; m < NM; m++) { const a = m * STEP; tickPts.push(new THREE.Vector3(Math.sin(a) * (RING - .22), .02, Math.cos(a) * (RING - .22)), new THREE.Vector3(Math.sin(a) * (RING + .22), .02, Math.cos(a) * (RING + .22))); }
+  const ticks = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(tickPts), ringMat);
+  ring.add(pastLine, futLine, ticks);
+
   // threads: tubes of light between works that are both on stage and that the record connects
   const pairs = [];
   LINKS.forEach(l => { if (l.a && l.b) pairs.push([l.a, l.b, 'link']); });
@@ -114,7 +135,8 @@ export function createNeighbors(K) {
     const key = a.c.id + '|' + b.c.id;
     let t = tubes.get(key);
     const pa = new THREE.Vector3(), pb = new THREE.Vector3();
-    a.g.localToWorld(pa.set(0, a.top * a.g.scale.y + .1, 0)); b.g.localToWorld(pb.set(0, b.top * b.g.scale.y + .1, 0));
+    a.g.localToWorld(pa.set(0, a.top * a.holder.scale.y + .1, 0)); b.g.localToWorld(pb.set(0, b.top * b.holder.scale.y + .1, 0));
+    threads.worldToLocal(pa); threads.worldToLocal(pb);
     const mid = pa.clone().lerp(pb, .5); mid.y += .6 + pa.distanceTo(pb) * .18;
     const curve = new THREE.QuadraticBezierCurve3(pa, mid, pb);
     if (!t) { t = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, kind === 'show' ? .006 : .011, 6), threadMat.clone()); t.renderOrder = 6; threads.add(t); tubes.set(key, t); t.userData.kind = kind; }
@@ -123,17 +145,27 @@ export function createNeighbors(K) {
     return t;
   }
 
-  let hoverId = null, selId = null;
-  const tmp = new THREE.Vector3();
+  let hoverId = null, selId = null, inRing = false;
+  const tmp = new THREE.Vector3(), rp = new THREE.Vector3();
   function update(pos, X) {
+    const ec = smoothstep(0, 1, X.constellation || 0);
+    ring.rotation.y = -pos * STEP; ring.updateMatrixWorld(true);
+    // threads sit in the ring's frame once the ring is most of what shows
+    if ((ec > .5) !== inRing) { inRing = ec > .5; }
+    if (inRing) { threads.position.copy(ring.position); threads.rotation.copy(ring.rotation); } else { threads.position.set(0, 0, 0); threads.rotation.set(0, 0, 0); }
+    threads.updateMatrixWorld(true);
+    let budget = ec > 0 ? 10 : 1e9;
+    const tf = ec < .5 ? 1 - smoothstep(0, .12, ec) : smoothstep(.88, 1, ec);
+    ringMat.opacity = ec * .32; futMat.opacity = ec * .26; ring.visible = ec > .01;
     // presence: full at the work's own stop, gone a little over half a stop away
     const out = [];
     const spread = Math.max(0, (X.workHalfW || .4) - .4);
-    const world = clamp(1 - X.glowE * .6) * (1 - X.hidden * .7);
+    const world = lerp(clamp(1 - X.glowE * .6) * (1 - X.hidden * .7), 1, ec);
     for (const c of CARDS) {
       const idx = c.move - 1, d = Math.abs(pos - idx);
-      const w = smoothstep(0, 1, clamp(1 - d * 1.55)) * world * (X.constellation ? 1 - X.constellation : 1);
+      const w = Math.max(smoothstep(0, 1, clamp(1 - d * 1.55)) * world, ec);
       let n = built.get(c.id);
+      if (!n && w >= .002 && ec > 0 && budget-- <= 0) continue; // the ring's works are built a few per frame
       if (w < .002) { if (n) { n.g.visible = false; n.w = 0; } continue; }
       if (!n) n = make(c);
       const P = place.get(c.id);
@@ -141,6 +173,8 @@ export function createNeighbors(K) {
       n.hover = lerp(n.hover, hoverId === c.id ? 1 : 0, .25); n.sel = lerp(n.sel, selId === c.id ? 1 : 0, .2);
       const rise = smoothstep(0, .85, w);
       n.g.position.set(P.x + P.side * spread * 1.2, 0, Math.max(-6.4, P.z));
+      if (ec > 0) { rp.copy(ringPlace.get(c.id)).applyMatrix4(ring.matrixWorld); n.g.position.lerp(rp, ec); }
+      n.g.scale.setScalar(.88 * lerp(1, .62, ec));
       // they rise out of the floor as you arrive, and sink back as you leave; one that hangs drops in from above
       if (n.f.stand === 'hang') { n.holder.scale.y = 1; n.holder.position.y = (1 - rise) * 3; }
       else { n.holder.scale.y = Math.max(.001, rise); n.holder.position.y = 0; }
@@ -158,22 +192,28 @@ export function createNeighbors(K) {
       n.g.updateMatrixWorld(true);
       if (w > .25) {
         n.g.localToWorld(tmp.set(0, -.02, 0)); tmp.project(X.camera);
-        out.push({ id: c.id, u: (tmp.x + 1) / 2, v: (1 - tmp.y) / 2, a: smoothstep(.25, .8, w) * clamp(1 - n.behind / .7), artist: c.artist || 'Speculation', when: c.when, title: c.title, hover: n.hover, sel: n.sel, spec: !!c.spec });
+        if (tmp.z < 1) out.push({ id: c.id, u: (tmp.x + 1) / 2, v: (1 - tmp.y) / 2, a: smoothstep(.25, .8, w) * clamp(1 - n.behind / .7) * lerp(1, Math.max(n.hover, n.sel), ec), artist: c.artist || 'Speculation', when: c.when, title: c.title, hover: n.hover, sel: n.sel, spec: !!c.spec });
       }
     }
     // threads between works on stage together; the selected work's threads glow
     const live = new Set();
     for (const [a, b, kind] of pairs) {
       const na = built.get(a), nb = built.get(b);
-      if (!na || !nb || na.w < .3 || nb.w < .3) continue;
+      if (!na || !nb || na.w < .3 || nb.w < .3 || tf < .01) continue;
       const t = tube(na, nb, kind); live.add(t);
       const lit = (selId && (selId === a || selId === b)) || (hoverId && (hoverId === a || hoverId === b)) ? 1 : 0;
       t.userData.lit = lerp(t.userData.lit || 0, lit, .2);
-      t.material.opacity = Math.min(na.w, nb.w) * (kind === 'show' ? .22 : .4) * (.45 + t.userData.lit * .9) * (X.dark ? 1.3 : 1);
+      t.material.opacity = Math.min(na.w, nb.w) * (kind === 'show' ? .22 : .4) * (.45 + t.userData.lit * .9) * (X.dark ? 1.3 : 1) * lerp(1, .55 + t.userData.lit * .6, ec) * tf;
       t.material.color.set(X.dark ? '#ffe2b0' : '#c98a2e'); t.material.blending = X.dark ? THREE.AdditiveBlending : THREE.NormalBlending;
       t.visible = true;
     }
     tubes.forEach(t => { if (!live.has(t)) t.visible = false; });
+    // the names of the stops around the ring; the one you stand at is the caption already
+    if (ec > .05) for (let m = 0; m < NM; m++) {
+      const na = ec * smoothstep(.3, .85, Math.abs(m - pos)); if (na < .01) continue;
+      tmp.set(Math.sin(m * STEP) * (RING + .5), 0, Math.cos(m * STEP) * (RING + .5)).applyMatrix4(ring.matrixWorld).project(X.camera);
+      if (tmp.z < 1) out.push({ node: true, m, u: (tmp.x + 1) / 2, v: (1 - tmp.y) / 2, a: na, title: MOVES[m]?.verb || '', when: MOVES[m]?.span || '', future: m > PAST, hover: 0, sel: 0 });
+    }
     return out;
   }
 

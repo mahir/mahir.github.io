@@ -46,6 +46,7 @@
   /* ---------- state ---------- */
   const NUM = ['plinth', 'fuse', 'lift', 'hang', 'turn', 'units', 'extent', 'matter', 'alive', 'site'];
   let stack = [], pare = .4, choice = 'none', reentry = 2041, p = 0, target = 0, playing = false;
+  let cen = 0, cenT = 0; // the century overview: its target, and where the scene is on the way there
   let openCard = null, place = null, tear = 0, dragTry = null;
   // what the visitor has done at each stop: per-move overrides of the state, keyed by move index
   const ov = {}; for (let i = 0; i <= LAST; i++) ov[i] = {};
@@ -429,6 +430,18 @@
   // and the works it is tied to at other stops are threads running off the edge, earlier to the left, later to the right
   function drawNeighbors(g, list, r) {
     const ink = lastDark ? '239,235,226' : '28,27,24', placed = [];
+    // in the century, each stop's name sits at its node on the ring
+    for (const n of list.filter(n => n.node)) {
+      let x = n.u * W; const y = n.v * H;
+      if (x < 0 || x > W || y < 20 || y > H - 20) continue;
+      g.font = '600 12px Helvetica, Arial, sans-serif'; const hw = g.measureText(n.title).width / 2 + 6; x = Math.max(hw, Math.min(W - hw, x));
+      placed.push([x, y]);
+      g.save(); g.textAlign = 'center'; g.globalAlpha = n.a;
+      g.fillStyle = n.future ? 'rgba(255,217,160,.72)' : 'rgba(255,217,160,.95)'; g.font = '600 12px Helvetica, Arial, sans-serif'; g.fillText(n.title, x, y);
+      g.fillStyle = 'rgba(239,235,226,.55)'; g.font = '11px Helvetica, Arial, sans-serif'; g.fillText(n.when, x, y + 14);
+      g.restore();
+    }
+    list = list.filter(n => !n.node && n.a > .01);
     list.sort((a, b) => (b.sel + b.hover) - (a.sel + a.hover));
     for (const n of list) {
       let x = n.u * W; const y = n.v * H + 14, loud = Math.max(n.sel, n.hover);
@@ -470,10 +483,15 @@
   // With the 3D stage: it draws the world and the work; this canvas draws only what sits on top of it.
   function draw3d(g, s) {
     const A = assemble(s);
-    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad(), keepOut: keepOut() });
+    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad(), keepOut: keepOut(), century: cen });
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
     lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
     drawNeighbors(g, r.neighbors || [], r);
+    if (cen > .05) { // in the century, your work is named at its place on the ring
+      g.save(); g.globalAlpha = Math.min(1, cen * 1.5); g.textAlign = 'center'; g.fillStyle = 'rgba(255,226,176,.95)'; g.font = '600 12px Helvetica, Arial, sans-serif';
+      g.fillText('Your work', r.cx, r.ground + 20); g.fillStyle = 'rgba(239,235,226,.6)'; g.font = '11px Helvetica, Arial, sans-serif'; g.fillText(MOVES[Math.round(p)].span, r.cx, r.ground + 34); g.restore();
+    }
+    if (cen > .3) return; // in the century, the stop's own marks and words step aside
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, H * .6); g.textAlign = 'left'; return; }
     const wLandNow = Math.max(0, 1 - Math.abs(s.extent - 2));
     const wMarks = wLandNow * Math.max(0, 1 - Math.abs(p - 8) / 2.2);
@@ -763,14 +781,21 @@
 
   // Escape closes the open work, then the stack drawer
   document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.target.matches('input, textarea')) return;
-    if (openCard) { const id = openCard; openTick(id); } });
+    if (openCard) { const id = openCard; openTick(id); } else if (cenT) setCentury(false); });
+  // the century: step back until every stop is a node on one ring, yours at the front; the rail turns the ring
+  const cenBtn = $('century');
+  function setCentury(on) {
+    cenT = on ? 1 : 0; cenBtn.setAttribute('aria-pressed', String(on)); cenBtn.textContent = on ? 'Back to the stop' : 'The century';
+    theater.classList.toggle('overview', on); $('act').inert = on; if (on) setKit(false);
+  }
+  cenBtn.onclick = () => setCentury(!cenT);
 
   /* ---------- the stage: drag to tip it over, draw on the land, or try to move a site-bound work ---------- */
   let drawing = null, tipFrom = null;
   // with the 3D stage, a mark is a point on the ground; a point that misses the ground is dropped
   const markPt = (u, v) => { const a = [u, v]; if (window.Stage3D) { a.g = window.Stage3D.toGround(u, v); if (!a.g) return null; } return a; };
   cv.addEventListener('pointerdown', e => {
-    const i = Math.round(p), r = cv.getBoundingClientRect();
+    const i = cenT ? -1 : Math.round(p), r = cv.getBoundingClientRect();
     dragTry = e.clientX;
     if (i === 6) { tipFrom = { x: e.clientX, t: ov[6].turn ?? 90 }; cv.setPointerCapture(e.pointerId); }
     if (i === 8) { drawing = [markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)].filter(Boolean); marks.push(drawing); cv.setPointerCapture(e.pointerId); }
@@ -797,7 +822,7 @@
       tear = 1; dragTry = null; toast('Moved, it is destroyed. Serra said so of Tilted Arc, removed in 1989.');
     }
   });
-  const endPointer = e => { if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  const endPointer = e => { if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; if (cenT && byId[id] && openCard !== id) goTo(MOVES.findIndex(m => m.n === byId[id].move)); openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
   window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
   // zoom with a trackpad pinch or ctrl + wheel; a plain wheel still scrolls the page
   cv.addEventListener('wheel', e => { if (!e.ctrlKey || !window.Stage3D?.view) return; e.preventDefault(); setView({ zoom: Stage3D.view.zoom * Math.exp(e.deltaY * .01) }); }, { passive: false });
@@ -851,6 +876,7 @@
       if (u >= 1) { p = target; tw = null; restT = now; }
     } else tw = null;
     soften(blendState(p), dt);
+    cen += (cenT - cen) * (REDUCED ? 1 : 1 - Math.exp(-dt / .6)); if (Math.abs(cenT - cen) < .002) cen = cenT;
     tear = Math.max(0, tear - dt * .5);
     if (playing && Math.abs(p - 15) < .3 && !carving && carve < 1) carving = true; // Play sends the toolpath on its own
     if (carving) { carve = Math.min(1, carve + dt / 4); if (carve >= 1) { carving = false; if (Math.round(p) === 15) renderAct(15); } }
@@ -870,8 +896,9 @@
   if (q.has('dest')) dest = q.get('dest');
   if (q.has('letgo')) letgo = q.get('letgo');
   if (q.has('holes')) holes = +q.get('holes');
+  if (q.get('view') === 'century') { cen = 1; setTimeout(() => setCentury(true)); }
   size(); renderKit(); renderMove(true); draw();
-  window.addEventListener('stage3d', () => { size(); draw(); $('view').hidden = false; });
+  window.addEventListener('stage3d', () => { size(); draw(); $('view').hidden = false; $('century').hidden = false; });
   window.addEventListener('resize', () => renderMove(true));
   new ResizeObserver(() => { size(); draw(); drawArcs(); }).observe(cv);
   requestAnimationFrame(frame);
