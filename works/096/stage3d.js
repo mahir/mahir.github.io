@@ -517,7 +517,7 @@ const KITMAT = { egg: 'marble', bird: 'bronze', cube: 'trav', cylinder: 'stone',
 /* ---------- camera ---------- */
 const cam = { target: new THREE.Vector3(0, 1.4, 0), dist: 14, ready: false };
 // the view the visitor sets by dragging and zooming; turning is kept within the set, so the room never shows its missing walls
-const view = { az: 0, el: 0, zoom: 1, held: false }, viewNow = { az: 0, el: 0, zoom: 1 };
+const view = { az: 0, el: 0, zoom: 1, held: false }, viewNow = { az: 0, el: 0, zoom: 1 }, padNow = { l: 0, r: 0, t: 0, b: 0, time: 0, ready: false };
 const VIEW = { az: [-1.05, 1.05], el: [-.06, .95], zoom: [.6, 2.2] };
 function setView(v) { for (const k of ['az', 'el', 'zoom']) if (v[k] != null) view[k] = clamp(v[k], VIEW[k][0], VIEW[k][1]); if (v.held != null) view.held = v.held; }
 function size() {
@@ -709,8 +709,15 @@ function frame(s, A, opts) {
   /* camera: a long lens at a low eye height, framing the work with room around it */
   const standing = Math.max(sz.y, 1.8), wide = Math.max(sz.x, 1.2);
   const zoom = 1 + Math.min(ex, 2) * .32;
-  const fitV = (standing * .5 + .28) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const fitH = (wide * .5 + .6) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+  // the page lays captions, controls and the rail over the stage; the camera centers the work in what is left, and fits it there
+  const W0 = renderer.domElement.clientWidth || 1, H0 = renderer.domElement.clientHeight || 1, P = opts.pad || { l: 0, r: 0, t: 0, b: 0 };
+  const pk = opts.jump || !padNow.ready ? 1 : 1 - Math.exp(-Math.min(.1, t - padNow.time) / .3); padNow.time = t; padNow.ready = true;
+  for (const q of ['l', 'r', 't', 'b']) padNow[q] = lerp(padNow[q], clamp(P[q] || 0, 0, (q === 'l' || q === 'r' ? W0 : H0) * .45), pk);
+  const dx = (padNow.l - padNow.r) / 2, dy = (padNow.t - padNow.b) / 2, FW = W0 + 2 * Math.abs(dx), FH = H0 + 2 * Math.abs(dy);
+  camera.aspect = FW / FH; camera.setViewOffset(FW, FH, dx < 0 ? -2 * dx : 0, dy < 0 ? -2 * dy : 0, W0, H0); camera.updateProjectionMatrix();
+  const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const fitV = (standing * .5 + .28) * FH / (tanV * Math.max(140, H0 - padNow.t - padNow.b));
+  const fitH = (wide * .5 + .6) * FW / (tanV * camera.aspect * Math.max(140, W0 - padNow.l - padNow.r));
   const dist = Math.max(fitV, fitH) * 1.1 * zoom;
   const tgt = new THREE.Vector3(ctr.x, Math.max(box.min.y + standing * .46, standing * .42) + .4 * smoothstep(.3, .7, sinkW), 0);
   if (sinkW > .3 || s.hidden > .3) tgt.y = lerp(tgt.y, .5, Math.max(sinkW, s.hidden));

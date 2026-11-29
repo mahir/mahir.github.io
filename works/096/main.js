@@ -428,7 +428,7 @@
   // With the 3D stage: it draws the world and the work; this canvas draws only what sits on top of it.
   function draw3d(g, s) {
     const A = assemble(s);
-    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p });
+    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad() });
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
     lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, H * .6); g.textAlign = 'left'; return; }
@@ -491,20 +491,7 @@
     return `<p class="num"><b>${m.n}</b> of ${MOVES.length} · ${m.guide}${m.spec ? '<span class="tag">Speculation</span>' : ''}</p>
       <h2>${m.verb}</h2><p class="span">${m.span}</p><p class="does">${m.does}</p>
       ${m.trend ? `<p class="trend"><b>Present-day trend.</b> ${m.trend}</p>` : ''}
-      ${nearK ? `<div class="krauss"><b>${KRAUSS.title}.</b> ${KRAUSS.text} <a href="${KRAUSS.src}" rel="noopener">Source</a></div>` : ''}`;
-  }
-  // the side panel keeps the height of its tallest stop, so changing stops never moves the rail and the cards below
-  let reservedAt = '';
-  function reserve() {
-    const mv = $('move'), act = $('act'), key = mv.offsetWidth + '|' + stack.length + '|' + stack.map(pc => pc.type).join();
-    if (key === reservedAt) return; reservedAt = key;
-    mv.style.minHeight = act.style.minHeight = '';
-    let hm = 0, ha = 0;
-    MOVES.forEach((m, i) => {
-      for (const k of [false, true]) { mv.innerHTML = moveHTML(m, k); hm = Math.max(hm, mv.offsetHeight); }
-      renderAct(i); ha = Math.max(ha, act.offsetHeight);
-    });
-    mv.style.minHeight = hm + 'px'; act.style.minHeight = ha + 'px';
+      ${nearK ? `<div class="krauss glass"><b>${KRAUSS.title}.</b> ${KRAUSS.text} <a href="${KRAUSS.src}" rel="noopener">Source</a></div>` : ''}`;
   }
   function renderMove(force) {
     // in the middle of a move the panel already shows where it is going, so it changes once, not at every stop on the way
@@ -512,7 +499,8 @@
     const i = Math.round(at), m = MOVES[i], nearK = Math.abs(at - KRAUSS_P) < .22;
     if (!force && i === shownMove && nearK === shownKrauss) return;
     shownMove = i; shownKrauss = nearK;
-    reserve();
+    theater.classList.toggle('grip', i === 6 || i === 8 || i === 10);
+    if (!kitTouched && i >= 2 && !$('kit').hidden) setKit(false); // the stack is built; give the scene back
     $('move').innerHTML = moveHTML(m, nearK);
     renderAct(i);
     renderTicks(); renderCards(); renderPlaces();
@@ -643,7 +631,7 @@
   function drawArcs() {
     const svg = $('arcs'); svg.innerHTML = '';
     if (!openCard) return;
-    const r = rail.getBoundingClientRect(), base = 74;
+    const r = rail.getBoundingClientRect(), base = 46;
     const ends = related(openCard).map(x => x.id).filter(id => byId[id]);
     const x0 = pos2x(byId[openCard].q) / 100 * r.width;
     svg.innerHTML = ends.map(id => {
@@ -771,6 +759,27 @@
   function syncAct() { const inp = $('act').querySelector('input[data-key="turn"]'); if (inp) { inp.value = ov[6].turn; $('act').querySelector('[data-out="turn"]').textContent = Math.round(ov[6].turn) + '°'; } }
   let toastT = 0;
   function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
+
+  // the free part of the stage, between the caption, the stack drawer, the controls and the rail: the camera frames the work there
+  const theater = $('theater');
+  function framePad() {
+    const S = theater.getBoundingClientRect(), wide = S.width > 820;
+    const cap = $('cap').getBoundingClientRect(), kit = $('kit'), dock = $('dock').getBoundingClientRect(), rw = $('railwrap').getBoundingClientRect();
+    const act = $('act').getBoundingClientRect(), low = Math.min(rw.top, act.height ? act.top : rw.top);
+    return {
+      l: wide ? cap.right - S.left + 12 : 0,
+      r: wide && !kit.hidden ? S.right - kit.getBoundingClientRect().left + 12 : 0,
+      t: wide ? 16 : cap.bottom - S.top + 8,
+      b: S.bottom - low + 14,
+    };
+  }
+  // the stack drawer: open on a wide screen, closed on a phone
+  const kitBtn = $('kitbtn');
+  function setKit(open) { $('kit').hidden = !open; kitBtn.setAttribute('aria-expanded', String(open)); }
+  let kitTouched = false;
+  kitBtn.onclick = () => { kitTouched = true; setKit($('kit').hidden); };
+  setKit(innerWidth > 820 && p < 1.5);
+  new ResizeObserver(() => theater.style.setProperty('--railh', $('railwrap').offsetHeight + 'px')).observe($('railwrap'));
 
   /* ---------- loop ---------- */
   let last = performance.now(), tw = null, restT = 0;

@@ -16,50 +16,50 @@
 </header>
 
 <main>
-  <section class="lede">
-    <h1>A sculpture, off its pedestal</h1>
-    <p class="dek">Build a sculpture the way Brancusi did, then carry it from 1884 to 2100.</p>
-    <p class="setup">Brancusi made his own bases, stacked them, and moved them from one sculpture to another, almost daily. A block that was a sculpture one week held up another the next. Over the next century the line between a sculpture and what holds it up kept dissolving: into the floor, the room, the land, orbit. Build a stack below, then drag the rail.</p>
-  </section>
-
-  <section class="lab">
-    <div class="stage">
-      <canvas id="stage" role="img" aria-label="Your sculpture"></canvas>
+  <section class="stage" id="theater" aria-label="The sculpture and the rail">
+    <canvas id="stage" role="img" aria-label="Your sculpture"></canvas>
+    <div class="cap ov" id="cap">
+      <h1>A sculpture, off its pedestal</h1>
+      <div class="move" id="move" aria-live="polite"></div>
+    </div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+    <button type="button" class="kitbtn ov" id="kitbtn" aria-expanded="true" aria-controls="kit">Your stack</button>
+    <div class="kit ov glass" id="kit">
+      <h2>Your stack <span>bottom to top · tap a piece to make it figure or base</span></h2>
+      <ol class="stack" id="stack"></ol>
+      <div class="pieces" id="pieces"></div>
+      <label class="pare">Pare <input type="range" id="pare" min="0" max="1" step="0.01" value="0.4"> <span>detail → one curve</span></label>
+      <p class="kitrow"><button type="button" id="another">Another stack</button></p>
       <p class="seed" id="seed"></p>
-      <p class="toast" id="toast" aria-live="polite"></p>
+    </div>
+    <div class="dock ov" id="dock">
+      <div class="act glass" id="act"></div>
       <div class="view" id="view" hidden>
         <button type="button" id="zoomin" aria-label="Zoom in">+</button><button type="button" id="zoomout" aria-label="Zoom out">−</button><button type="button" id="viewreset" hidden>Reset view</button>
       </div>
     </div>
-
-    <aside class="side">
-      <div class="move" id="move" aria-live="polite"></div>
-      <div class="act" id="act"></div>
-      <div class="kit" id="kit">
-        <h2>Your stack <span>bottom to top · tap a piece to make it figure or base</span></h2>
-        <ol class="stack" id="stack"></ol>
-        <div class="pieces" id="pieces"></div>
-        <label class="pare">Pare <input type="range" id="pare" min="0" max="1" step="0.01" value="0.4"> <span>detail → one curve</span></label>
-        <p class="kitrow"><button type="button" id="another">Another stack</button></p>
+    <div class="railwrap ov" id="railwrap">
+      <div class="railhead">
+        <button type="button" class="play" id="play" aria-pressed="false">Play</button>
+        <p class="now" id="now"></p>
+        <a class="tocards" href="#cards">The works <span aria-hidden="true">↓</span></a>
       </div>
-    </aside>
+      <div class="rail" id="rail" role="slider" tabindex="0" aria-label="The rail, from 1884 to 2100" aria-valuemin="1" aria-valuemax="19">
+        <svg class="arcs" id="arcs" aria-hidden="true"></svg>
+        <div class="track" id="track"></div>
+        <div class="ticks" id="ticks"></div>
+        <div class="knob" id="knob" aria-hidden="true"></div>
+      </div>
+    </div>
   </section>
 
-  <section class="railwrap">
-    <div class="railhead">
-      <button type="button" class="play" id="play" aria-pressed="false">Play</button>
-      <p class="now" id="now"></p>
-    </div>
-    <div class="rail" id="rail" role="slider" tabindex="0" aria-label="The rail, from 1884 to 2100" aria-valuemin="1" aria-valuemax="19">
-      <svg class="arcs" id="arcs" aria-hidden="true"></svg>
-      <div class="track" id="track"></div>
-      <div class="ticks" id="ticks"></div>
-      <div class="knob" id="knob" aria-hidden="true"></div>
-    </div>
+  <section class="lede">
+    <p class="dek">Build a sculpture the way Brancusi did, then carry it from 1884 to 2100.</p>
+    <p class="setup">Brancusi made his own bases, stacked them, and moved them from one sculpture to another, almost daily. A block that was a sculpture one week held up another the next. Over the next century the line between a sculpture and what holds it up kept dissolving: into the floor, the room, the land, orbit. Build a stack, then drag the rail. Drag the scene to look around it.</p>
+  </section>
+
+  <section class="cards" id="cards">
     <div class="places" id="places" aria-label="Places"></div>
-  </section>
-
-  <section class="cards">
     <div class="detail" id="detail" hidden></div>
     <h2 id="cardshead">Works</h2>
     <ol class="grid" id="grid"></ol>
