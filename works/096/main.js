@@ -425,12 +425,55 @@
     }
   }
 
+  // the works standing around yours: a quiet name at each foot; the one you point at or open says more,
+  // and the works it is tied to at other stops are threads running off the edge, earlier to the left, later to the right
+  function drawNeighbors(g, list, r) {
+    const ink = lastDark ? '239,235,226' : '28,27,24', placed = [];
+    list.sort((a, b) => (b.sel + b.hover) - (a.sel + a.hover));
+    for (const n of list) {
+      let x = n.u * W; const y = n.v * H + 14, loud = Math.max(n.sel, n.hover);
+      if (x < 8 || x > W - 8 || y < 8 || y > H - 8) continue;
+      // never over your own work
+      if (r && Math.abs(x - r.cx) < r.footW + 70 && y > r.top - 10 && y < r.ground + 24) continue;
+      g.font = 'italic 13px Iowan Old Style, Palatino, Georgia, serif';
+      const half = Math.min(W / 2 - 8, g.measureText(n.title.slice(0, loud > .5 ? 46 : 24)).width / 2 + 4); x = Math.max(half + 6, Math.min(W - half - 6, x));
+      if (loud < .5 && placed.some(([px, py]) => Math.abs(px - x) < 128 && Math.abs(py - y) < 32)) continue;
+      placed.push([x, y]);
+      g.save(); g.textAlign = 'center'; g.globalAlpha = n.a * (.62 + loud * .38);
+      // the title leads (a stop can hold a dozen works by one artist); the artist and year sit under it
+      const max = loud > .5 ? 46 : 24, tt = n.title.length > max ? n.title.slice(0, max - 1).replace(/[ ,:;]+\S*$/, '') + '…' : n.title;
+      g.fillStyle = `rgba(${ink},.92)`; g.font = 'italic 13px Iowan Old Style, Palatino, Georgia, serif'; g.fillText(tt, x, y);
+      g.fillStyle = `rgba(${ink},.6)`; g.font = '11px Helvetica, Arial, sans-serif'; g.fillText(`${n.spec ? 'Speculation' : n.artist.split(' ').slice(-1)[0]} · ${n.when}`, x, y + 14);
+      g.restore();
+    }
+    if (!openCard || !byId[openCard] || !window.Stage3D.anchor) return;
+    const from = Stage3D.anchor(openCard); if (!from) return;
+    const here = byId[openCard].move, out = related(openCard).filter(x => x.id && byId[x.id] && byId[x.id].move !== here).slice(0, 6);
+    const [fx, fy] = [from[0] * W, from[1] * H];
+    // threads run to the left edge under the caption, and to the right up to the open card
+    const S = theater.getBoundingClientRect(), capB = $('move').getBoundingClientRect().bottom - S.top + 18;
+    const det = $('detail'), detL = det.hidden ? W : det.getBoundingClientRect().left - S.left;
+    const rows = { l: 0, r: 0 };
+    out.forEach((x) => {
+      const t = byId[x.id], left = t.move < here, k = rows[left ? 'l' : 'r']++, ex = left ? 18 : Math.min(W, detL) - 18, ey = (left ? Math.max(H * .2, capB) : H * .2) + k * 36;
+      g.save(); g.strokeStyle = lastDark ? 'rgba(255,214,150,.75)' : 'rgba(176,118,40,.75)'; g.lineWidth = 1.5; g.setLineDash([]);
+      g.beginPath(); g.moveTo(fx, fy); g.bezierCurveTo(fx, fy - 80, ex + (left ? 120 : -120), ey, ex, ey); g.stroke();
+      g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(ex, ey, 3, 0, 7); g.fill();
+      g.font = '600 11.5px Helvetica, Arial, sans-serif'; g.textAlign = left ? 'left' : 'right'; g.fillStyle = `rgba(${ink},.9)`;
+      g.fillText(`${left ? '← ' : ''}${t.artist || 'Speculation'}, ${t.when}${left ? '' : ' →'}`, ex + (left ? 10 : -10), ey - 4);
+      g.font = '11px Helvetica, Arial, sans-serif'; g.fillStyle = `rgba(${ink},.6)`; const tx = x.text || (x.show ? `Shown together: ${x.show.title}, ${x.show.year}` : '');
+      g.fillText(tx.length > 54 ? tx.slice(0, 52) + '…' : tx, ex + (left ? 10 : -10), ey + 10);
+      g.restore();
+    });
+  }
+
   // With the 3D stage: it draws the world and the work; this canvas draws only what sits on top of it.
   function draw3d(g, s) {
     const A = assemble(s);
-    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad() });
+    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad(), keepOut: keepOut() });
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
     lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
+    drawNeighbors(g, r.neighbors || [], r);
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, H * .6); g.textAlign = 'left'; return; }
     const wLandNow = Math.max(0, 1 - Math.abs(s.extent - 2));
     const wMarks = wLandNow * Math.max(0, 1 - Math.abs(p - 8) / 2.2);
@@ -692,12 +735,14 @@
     if (!CARDS.length && !m.spec) $('cardshead').textContent += ' (cards are not loaded)';
     $('grid').innerHTML = list.map(t => `<li><button type="button" class="card ${t.kind === 'spec' ? 'spec' : ''} ${openCard === t.id ? 'on' : ''}" data-id="${t.id}">
       <span class="w">${t.when}${t.place ? ' · ' + t.place : ''}${t.early ? ' · early' : ''}</span><span class="t">${t.title}</span>${t.artist ? `<span class="a">${t.artist}</span>` : ''}</button></li>`).join('');
-    $('grid').querySelectorAll('.card').forEach(b => b.onclick = () => openTick(b.dataset.id));
+    $('grid').querySelectorAll('.card').forEach(b => b.onclick = () => { const t = byId[b.dataset.id]; if (t && openCard !== t.id) goTo(MOVES.findIndex(m => m.n === t.move)); openTick(b.dataset.id); theater.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); });
   }
   function openTick(id) {
     openCard = openCard === id ? null : id;
     const d = $('detail');
+    window.Stage3D?.select?.(openCard);
     if (!openCard) { d.hidden = true; renderTicks(); renderCards(); return; }
+    setKit(false);
     const t = byId[id];
     if (t.kind === 'spec') {
       d.innerHTML = `<button type="button" class="close">Close</button><p class="w">Speculation · ${t.when}</p><h3>${t.title}</h3><dl><dt>Present-day trend</dt><dd>${t.trend}</dd></dl>`;
@@ -716,6 +761,10 @@
     d.hidden = false; renderTicks(); renderCards();
   }
 
+  // Escape closes the open work, then the stack drawer
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.target.matches('input, textarea')) return;
+    if (openCard) { const id = openCard; openTick(id); } });
+
   /* ---------- the stage: drag to tip it over, draw on the land, or try to move a site-bound work ---------- */
   let drawing = null, tipFrom = null;
   // with the 3D stage, a mark is a point on the ground; a point that misses the ground is dropped
@@ -731,12 +780,15 @@
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: Stage3D.view.zoom }; orbit = null; }
       else if (!own) { orbit = { x: e.clientX, y: e.clientY, az: Stage3D.view.az, el: Stage3D.view.el }; cv.setPointerCapture(e.pointerId); cv.classList.add('turning'); }
+      const hit = Stage3D.pick?.((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); tapAt = hit ? { id: hit, x: e.clientX, y: e.clientY } : null;
     }
   });
   cv.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
     if (drawing) { const pt = markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (pt) drawing.push(pt); return; }
     if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (tapAt && Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 6) tapAt = null;
+    if (!orbit && !drawing && !tipFrom && e.pointerType === 'mouse' && window.Stage3D?.pick) { const id = Stage3D.pick((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); Stage3D.hover(id); cv.classList.toggle('over', !!id); }
     if (pinch && touches.size === 2) { const [a, b] = [...touches.values()]; setView({ zoom: pinch.zoom * pinch.d / Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }); return; }
     if (orbit) { setView({ az: orbit.az - (e.clientX - orbit.x) / r.width * 2.4, el: orbit.el + (e.clientY - orbit.y) / r.height * 1.6 }); return; }
     if (tipFrom) { ov[6].turn = Math.max(0, Math.min(90, tipFrom.t + (e.clientX - tipFrom.x) / r.width * 180)); target = p = 6; syncAct(); return; }
@@ -745,12 +797,12 @@
       tear = 1; dragTry = null; toast('Moved, it is destroyed. Serra said so of Tilted Arc, removed in 1989.');
     }
   });
-  const endPointer = e => { dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  const endPointer = e => { if (tapAt && e.type === 'pointerup') { const id = tapAt.id; tapAt = null; openTick(id); } dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
   window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
   // zoom with a trackpad pinch or ctrl + wheel; a plain wheel still scrolls the page
   cv.addEventListener('wheel', e => { if (!e.ctrlKey || !window.Stage3D?.view) return; e.preventDefault(); setView({ zoom: Stage3D.view.zoom * Math.exp(e.deltaY * .01) }); }, { passive: false });
   cv.addEventListener('dblclick', () => resetView());
-  let orbit = null, pinch = null; const touches = new Map();
+  let orbit = null, pinch = null, tapAt = null; const touches = new Map();
   function setView(v) { if (!window.Stage3D?.setView) return; Stage3D.setView(v); const V = Stage3D.view; const moved = Math.abs(V.az) > .01 || Math.abs(V.el) > .01 || Math.abs(V.zoom - 1) > .01; Stage3D.setView({ held: moved }); $('viewreset').hidden = !moved; }
   function resetView() { setView({ az: 0, el: 0, zoom: 1 }); }
   $('zoomin').onclick = () => setView({ zoom: (window.Stage3D?.view.zoom ?? 1) / 1.3 });
@@ -768,11 +820,15 @@
     const act = $('act').getBoundingClientRect(), low = Math.min(rw.top, act.height ? act.top : rw.top);
     return {
       l: wide ? cap.right - S.left + 12 : 0,
-      r: wide && !kit.hidden ? S.right - kit.getBoundingClientRect().left + 12 : 0,
+      r: wide ? Math.max(!kit.hidden ? S.right - kit.getBoundingClientRect().left + 12 : 0, !$('detail').hidden ? S.right - $('detail').getBoundingClientRect().left + 12 : 0) : 0,
       t: wide ? 16 : cap.bottom - S.top + 8,
       b: S.bottom - low + 14,
     };
   }
+  // the caption's box, in stage fractions: works standing behind it fade
+  function keepOut() { const S = theater.getBoundingClientRect(), m = $('move').getBoundingClientRect(), h = $('cap').querySelector('h1').getBoundingClientRect(); if (!m.height) return null;
+    const c = { left: Math.min(m.left, h.left), right: Math.max(m.right, h.right), bottom: m.bottom };
+    return { l: (c.left - S.left - 10) / S.width, r: (c.right - S.left + 10) / S.width, t: 0, b: (c.bottom - S.top + 10) / S.height }; }
   // the stack drawer: open on a wide screen, closed on a phone
   const kitBtn = $('kitbtn');
   function setKit(open) { $('kit').hidden = !open; kitBtn.setAttribute('aria-expanded', String(open)); }

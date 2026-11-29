@@ -48,6 +48,7 @@ i { font-style: italic; }
 /* the caption, like wall text: it never takes a drag meant for the scene */
 .cap { left: clamp(16px, 2.4vw, 34px); top: clamp(14px, 2.2vw, 30px); width: min(40ch, 42%); pointer-events: none; }
 .cap a, .cap button { pointer-events: auto; }
+.cap::before { content: ''; position: absolute; z-index: -1; left: -60px; top: -60px; right: -90px; bottom: -70px; background: radial-gradient(closest-side, color-mix(in srgb, var(--ground) 72%, transparent), transparent); pointer-events: none; transition: background .5s; }
 .cap h1 { font: 600 12.5px/1.2 var(--face); letter-spacing: .02em; color: var(--soft); }
 .move .num { margin-top: 10px; font-size: 12.5px; color: var(--soft); }
 .move .num b { color: var(--ink); }
@@ -156,7 +157,7 @@ i { font-style: italic; }
 .card .a { font-size: 13px; }
 .card.spec { border-style: dashed; background: transparent; }
 .card.spec .w::before { content: 'Speculation · '; color: var(--ink); font-weight: 600; }
-.detail { margin-bottom: 18px; padding: 16px 18px; border: 1px solid var(--ink); border-radius: 6px; background: #fbf9f4; max-width: 900px; }
+.detail { right: clamp(16px, 2.4vw, 34px); top: calc(clamp(14px, 2.2vw, 30px) + 42px); width: min(380px, calc(100% - 32px)); max-height: calc(100% - var(--railh, 150px) - 90px); overflow: auto; padding: 16px 18px; z-index: 3; animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
 .detail .w { font-size: 12.5px; color: var(--soft); }
 .detail h3 { margin: 2px 0 0; font: italic 400 clamp(24px, 2.4vw, 32px)/1.1 var(--serif); }
 .detail .a { font-size: 14.5px; }
@@ -167,7 +168,8 @@ i { font-style: italic; }
 .detail .links button { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: inherit; }
 .detail .src { margin-top: 10px; font-size: 12.5px; color: var(--soft); }
 .detail .src a { color: inherit; }
-.detail .close { float: right; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 15px; background: transparent; cursor: pointer; font-size: 12.5px; }
+.detail .close { float: right; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 15px; background: transparent; cursor: pointer; font-size: 12.5px; color: var(--ink); }
+.stage canvas.over { cursor: pointer; }
 .conf { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; border: 1px solid var(--line); }
 .conf.s { border-style: dashed; }
 

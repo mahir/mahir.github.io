@@ -4,6 +4,7 @@
    then a landscape, then the Moon. If this module fails to load, main.js keeps drawing in 2D. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { createNeighbors } from './neighbors.js';
 
 const host = document.querySelector('.stage');
 const overlay = document.getElementById('stage');
@@ -528,6 +529,8 @@ new ResizeObserver(size).observe(host); size();
 
 /* ---------- a frame ---------- */
 const tmp = new THREE.Vector3(), box = new THREE.Box3();
+// the works of each stop, standing around yours
+const nb = createNeighbors({ THREE, scene, pieceGeometry, MAT, blobTex, fade, clamp, lerp, smoothstep, C });
 const start = performance.now();
 function frame(s, A, opts) {
   build(A, opts.pare, opts.holes);
@@ -736,6 +739,8 @@ function frame(s, A, opts) {
   const sh = Math.max(4, standing, wide) * .9; Object.assign(key.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh }); key.shadow.camera.updateProjectionMatrix();
   key.position.add(cam.target);
 
+  camera.updateMatrixWorld();
+  const neighbors = nb.update(opts.pos ?? 0, { workHalfW: Math.max(sz.x, sz.z) / 2, glowE, hidden: s.hidden, wSpace, dark: darkScene > .5, camera, keepOut: opts.keepOut });
   renderer.render(scene, camera);
   window.Stage3D.frames++;
   if (window.Stage3D.frames === 2) canvas.classList.add('on');
@@ -745,14 +750,15 @@ function frame(s, A, opts) {
   const proj = v => { tmp.copy(v).project(camera); return [(tmp.x + 1) / 2 * W, (1 - tmp.y) / 2 * H]; };
   const g0 = proj(new THREE.Vector3(ctr.x, 0, 0)), gt = proj(new THREE.Vector3(ctr.x, Math.max(box.max.y, .1), 0));
   const gl = proj(new THREE.Vector3(box.min.x, 0, 0)), gr = proj(new THREE.Vector3(box.max.x, 0, 0));
-  return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5 };
+  return { ground: g0[1], cx: g0[0], top: gt[1], footW: Math.max(20, (gr[0] - gl[0]) / 2), dark: darkScene > .5, neighbors };
 }
 
 // marks walked into the land are kept on the ground, so they stay put while the camera moves
 const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 function toGround(u, v) { ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera); const hit = ray.ray.intersectPlane(groundPlane, new THREE.Vector3()); return hit && hit.distanceTo(camera.position) < 150 ? [hit.x, hit.z] : null; }
 function toScreen(x, z) { tmp.set(x, 0, z).project(camera); return [(tmp.x + 1) / 2, (1 - tmp.y) / 2]; }
-window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, view, setView, renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
+window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, view, setView,
+  pick: (u, v) => nb.pick(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera), hover: id => nb.setHover(id), select: id => nb.setSelected(id), anchor: id => nb.anchor(id, camera), renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
 document.documentElement.dataset.stage = '3d';
 window.dispatchEvent(new Event('stage3d'));
 const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
