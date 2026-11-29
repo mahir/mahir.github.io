@@ -44,6 +44,14 @@ i { font-style: italic; }
 .stage.dark .seed { color: rgba(232, 228, 218, .72); }
 .stage .toast { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); max-width: 80%; padding: 6px 12px; border-radius: 15px; background: var(--ink); color: var(--ground); font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
 .stage .toast.on { opacity: 1; }
+/* the camera: drag the stage to turn around the work; these zoom and put the view back */
+.stage canvas.turning { cursor: grabbing; }
+.stage .view { position: absolute; right: 10px; bottom: 8px; display: flex; gap: 4px; }
+.stage .view[hidden], .stage .view [hidden] { display: none; }
+.stage .view button { min-width: 30px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 15px; background: rgba(250, 248, 243, .86); color: var(--ink); font-family: inherit; font-size: 13px; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); }
+.stage .view button:hover { background: #fff; }
+.stage .view button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stage.dark .view button { background: rgba(20, 22, 26, .7); border-color: rgba(232, 228, 218, .25); color: #e8e4da; }
 
 .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .move .num { font-size: 12.5px; color: var(--soft); }

@@ -343,8 +343,10 @@ const wallMat = new THREE.MeshStandardMaterial({ color: C('#f3efe7'), roughness:
 world.wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), wallMat);
 world.wall.position.set(0, 13, -7); world.wall.receiveShadow = true; scene.add(world.wall);
 const sideWallMat = wallMat.clone();
-world.side = new THREE.Mesh(new THREE.PlaneGeometry(30, 26), sideWallMat);
-world.side.position.set(-16, 13, 6); world.side.rotation.y = Math.PI / 2; world.side.receiveShadow = true; scene.add(world.side);
+world.side = new THREE.Mesh(new THREE.PlaneGeometry(80, 26), sideWallMat);
+world.side.position.set(-16, 13, 33); world.side.rotation.y = Math.PI / 2; world.side.receiveShadow = true; scene.add(world.side);
+// a wall on the other side too, so turning the camera finds a room, not its edge
+world.side2 = world.side.clone(); world.side2.position.x = 16; world.side2.rotation.y = -Math.PI / 2; scene.add(world.side2);
 
 const cornerTex = (() => { const cv = document.createElement('canvas'); cv.width = 4; cv.height = 128; const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 128, 0, 0); gr.addColorStop(0, 'rgba(40,32,24,.32)'); gr.addColorStop(.25, 'rgba(40,32,24,.12)'); gr.addColorStop(1, 'rgba(40,32,24,0)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 128); return new THREE.CanvasTexture(cv); })();
 const cornerMat = new THREE.MeshBasicMaterial({ map: cornerTex, transparent: true, depthWrite: false, opacity: 0, fog: false });
@@ -514,6 +516,10 @@ const KITMAT = { egg: 'marble', bird: 'bronze', cube: 'trav', cylinder: 'stone',
 
 /* ---------- camera ---------- */
 const cam = { target: new THREE.Vector3(0, 1.4, 0), dist: 14, ready: false };
+// the view the visitor sets by dragging and zooming; turning is kept within the set, so the room never shows its missing walls
+const view = { az: 0, el: 0, zoom: 1, held: false }, viewNow = { az: 0, el: 0, zoom: 1 };
+const VIEW = { az: [-1.05, 1.05], el: [-.06, .95], zoom: [.6, 2.2] };
+function setView(v) { for (const k of ['az', 'el', 'zoom']) if (v[k] != null) view[k] = clamp(v[k], VIEW[k][0], VIEW[k][1]); if (v.held != null) view.held = v.held; }
 function size() {
   const r = host.getBoundingClientRect(), w = Math.max(300, r.width), h = Math.max(300, r.height);
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -553,7 +559,7 @@ function frame(s, A, opts) {
   skyU.hazeC.value.copy(C('#f2dfbd')).multiplyScalar(.22 * wLand * (1 - reef) * (1 - glowE) * (1 - wSpace)).add(C('#2c4f86').multiplyScalar(.35 * wNet * (1 - reef)));
   skyU.top.value.copy(sk[0]); skyU.mid.value.copy(sk[1]); skyU.low.value.copy(sk[2]); skyU.stars.value = Math.max(wSpace, wNet) * (1 - reef);
   cornerMat.opacity = wRoom * (1 - glowE * .5); world.cornerW.visible = world.cornerF.visible = wRoom > .01;
-  wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = wRoom > .01;
+  wallMat.opacity = wRoom; sideWallMat.opacity = wRoom * .9; world.wall.visible = wRoom > .01; world.side.visible = world.side2.visible = wRoom > .01;
   wallMat.color.copy(C('#f3efe7')).lerp(C('#f7f5f1'), spec * .5);
   scene.environmentIntensity = 1 - glowE * .75;
   hillMat.opacity = wLand * (1 - reef) * (1 - smoothstep(0, .45, wSpace)); world.hills.visible = hillMat.opacity > .01;
@@ -712,8 +718,12 @@ function frame(s, A, opts) {
   const dtc = Math.min(.1, t - (cam.t ?? t)); cam.t = t;
   const k = opts.jump ? 1 : 1 - Math.exp(-dtc / .5); // the camera settles in about a second, at any frame rate
   cam.target.lerp(tgt, k); cam.dist = lerp(cam.dist, dist, k);
-  const az = reduced ? -.18 : -.18 + Math.sin(t * .07) * .07, el = .085 + wLand * .03;
-  camera.position.set(cam.target.x + Math.sin(az) * cam.dist * Math.cos(el), cam.target.y + Math.sin(el) * cam.dist + .3, Math.cos(az) * cam.dist * Math.cos(el));
+  // the visitor's own view: an offset from the framed one, eased a little so a drag feels weighted
+  const vk = 1 - Math.exp(-dtc / .09);
+  for (const k of ['az', 'el', 'zoom']) viewNow[k] = lerp(viewNow[k], view[k], opts.jump ? 1 : vk);
+  const az = (reduced || view.held ? -.18 : -.18 + Math.sin(t * .07) * .07) + viewNow.az, el = clamp(.085 + wLand * .03 + viewNow.el, .02, 1.15);
+  const dv = cam.dist * viewNow.zoom;
+  camera.position.set(cam.target.x + Math.sin(az) * dv * Math.cos(el), cam.target.y + Math.sin(el) * dv + .3 * Math.cos(el), Math.cos(az) * dv * Math.cos(el));
   camera.lookAt(cam.target);
   key.target.position.copy(cam.target); key.target.updateMatrixWorld();
   const sh = Math.max(4, standing, wide) * .9; Object.assign(key.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh }); key.shadow.camera.updateProjectionMatrix();
@@ -735,7 +745,7 @@ function frame(s, A, opts) {
 const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 function toGround(u, v) { ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera); const hit = ray.ray.intersectPlane(groundPlane, new THREE.Vector3()); return hit && hit.distanceTo(camera.position) < 150 ? [hit.x, hit.z] : null; }
 function toScreen(x, z) { tmp.set(x, 0, z).project(camera); return [(tmp.x + 1) / 2, (1 - tmp.y) / 2]; }
-window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
+window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, view, setView, renderer: renderer.getContext().getParameter(renderer.getContext().VERSION) };
 document.documentElement.dataset.stage = '3d';
 window.dispatchEvent(new Event('stage3d'));
 const idle = window.requestIdleCallback || (f => setTimeout(f, 400));

@@ -487,14 +487,33 @@
   /* ---------- the side: move, act, kit ---------- */
   const $ = id => document.getElementById(id);
   let shownMove = -1, shownKrauss = null;
-  function renderMove(force) {
-    const i = Math.round(p), m = MOVES[i], nearK = Math.abs(p - KRAUSS_P) < .22;
-    if (!force && i === shownMove && nearK === shownKrauss) return;
-    shownMove = i; shownKrauss = nearK;
-    $('move').innerHTML = `<p class="num"><b>${m.n}</b> of ${MOVES.length} · ${m.guide}${m.spec ? '<span class="tag">Speculation</span>' : ''}</p>
+  function moveHTML(m, nearK) {
+    return `<p class="num"><b>${m.n}</b> of ${MOVES.length} · ${m.guide}${m.spec ? '<span class="tag">Speculation</span>' : ''}</p>
       <h2>${m.verb}</h2><p class="span">${m.span}</p><p class="does">${m.does}</p>
       ${m.trend ? `<p class="trend"><b>Present-day trend.</b> ${m.trend}</p>` : ''}
       ${nearK ? `<div class="krauss"><b>${KRAUSS.title}.</b> ${KRAUSS.text} <a href="${KRAUSS.src}" rel="noopener">Source</a></div>` : ''}`;
+  }
+  // the side panel keeps the height of its tallest stop, so changing stops never moves the rail and the cards below
+  let reservedAt = '';
+  function reserve() {
+    const mv = $('move'), act = $('act'), key = mv.offsetWidth + '|' + stack.length + '|' + stack.map(pc => pc.type).join();
+    if (key === reservedAt) return; reservedAt = key;
+    mv.style.minHeight = act.style.minHeight = '';
+    let hm = 0, ha = 0;
+    MOVES.forEach((m, i) => {
+      for (const k of [false, true]) { mv.innerHTML = moveHTML(m, k); hm = Math.max(hm, mv.offsetHeight); }
+      renderAct(i); ha = Math.max(ha, act.offsetHeight);
+    });
+    mv.style.minHeight = hm + 'px'; act.style.minHeight = ha + 'px';
+  }
+  function renderMove(force) {
+    // in the middle of a move the panel already shows where it is going, so it changes once, not at every stop on the way
+    const at = tw && !dragging ? tw.to : p;
+    const i = Math.round(at), m = MOVES[i], nearK = Math.abs(at - KRAUSS_P) < .22;
+    if (!force && i === shownMove && nearK === shownKrauss) return;
+    shownMove = i; shownKrauss = nearK;
+    reserve();
+    $('move').innerHTML = moveHTML(m, nearK);
     renderAct(i);
     renderTicks(); renderCards(); renderPlaces();
     $('now').innerHTML = `<b>${m.verb}</b> · ${m.span}`;
@@ -718,17 +737,37 @@
     dragTry = e.clientX;
     if (i === 6) { tipFrom = { x: e.clientX, t: ov[6].turn ?? 90 }; cv.setPointerCapture(e.pointerId); }
     if (i === 8) { drawing = [markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)].filter(Boolean); marks.push(drawing); cv.setPointerCapture(e.pointerId); }
+    // anywhere else, dragging the stage turns the camera around the work; two fingers zoom
+    const own = i === 6 || i === 8 || (i === 10 && blendState(p).site > .6);
+    if (window.Stage3D && window.Stage3D.view) {
+      touches.set(e.pointerId, [e.clientX, e.clientY]);
+      if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: Stage3D.view.zoom }; orbit = null; }
+      else if (!own) { orbit = { x: e.clientX, y: e.clientY, az: Stage3D.view.az, el: Stage3D.view.el }; cv.setPointerCapture(e.pointerId); cv.classList.add('turning'); }
+    }
   });
   cv.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
     if (drawing) { const pt = markPt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (pt) drawing.push(pt); return; }
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && touches.size === 2) { const [a, b] = [...touches.values()]; setView({ zoom: pinch.zoom * pinch.d / Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }); return; }
+    if (orbit) { setView({ az: orbit.az - (e.clientX - orbit.x) / r.width * 2.4, el: orbit.el + (e.clientY - orbit.y) / r.height * 1.6 }); return; }
     if (tipFrom) { ov[6].turn = Math.max(0, Math.min(90, tipFrom.t + (e.clientX - tipFrom.x) / r.width * 180)); target = p = 6; syncAct(); return; }
     if (dragTry == null) return;
     if (blendState(p).site > .6 && Math.abs(e.clientX - dragTry) > 30 && Math.round(p) === 10) {
       tear = 1; dragTry = null; toast('Moved, it is destroyed. Serra said so of Tilted Arc, removed in 1989.');
     }
   });
-  window.addEventListener('pointerup', () => { dragTry = null; drawing = null; tipFrom = null; });
+  const endPointer = e => { dragTry = null; drawing = null; tipFrom = null; orbit = null; cv.classList.remove('turning'); touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
+  // zoom with a trackpad pinch or ctrl + wheel; a plain wheel still scrolls the page
+  cv.addEventListener('wheel', e => { if (!e.ctrlKey || !window.Stage3D?.view) return; e.preventDefault(); setView({ zoom: Stage3D.view.zoom * Math.exp(e.deltaY * .01) }); }, { passive: false });
+  cv.addEventListener('dblclick', () => resetView());
+  let orbit = null, pinch = null; const touches = new Map();
+  function setView(v) { if (!window.Stage3D?.setView) return; Stage3D.setView(v); const V = Stage3D.view; const moved = Math.abs(V.az) > .01 || Math.abs(V.el) > .01 || Math.abs(V.zoom - 1) > .01; Stage3D.setView({ held: moved }); $('viewreset').hidden = !moved; }
+  function resetView() { setView({ az: 0, el: 0, zoom: 1 }); }
+  $('zoomin').onclick = () => setView({ zoom: (window.Stage3D?.view.zoom ?? 1) / 1.3 });
+  $('zoomout').onclick = () => setView({ zoom: (window.Stage3D?.view.zoom ?? 1) * 1.3 });
+  $('viewreset').onclick = resetView;
   function syncAct() { const inp = $('act').querySelector('input[data-key="turn"]'); if (inp) { inp.value = ov[6].turn; $('act').querySelector('[data-out="turn"]').textContent = Math.round(ov[6].turn) + '°'; } }
   let toastT = 0;
   function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
@@ -767,7 +806,8 @@
   if (q.has('letgo')) letgo = q.get('letgo');
   if (q.has('holes')) holes = +q.get('holes');
   size(); renderKit(); renderMove(true); draw();
-  window.addEventListener('stage3d', () => { size(); draw(); });
+  window.addEventListener('stage3d', () => { size(); draw(); $('view').hidden = false; });
+  window.addEventListener('resize', () => renderMove(true));
   new ResizeObserver(() => { size(); draw(); drawArcs(); }).observe(cv);
   requestAnimationFrame(frame);
 })();
