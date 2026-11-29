@@ -783,6 +783,8 @@ function toScreen(x, z) { tmp.set(x, 0, z).project(camera); return [(tmp.x + 1) 
 window.Stage3D = { ok: true, frames: 0, frame, toGround, toScreen, view, setView,
   pick: (u, v) => nb.pick(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera), hover: id => nb.setHover(id), select: id => nb.setSelected(id), anchor: id => nb.anchor(id, camera),
   // the kit on the floor: pick a piece up, carry it over the floor, and tell whether it is over your stack
+  // the frame as it is now, for the plaque: drawn again and read in the same task, so the buffer still holds it
+  snapshot: () => { renderer.render(scene, camera); return renderer.domElement; },
   pickKit: (u, v) => hk.pick(new THREE.Vector2(u * 2 - 1, 1 - v * 2), camera), hoverKit: t => hk.setHover(t),
   carry: (type, u, v) => {
     let gr = type ? toGround(u, v) : null;

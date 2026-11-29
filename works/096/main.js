@@ -49,6 +49,7 @@
   let stack = [], pare = .4, choice = 'none', reentry = 2041, p = 0, target = 0, playing = false;
   let kitW = 0, carrying = null, paring = null, kitUsed = false, pareUsed = false; // the kit on the floor, and the piece in hand
   let cen = 0, cenT = 0;
+  let lastFrame = null; // where the work fell on screen in the last frame
   let sound = null; // synthesized, off until the visitor turns it on // the century overview: its target, and where the scene is on the way there
   let openCard = null, place = null, tear = 0, dragTry = null;
   // what the visitor has done at each stop: per-move overrides of the state, keyed by move index
@@ -488,7 +489,7 @@
     const A = assemble(s);
     const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving, pos: p, pad: framePad(), keepOut: keepOut(), century: cen, handKit: kitW });
     const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = REDUCED ? 0 : Date.now();
-    lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark);
+    lastDark = !!r.dark; cv.parentElement.classList.toggle('dark', lastDark); lastFrame = r;
     drawNeighbors(g, r.neighbors || [], r);
     if (sound && r.mood) { sound.mood(r.mood); sound.carve(carving); }
     // the kit on the floor says what it is for, until it has been used once
@@ -626,9 +627,10 @@
       case 16: html += `<p class="kitrow"><button type="button" id="send">${carve >= 1 ? 'Carve it again' : 'Send it to the robot'}</button></p>`; break;
       case 17: html += `<textarea id="instr" rows="7" aria-label="The instructions">${(instr ?? instructions()).replace(/</g, '&lt;')}</textarea><p class="hint">Edit them; the work is whatever they say.</p>`; break;
       case 18: html += chips('letgo', [['bury', 'Bury it, unmarked'], ['reef', 'Sink it to a reef']], letgo); break;
-      case 19: html += `<p class="kitrow"><button type="button" id="again">Start a new work on this base</button></p>`; break;
+      case 19: html += `<p class="kitrow"><button type="button" class="keep" data-keep="plaque">Save its plaque</button> <button type="button" class="keep" data-keep="link">Copy the link</button></p><p class="kitrow"><button type="button" id="again">Start a new work on this base</button></p>`; break;
     }
     act.innerHTML = html;
+    bindKeep(act);
     bindSliders(act, i, fmts);
     const on = (sel, fn) => act.querySelectorAll(sel).forEach(b => b.onclick = () => { fn(b); target = p = i; stopPlay(); renderAct(i); });
     on('[data-unit]', b => { unitType = b.dataset.unit; if ((ov[3].units ?? 8) < 2) ov[3].units = 8; });
@@ -657,11 +659,66 @@
   }
   function changed() {
     renderKit();
-    const n = encode(); if (stack.length) history.replaceState(null, '', `?s=${n}`);
+    syncURL();
     if (Math.round(p) === 11) renderMove(true);
   }
-  $('pare').oninput = e => { pare = +e.target.value; $('seed').textContent = stack.length ? `Your stack is No. ${encode()}` : ''; history.replaceState(null, '', `?s=${encode()}`); };
+  $('pare').oninput = e => { pare = +e.target.value; $('seed').textContent = stack.length ? `Your stack is No. ${encode()}` : ''; syncURL(); };
   $('another').onclick = () => { stack = invent(Math.floor(Math.random() * 1e9)); changed(); };
+
+  /* ---------- the keepsake: the link carries the whole work; the plaque is a label to keep ---------- */
+  function stateURL() {
+    const q = new URLSearchParams();
+    if (stack.length) q.set('s', encode());
+    if (Math.abs(pare - .4) > .005) q.set('pare', pare.toFixed(2));
+    const fig = ov[11]?.figure || choice; if (fig && fig !== 'none') q.set('c', fig);
+    if (dest !== 'orbit') q.set('dest', dest);
+    if (letgo !== 'bury') q.set('letgo', letgo);
+    if (holes) q.set('holes', holes);
+    if (reentry !== 2041) q.set('re', reentry);
+    q.set('p', Math.round(p));
+    return `${location.pathname}?${q}`;
+  }
+  let lastURL = '';
+  function syncURL() { const u = stateURL(); if (u !== lastURL) { lastURL = u; history.replaceState(null, '', u); } }
+  const MATNAME = { marble: 'marble', bronze: 'polished bronze', stone: 'limestone', oak: 'oak', trav: 'travertine' };
+  function plaque() {
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    g.fillStyle = '#f1ece2'; g.fillRect(0, 0, W, H);
+    // the scene as it stands now, cropped to fill the top of the plaque
+    const src = window.Stage3D?.snapshot?.();
+    if (src) {
+      // frame the work: centered on it, with room around it, never past the edges of the frame
+      const ih = 860, k = src.width / (src.clientWidth || src.width), R = lastFrame;
+      let sh = R ? Math.max((R.ground - R.top) * 1.9, src.clientHeight * .62) * k : src.height, sw = sh * W / ih;
+      if (sw > src.width) { sw = src.width; sh = sw * ih / W; } if (sh > src.height) { sh = src.height; sw = sh * W / ih; }
+      const cx = R ? R.cx * k : src.width / 2, cy = R ? (R.top + R.ground) / 2 * k + sh * .06 : src.height / 2;
+      const sx = Math.max(0, Math.min(src.width - sw, cx - sw / 2)), sy = Math.max(0, Math.min(src.height - sh, cy - sh / 2));
+      g.drawImage(src, sx, sy, sw, sh, 0, 0, W, ih);
+    }
+    else { g.drawImage(cv, 0, 0, W, 860); }
+    const m = MOVES[Math.round(p)], ink = '#1c1b18', soft = '#6a665d';
+    let y = 940; const x = 72, wrap = (text, font, color, lh, max = W - 2 * x) => { g.font = font; g.fillStyle = color; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > max && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } };
+    wrap(`Stack No. ${encode()}`, 'italic 54px Iowan Old Style, Palatino, Georgia, serif', ink, 62);
+    y += 4;
+    const parts = stack.map(pc => `${KIT[pc.type].name.toLowerCase()} (${MATNAME[KIT[pc.type].mat] || KIT[pc.type].mat}, ${pc.base ? 'base' : 'figure'}${pc.type === 'bird' ? `, pared ${Math.round(pare * 100)}%` : ''})`);
+    wrap(parts.length ? parts.join(', ').replace(/^./, ch => ch.toUpperCase()) + '.' : 'Nothing yet.', '28px Helvetica, Arial, sans-serif', ink, 38);
+    y += 10;
+    const went = { orbit: 'leased an orbit', moon: 'set down on the Moon', map: 'pinned to a point on a map' }[dest], left = letgo === 'reef' ? 'sunk to a reef' : 'buried, unmarked';
+    wrap(`Built bottom to top, then carried from 1884 to 2100: it ${went}, and was ${left}. Seen here at ${m.verb}, ${m.span}.`, '24px Helvetica, Arial, sans-serif', soft, 34);
+    g.fillStyle = soft; g.font = '20px Helvetica, Arial, sans-serif';
+    g.fillText(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), x, H - 64);
+    g.textAlign = 'right'; g.fillText('A sculpture, off its pedestal · mahiryavuz.com', W - x, H - 64);
+    g.strokeStyle = 'rgba(28,27,24,.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, H - 100); g.lineTo(W - x, H - 100); g.stroke();
+    c.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `stack-${encode()}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Your plaque is saved.'); }, 'image/png');
+  }
+  function bindKeep(root) {
+    root.querySelectorAll('[data-keep]').forEach(b => b.onclick = async () => {
+      if (b.dataset.keep === 'plaque') return plaque();
+      syncURL(); const url = location.origin + stateURL();
+      try { await navigator.clipboard.writeText(url); toast('The link is copied. It carries your stack and every choice.'); } catch (e) { toast(url); }
+    });
+  }
+  bindKeep($('kit'));
 
   /* ---------- the rail ---------- */
   const rail = $('rail'), track = $('track'), ticksEl = $('ticks');
@@ -919,6 +976,7 @@
     $('knob').style.left = pos2x(p) + '%';
     renderMove(false);
     draw();
+    if (!tw && !dragging && now - (frame.urlT || 0) > 1000) { frame.urlT = now; syncURL(); } // the address keeps up with the work
     requestAnimationFrame(frame);
   }
 
@@ -932,6 +990,8 @@
   if (q.has('dest')) dest = q.get('dest');
   if (q.has('letgo')) letgo = q.get('letgo');
   if (q.has('holes')) holes = +q.get('holes');
+  if (q.has('pare')) pare = Math.max(0, Math.min(1, +q.get('pare')));
+  if (q.has('re')) reentry = Math.max(2032, Math.min(2100, +q.get('re')));
   if (q.get('view') === 'century') { cen = 1; setTimeout(() => setCentury(true)); }
   size(); renderKit(); renderMove(true); draw();
   window.addEventListener('stage3d', () => { size(); draw(); $('view').hidden = false; $('century').hidden = false; });
