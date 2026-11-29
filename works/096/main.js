@@ -261,6 +261,7 @@
   function draw() {
     const s = blendState(p); let g = cx;
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (window.Stage3D) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(DPR, 0, 0, DPR, 0, 0); return draw3d(g, s); }
     const ground = scene(s);
     if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, ground - 40); g.textAlign = 'left'; return; }
     // marks walked into the land
@@ -402,6 +403,58 @@
     if (s.hidden > .5) {
       g.save(); g.globalAlpha = (s.hidden - .5) * 2; g.fillStyle = '#4a4338'; g.font = 'italic 14px Iowan Old Style, Palatino, Georgia, serif'; g.textAlign = 'center';
       g.fillText('Nothing marks the place.', W / 2, ground + (H - ground) * .55); g.restore();
+    }
+  }
+
+  // With the 3D stage: it draws the world and the work; this canvas draws only what sits on top of it.
+  function draw3d(g, s) {
+    const A = assemble(s);
+    const r = window.Stage3D.frame(s, A, { pare, holes, carve, tear, carving });
+    const ground = r.ground, mid = r.cx, footW = r.footW, top = r.top, now = Date.now();
+    if (!stack.length) { g.fillStyle = '#6a665d'; g.font = '14px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Add a piece from the kit', W / 2, H * .6); g.textAlign = 'left'; return; }
+    const wLandNow = Math.max(0, 1 - Math.abs(s.extent - 2));
+    const wMarks = wLandNow * Math.max(0, 1 - Math.abs(p - 8) / 2.2);
+    if (marks.length && wMarks > .05) { // marks walked into the land: a pale trodden line with a shadow edge
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      [['rgba(92,74,48,.28)', 7, 1.5], ['rgba(244,236,214,.85)', 4.5, 0]].forEach(([c, lw, dy]) => {
+        g.globalAlpha = wMarks; g.strokeStyle = c; g.lineWidth = lw;
+        marks.forEach(m => { g.beginPath(); m.forEach(([u, v], k) => (k ? g.lineTo(u * W, v * H + dy) : g.moveTo(u * W, v * H + dy))); g.stroke(); });
+      });
+      g.restore();
+    }
+    if (s.site > .01) { // a hidden base reaching down to rock
+      g.save(); g.globalAlpha = .45 * s.site; g.strokeStyle = '#5b4f3d'; g.lineWidth = 1; g.setLineDash([2, 4]);
+      for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(mid + k * footW / 2.2, ground + 2); g.lineTo(mid + k * footW / 1.6, ground + (H - ground) * .9); g.stroke(); }
+      g.setLineDash([]); g.restore();
+    }
+    if (tear > .01) { // trying to move a site-bound work breaks it
+      g.save(); g.strokeStyle = `rgba(28,27,24,${tear})`; g.lineWidth = 1.2; const rnd = seeded(3);
+      for (let k = 0; k < 5; k++) { let x = mid + (rnd() - .5) * footW * 1.6, y = top + rnd() * (ground - top) * .6; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 6; j++) { x += (rnd() - .5) * 16; y += 8 + rnd() * 12; g.lineTo(x, y); } g.stroke(); }
+      g.restore();
+    }
+    if (s.reef > .01) { // light from the surface
+      g.save(); g.globalAlpha = .16 * s.reef; g.strokeStyle = '#e4f6f6'; g.lineWidth = 1.2;
+      for (let k = 0; k < 8; k++) { g.beginPath(); for (let x = 0; x <= W; x += 16) { const y = H * .05 * k + 8 + 5 * Math.sin(x / 47 + k * 1.7 + now / 1100) + 3 * Math.sin(x / 19 - now / 700); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+      g.restore();
+    }
+    if (s.map > .01) { // a phone held up to a street: the base is a point on a map
+      g.save(); g.globalAlpha = s.map; g.fillStyle = 'rgba(21,23,28,.5)';
+      const pw = Math.min(W * .34, 230), ph = pw * 1.95, px = mid - pw / 2, py = Math.max(10, Math.min(top - 40, H - ph - 10));
+      g.beginPath(); g.rect(0, 0, W, H); g.roundRect(px, py, pw, ph, 24); g.fill('evenodd');
+      g.strokeStyle = '#121316'; g.lineWidth = 7; g.beginPath(); g.roundRect(px, py, pw, ph, 24); g.stroke();
+      g.strokeStyle = '#e8e4da'; g.lineWidth = 1; g.beginPath(); g.roundRect(px - 3.5, py - 3.5, pw + 7, ph + 7, 27); g.stroke();
+      g.fillStyle = 'rgba(18,19,22,.7)'; g.beginPath(); g.roundRect(px + 10, py + ph - 40, pw - 20, 28, 9); g.fill();
+      g.fillStyle = '#e8e4da'; g.font = '12px Helvetica, Arial, sans-serif'; g.textAlign = 'center';
+      g.fillText('40.7749° N, 73.9654° W', mid, py + ph - 21); g.restore();
+    }
+    drawText(g, s, s.text);
+    if (s.life > .01) {
+      g.save(); g.globalAlpha = s.life; g.fillStyle = r.dark ? '#e8e4da' : '#1c1b18'; g.font = "italic 15px 'Iowan Old Style', Palatino, Georgia, serif"; g.textAlign = 'center';
+      g.fillText(`Comes down in ${reentry}`, W / 2, H * .1); g.restore();
+    }
+    if (s.hidden > .5) {
+      g.save(); g.globalAlpha = (s.hidden - .5) * 2; g.fillStyle = r.dark ? '#e8e4da' : '#4a4338'; g.font = "italic 15px 'Iowan Old Style', Palatino, Georgia, serif"; g.textAlign = 'center';
+      g.fillText('Nothing marks the place.', mid, Math.min(H - 24, ground + 40)); g.restore();
     }
   }
 
@@ -678,6 +731,7 @@
   if (q.has('letgo')) letgo = q.get('letgo');
   if (q.has('holes')) holes = +q.get('holes');
   size(); renderKit(); renderMove(true); draw();
+  window.addEventListener('stage3d', () => { size(); draw(); });
   new ResizeObserver(() => { size(); draw(); drawArcs(); }).observe(cv);
   requestAnimationFrame(frame);
 })();
