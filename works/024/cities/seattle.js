@@ -33,7 +33,7 @@ const NEAR = 1480;     // the near ground
 const NX = 500, FOOT = 1610, WAIST = 1010, HALO = 352;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1962 });
+  const p = new Plate({ paper: PAPER, seed: 1962, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('sky', 'stars', 'mountain', 'city', 'bay', 'boats', 'ground', 'needle', 'front', 'orbits', 'live', 'mask', 'title');

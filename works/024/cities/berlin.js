@@ -39,7 +39,7 @@ const GROUND = 1180; // the top of the black ground bar
 const TX = 1010, BY = 594, BR = 74;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1919 });
+  const p = new Plate({ paper: PAPER, seed: 1919, stock: 'litho' });
   const r = p.r;
   p.stack('fields', 'grid', 'back', 'tower', 'gate', 'right', 'bridge', 'street', 'keys', 'live', 'title');
 

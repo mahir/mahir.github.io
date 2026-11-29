@@ -32,7 +32,7 @@ const BW = 52, PX = BW, PY = BW, PW = W - 2 * BW, PH = H - 2 * BW;
 const HORIZON = 800, PLAZA = 1172, CANAL = 1352, BAND = 1678;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1325 });
+  const p = new Plate({ paper: PAPER, seed: 1325, stock: 'panel' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PW, h: PH };
   p.stack('sky', 'clouds', 'volcano', 'smoke', 'far', 'torre', 'cathedral', 'bellas', 'angel', 'trees', 'plaza', 'poplars', 'crowd', 'balloons',

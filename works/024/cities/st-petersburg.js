@@ -38,7 +38,7 @@ const ink = (c, w = 2) => { c.strokeStyle = INK; c.lineWidth = w; c.lineJoin = '
 const fillInk = (c, col, w = 2) => { c.fillStyle = col; c.fill(); ink(c, w); };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1703 });
+  const p = new Plate({ paper: PAPER, seed: 1703, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('sky', 'clouds', 'far', 'wings', 'church', 'domes', 'garden', 'water', 'near', 'life', 'frame', 'title');

@@ -35,7 +35,7 @@ const L0 = 40; // the label's margin on the sheet
 const HZ = 862; // the horizon
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 6979 });
+  const p = new Plate({ paper: PAPER, seed: 6979, stock: 'litho' });
   const r = p.r;
   p.stack('sky', 'far', 'sea', 'mosque', 'city', 'front', 'live', 'ground', 'frame', 'corners', 'title');
   for (const n of ['ground', 'frame', 'corners', 'title']) p.layer(n, { clip: false });

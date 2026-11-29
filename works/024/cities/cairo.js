@@ -32,7 +32,7 @@ const RB = (y) => { const t = (y - HOR) / 400; return lerp(1010, 1504, t) + Math
 const SUN = [960, 676, 228];
 
 function build() {
-  const p = new Plate({ paper: SAND, seed: 969 });
+  const p = new Plate({ paper: SAND, seed: 969, stock: 'screen' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PW, h: PB - PY };
   p.stack('sky', 'sun', 'pyramids', 'hill', 'citadel', 'river', 'island', 'tower', 'westbank', 'city',

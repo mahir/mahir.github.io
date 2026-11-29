@@ -32,7 +32,7 @@ const g = new Ground({ cx: 820, hy: 640, y0: 1640, U: 1500, K: 1 });
 const SHORE = 0.62, RIV0 = 0.06, RIV1 = 0.12, FORK = 2.3, FORK1 = 2.4;
 
 function build() {
-  const p = new Plate({ paper: NIGHT, seed: 1933 });
+  const p = new Plate({ paper: NIGHT, seed: 1933, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('sky', 'ground', 'city', 'near', 'beams', 'life', 'frame', 'title');

@@ -45,7 +45,7 @@ function inS(c, X, s, Z) { const kk = F / s; c.transform(kk, 0, 0, -kk, VX + X *
 const pathOf = (c, pts) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1673 });
+  const p = new Plate({ paper: PAPER, seed: 1673, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PW, h: PB - PY };
   p.stack('sky', 'far', 'rhouses', 'water', 'refl', 'houses', 'hdetail', 'quay', 'ships', 'rig', 'fore', 'live', 'title');

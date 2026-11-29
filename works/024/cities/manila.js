@@ -37,7 +37,7 @@ const VX = 800; // the road's vanishing point
 const SUNX = 1300;
 
 function build() {
-  const p = new Plate({ paper: '#f4e4c6', seed: 1571 });
+  const p = new Plate({ paper: '#f4e4c6', seed: 1571, stock: 'litho' });
   const r = p.r;
   p.stack('sky', 'far', 'sea', 'shore', 'road', 'shadow', 'body', 'front', 'chrome', 'horses', 'stripes', 'title', 'lamps', 'edge');
   sky(p, r);

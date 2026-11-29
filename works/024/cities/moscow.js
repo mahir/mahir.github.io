@@ -38,7 +38,7 @@ function boxF(x, y, w, h, pad = 8) {
 const GY = 230, WALL_TOP = 92, TX = -20;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1147 });
+  const p = new Plate({ paper: PAPER, seed: 1147, stock: 'poster' });
   const r = p.r;
   p.stack('grid', 'wedge', 'disc', 'shukhov', 'waves', 'inset', 'birds', 'senate', 'wall', 'merlons', 'band',
     'crowd', 'spass', 'clock', 'titleband', 'cutout', 'basil', 'dots', 'title', 'type');

@@ -47,7 +47,7 @@ const HILL = [[X0, 470], [300, 412], [470, 398], [600, 452], [760, 548], [920, 6
 const RIVER = 712;
 
 function build() {
-  const p = new Plate({ paper: GLAZE, seed: 1755 });
+  const p = new Plate({ paper: GLAZE, seed: 1755, stock: 'glaze' });
   const r = p.r;
   p.clip = { x: X0, y: Y0 - 80, w: X1 - X0, h: YB - Y0 + 80 };
   p.stack('sky', 'far', 'river', 'bridge', 'town', 'facades', 'street', 'tram', 'life', 'mask', 'frame', 'title', 'tiles');

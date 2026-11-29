@@ -26,7 +26,7 @@ export const city = {
 };
 
 function build() {
-  const p = new Plate({ paper: BLACK, seed: 2010 });
+  const p = new Plate({ paper: BLACK, seed: 2010, stock: 'litho' });
   const r = p.r;
   p.stack('sky', 'sun', 'far', 'towers', 'burj', 'near', 'old', 'creek', 'duneBack', 'duneMid', 'duneFront', 'live', 'band', 'title');
   band(p, r);

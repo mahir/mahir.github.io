@@ -202,7 +202,7 @@ const MOUTHP = [[300, 852], [380, 864], [520, 878], [700, 893], [912, 905], [980
 const EYE = [872, 612, 42];
 
 function build() {
-  const p = new Plate({ paper: GROUND, seed: 1038 });
+  const p = new Plate({ paper: GROUND, seed: 1038, stock: 'poster' });
   const r = p.r;
   p.stack('ground', 'mouth', 'flame', 'body', 'scales', 'towers', 'ink', 'teeth', 'live', 'title');
 

@@ -112,7 +112,7 @@ function prebuild(p) {
 function build() {
   CAFES.length = 0;
   CACHES = []; SHEET = null;
-  const p = new Plate({ paper: '#efe2c3', seed: 1889 });
+  const p = new Plate({ paper: '#efe2c3', seed: 1889, stock: 'litho' });
   const r = p.r;
   p.clip = { x: IX, y: IY, w: IW, h: IB - IY };
   p.stack('sky', 'clouds', 'far', 'ground', 'boats', 'city0', 'tower', 'city1', 'bridge', 'people', 'air', 'shadow', 'title', 'band');

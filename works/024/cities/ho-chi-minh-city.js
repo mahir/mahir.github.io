@@ -36,7 +36,7 @@ const X0 = 60, X1 = W - 60, Y0 = 400, Y1 = 1800; // the cover picture
 const BASE = 1262;                                  // the buildings' foot
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1966 });
+  const p = new Plate({ paper: PAPER, seed: 1966, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'church', 'post', 'road', 'rows', 'trees', 'trees2', 'live', 'cover', 'frame');

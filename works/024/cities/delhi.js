@@ -40,7 +40,7 @@ const CX = 800, CY = 1265, CH = 17; // the main channels' middle and half width
 const HZ = 640; // the horizon
 
 function build() {
-  const p = new Plate({ paper: LAPIS, seed: 1570 });
+  const p = new Plate({ paper: LAPIS, seed: 1570, stock: 'panel' });
   const r = p.r;
   p.stack('page', 'sky', 'far', 'minar', 'garden', 'beds', 'trees', 'walls', 'tomb', 'people', 'live', 'title');
   page(p, r);

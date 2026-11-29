@@ -31,7 +31,7 @@ const TL = 612, TR = 988;    // the two towers' axes
 const TBASE = 1420, TTOP = 650;
 
 function build() {
-  const p = new Plate({ paper: CLOTH, seed: 1998 });
+  const p = new Plate({ paper: CLOTH, seed: 1998, stock: 'cloth' });
   const r = p.r;
   p.stack('sky', 'clouds', 'cloudWax', 'far', 'farWax', 'towers', 'towerWax', 'hall', 'hallWax', 'flora', 'floraWax', 'crackle', 'band', 'bandWax', 'shadow', 'title', 'life');
   for (const n of ['band', 'bandWax', 'shadow']) p.layer(n, { clip: false });

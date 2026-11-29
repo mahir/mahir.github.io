@@ -34,7 +34,7 @@ const GS = 1.22; // and how much larger than its plan it is drawn
 const ROADY = 1660; // where the road begins
 
 function build() {
-  const p = new Plate({ paper: '#f3e2c0', seed: 1924 });
+  const p = new Plate({ paper: '#f3e2c0', seed: 1924, stock: 'canvas' });
   const r = p.r;
   p.stack('sky', 'sun', 'clouds', 'far', 'sea', 'taj', 'gate', 'plaza', 'road', 'cars', 'birds', 'title', 'seams', 'frame');
   frame(p, r);

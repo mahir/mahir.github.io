@@ -116,7 +116,7 @@ function laywashes(p) {
 }
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1854 });
+  const p = new Plate({ paper: PAPER, seed: 1854, stock: 'intaglio' });
   const r = p.r;
   p.stack('sheet', 'sky', 'clouds', 'far', 'swan', 'front', 'corner', 'dome', 'street', 'trams', 'people', 'wires', 'near', 'posts', 'live', 'title');
   for (const n of p.order) p.layer(n, { clip: false });

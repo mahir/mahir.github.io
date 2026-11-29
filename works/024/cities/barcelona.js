@@ -81,7 +81,7 @@ function octagon(x0, y0, w, h, ch) {
 }
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1882 });
+  const p = new Plate({ paper: PAPER, seed: 1882, stock: 'litho' });
   GLINTS.length = 0;
   const r = p.r;
   p.clip = { x: IX, y: IY, w: IW, h: IH };

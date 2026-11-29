@@ -30,7 +30,7 @@ const HZ = 1060;   // the haze line in the valley
 const SM = 1312;   // the Scott Monument's axis
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1846 });
+  const p = new Plate({ paper: PAPER, seed: 1846, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'far', 'rock', 'castle', 'mist', 'old', 'mound', 'street', 'trees', 'rail', 'monument', 'lights', 'live', 'title');

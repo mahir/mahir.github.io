@@ -37,7 +37,7 @@ const TAB = { x: 230, y: 1500, w: 1140, h: 360 };
 const disc = (c, r = R) => { c.beginPath(); c.arc(CX, CY, r, 0, Math.PI * 2); c.clip(); };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1357 });
+  const p = new Plate({ paper: PAPER, seed: 1357, stock: 'litho' });
   const r = p.r;
   p.stack('panel', 'halo', 'sky', 'far', 'castle', 'town', 'river', 'bridge', 'front', 'vines', 'live', 'title');
   for (const n of p.order) p.layer(n, { clip: false });

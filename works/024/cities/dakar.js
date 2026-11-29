@@ -33,7 +33,7 @@ const HZ = 852; // the horizon
 const SHORE = 1236; // where the beach begins
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1960 });
+  const p = new Plate({ paper: CREAM, seed: 1960, stock: 'glaze' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('p0', 'l0', 'p1', 'l1', 'p2', 'l2', 'boats', 'p3', 'l3', 'p4', 'l4', 'border', 'title', 'glass');

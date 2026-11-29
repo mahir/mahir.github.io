@@ -54,7 +54,7 @@ function grp(p, layer, box, draw, o) {
 function build() {
   for (const k in LIGHTS) delete LIGHTS[k];
   OCC.length = 0; row = 0;
-  const p = new Plate({ paper: CREAM, seed: 1453 });
+  const p = new Plate({ paper: CREAM, seed: 1453, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PW, h: PH };
   p.stack('sky', 'stars', 'clouds', 'hills', 'far', 'sule', 'minarets', 'mosques', 'blue', 'topkapi', 'slope',

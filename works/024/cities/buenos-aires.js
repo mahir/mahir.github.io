@@ -49,7 +49,7 @@ const HY = 880, VX = 800, F = 620, CAM = 14;
 const P = (X, Z, Y = 0) => [VX + (X * F) / Z, HY + ((CAM - Y) * F) / Z];
 
 function build() {
-  const p = new Plate({ paper: BLACK, seed: 1536 });
+  const p = new Plate({ paper: BLACK, seed: 1536, stock: 'panel' });
   const r = p.r;
   p.clip = { x: MX - MA - 4, y: MY - MB - 4, w: 2 * MA + 8, h: 2 * MB + 8 };
   // few layers: each one is a full canvas laid down every frame

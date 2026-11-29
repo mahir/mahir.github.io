@@ -27,7 +27,7 @@ const HZ = 1150; // the far shore
 const CX = 900, R = 440, CY = HZ - 0.63 * R, CUT = HZ; // the Biosphere
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1967 });
+  const p = new Plate({ paper: PAPER, seed: 1967, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: PB - M };
   p.stack('sky', 'far', 'city', 'sphereB', 'rail', 'sphereF', 'river', 'bridge', 'habitat', 'live', 'foot');

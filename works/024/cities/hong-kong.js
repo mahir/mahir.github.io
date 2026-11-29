@@ -58,7 +58,7 @@ function rrect(c, x, y, w, h, r) {
 }
 
 function build() {
-  const p = new Plate({ paper: NIGHT, seed: 1841 });
+  const p = new Plate({ paper: NIGHT, seed: 1841, stock: 'litho' });
   const r = p.r;
   p.stack('sky', 'ridge', 'water', 'back', 'towers', 'marks', 'shore', 'reflect', 'ferry', 'junk', 'kowloon', 'signs', 'promenade', 'title', 'frame');
   p.layer('frame', { clip: false });

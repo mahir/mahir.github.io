@@ -38,7 +38,7 @@ const VN = 0.06, VF = 60;
 const SUN = [1290, 905, 74];
 
 function build() {
-  const p = new Plate({ paper: '#f3e2c4', seed: 1008 });
+  const p = new Plate({ paper: '#f3e2c4', seed: 1008, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'water', 'far', 'steps', 'ghats', 'spires', 'onsteps', 'river', 'boats', 'live', 'garland', 'frame', 'title');

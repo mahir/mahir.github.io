@@ -42,7 +42,7 @@ const PX0 = 110, PX1 = W - 110, PY0 = 340, PY1 = 1870;
 const VAL = 830, RIV = 920; // the valley floor's top, the river
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1639 });
+  const p = new Plate({ paper: PAPER, seed: 1639, stock: 'panel' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('sky', 'mounts', 'valley', 'city', 'steppe', 'far', 'mid', 'live', 'mount', 'title');

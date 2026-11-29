@@ -28,7 +28,7 @@ const SHORE = 1072;       // the town's shore
 const CX = 800, BASE = 1300; // the church's axis and foot
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1986 });
+  const p = new Plate({ paper: PAPER, seed: 1986, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'aurora', 'stars', 'esja', 'bay', 'shore', 'far', 'church', 'detail', 'near', 'lamps', 'life', 'title');

@@ -31,7 +31,7 @@ const GX = 84, GY = 84, GW = W - 168, GH = H - 168;
 const PANELS = 4;
 
 function build() {
-  const p = new Plate({ paper: BOLE, seed: 794 });
+  const p = new Plate({ paper: BOLE, seed: 794, stock: 'washi' });
   const r = p.r;
   p.clip = { x: GX, y: GY, w: GW, h: GH };
   p.stack('mount', 'gold', 'clouds', 'hills', 'temple', 'pagoda', 'roofs', 'clouds2', 'stream', 'swirls', 'pond', 'pines', 'pavilion',

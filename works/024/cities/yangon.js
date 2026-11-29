@@ -34,7 +34,7 @@ const CX = 800, TERR = 1110; // the stupa's axis and the top of its platform
 const LAKE = 1262, SHORE = 1545, PANEL = 1612;
 
 function build() {
-  const p = new Plate({ paper: VELVET, seed: 3105 });
+  const p = new Plate({ paper: VELVET, seed: 3105, stock: 'cloth' });
   const r = p.r;
   p.stack('velvet', 'sky', 'far', 'stupa', 'zedis', 'hill', 'lake', 'barge', 'front', 'border', 'live', 'title');
   velvet(p);

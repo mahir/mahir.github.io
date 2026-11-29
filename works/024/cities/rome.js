@@ -270,7 +270,7 @@ function prebuild(p) {
 // ---------------------------------------------------------------- build
 function build() {
   CACHES = []; SPENT = [];
-  const p = new Plate({ paper: PAPER, seed: 1756 });
+  const p = new Plate({ paper: PAPER, seed: 1756, stock: 'intaglio' });
   const r = p.r;
   p.clip = { x: IX, y: IY, w: IW, h: IH };
   // few layers, each drawn in time order, so finished marks are pressed at once

@@ -40,7 +40,7 @@ const APEX = [SX, 600]; // 13 steps above the harmika // the top of its spire, w
 const LINTEL = 1884; // the carved sill at the foot
 
 function build() {
-  const p = new Plate({ paper: SKY2, seed: 1349 });
+  const p = new Plate({ paper: SKY2, seed: 1349, stock: 'washi' });
   const r = p.r;
   p.stack('sky', 'peaks', 'hills', 'town', 'stupa', 'flags', 'square', 'temples', 'roofs', 'life', 'lintel', 'title');
   sky(p, r);

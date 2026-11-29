@@ -85,7 +85,7 @@ const SD = hplane(SIDE_L, SIDE_H, sideQuad(-1));
 const TK = plane([-25, ST], [25, ST]);
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1417 });
+  const p = new Plate({ paper: PAPER, seed: 1417, stock: 'glaze' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('border', 'sky', 'stars', 'ground', 'tk', 'tkdet', 'domes', 'sides', 'sidedet', 'minarets', 'folk', 'live', 'title');

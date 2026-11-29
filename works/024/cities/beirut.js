@@ -35,7 +35,7 @@ const PROM = 1500, ROAD0 = 1600, ROAD1 = 1782;
 const pathOf = (c, pts, close = true) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); if (close) c.closePath(); };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1965 });
+  const p = new Plate({ paper: PAPER, seed: 1965, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'mtn', 'city', 'sea', 'rocks', 'boats', 'corniche', 'road', 'palms', 'folk', 'live', 'title');

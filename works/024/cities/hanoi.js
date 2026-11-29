@@ -30,7 +30,7 @@ const STREET = 1000;            // the houses' foot
 const SHORE = 1400;             // the far shore of the lake
 
 function build() {
-  const p = new Plate({ paper: BLACK, seed: 1010 });
+  const p = new Plate({ paper: BLACK, seed: 1010, stock: 'glaze' });
   const r = p.r;
   p.clip = { x: PX0, y: UP0, w: PX1 - PX0, h: LO1 - UP0 };
   p.stack('ground', 'leaf', 'houses', 'facade', 'street', 'far', 'lake', 'temple', 'bridge', 'tower', 'front', 'live', 'frame');

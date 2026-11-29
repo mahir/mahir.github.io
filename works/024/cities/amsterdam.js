@@ -28,7 +28,7 @@ const WL = 1290; // the water, at the foot of the quay wall
 const GAP0 = 770, GAP1 = 1050, GX = 910; // the side canal, under the bridge
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1613 });
+  const p = new Plate({ paper: PAPER, seed: 1613, stock: 'screen' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'clouds', 'church', 'side', 'water', 'houses', 'trees', 'quay', 'refl', 'ripples', 'boats', 'bridge', 'riders', 'rail', 'flowers', 'title');

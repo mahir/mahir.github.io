@@ -69,7 +69,7 @@ function boomerang(c, x, y, s, a) {
 }
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1955 });
+  const p = new Plate({ paper: CREAM, seed: 1955, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('sky', 'stars', 'beams', 'hills', 'strip', 'desert', 'road', 'poles', 'signs', 'motel', 'near', 'live', 'paper', 'title');

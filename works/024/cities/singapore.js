@@ -33,7 +33,7 @@ const FR0 = 1620;     // the shophouse frieze
 const STREET = 1832;
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 65 });
+  const p = new Plate({ paper: CREAM, seed: 65, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'sun', 'title', 'far', 'water', 'mbs', 'park', 'merlion', 'frieze', 'green', 'live', 'frame');

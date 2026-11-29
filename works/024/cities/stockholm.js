@@ -31,7 +31,7 @@ const SHORE = 1010;  // Gamla stan's quay
 const HALL = 1090;   // the City Hall's foot, nearer
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1923 });
+  const p = new Plate({ paper: PAPER, seed: 1923, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'far', 'spires', 'old', 'quay', 'water', 'refl', 'ripple', 'hall', 'hallx', 'live', 'title');

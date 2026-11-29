@@ -37,7 +37,7 @@ const TB = 1712; // the top of the title band
 const OFF = { pink: [0, 0], red: [3, -2], indigo: [-2, 2], yellow: [2, 3], key: [4, 3], cloth: [1, -1] };
 
 function build() {
-  const p = new Plate({ paper: CLOTH, seed: 1727 });
+  const p = new Plate({ paper: CLOTH, seed: 1727, stock: 'cloth' });
   const r = p.r;
   p.stack('cloth', 'border', 'hills', 'kites', 'print', 'key', 'white', 'frieze', 'title', 'specks');
   cloth(p, r);

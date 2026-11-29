@@ -151,7 +151,7 @@ function speck(c, b) { c.fillStyle = c.createPattern(speckles(), 'repeat'); c.fi
 
 // ================================================================ the plate
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1934 });
+  const p = new Plate({ paper: PAPER, seed: 1934, stock: 'screen' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: PB - M };
   p.stack('sky', 'clouds', 'ridges', 'va', 'water', 'dc', 'grass', 'far', 'mid', 'near', 'mon', 'capitol', 'front', 'live', 'title');

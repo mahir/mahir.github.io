@@ -46,7 +46,7 @@ function letterPath(c) {
 }
 
 function build() {
-  const p = new Plate({ paper: VEL, seed: 1759 });
+  const p = new Plate({ paper: VEL, seed: 1759, stock: 'panel' });
   const r = p.r;
   p.stack('gild', 'rule', 'sky', 'town', 'bridge', 'birds', 'letter', 'knots', 'arcade', 'arch', 'dots', 'text');
   ruling(p, r);

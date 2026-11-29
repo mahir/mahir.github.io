@@ -56,7 +56,7 @@ const wingX = (i, side, step = 0.16) => {
 };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1911 });
+  const p = new Plate({ paper: PAPER, seed: 1911, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'sun', 'rays', 'far', 'grassy', 'circulo', 'wings', 'rotunda', 'detail', 'dome', 'statue', 'street', 'people', 'live', 'frame');

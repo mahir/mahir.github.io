@@ -31,7 +31,7 @@ const PW = 46;
 const STREET = 1218;                  // the street's line in the windows
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1533 });
+  const p = new Plate({ paper: CREAM, seed: 1533, stock: 'panel' });
   const r = p.r;
   p.stack('sky', 'cargo', 'body', 'stripes', 'board', 'scene', 'town', 'front', 'posts', 'letters', 'life');
   sky(p, r);

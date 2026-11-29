@@ -26,7 +26,7 @@ const B = 50;                          // the black border
 const SHORE = 1172, SEA = 1186, FLOOR = 1790;
 
 function build() {
-  const p = new Plate({ paper: YELLOW, seed: 1964 });
+  const p = new Plate({ paper: YELLOW, seed: 1964, stock: 'panel' });
   const r = p.r;
   p.clip = { x: B, y: B, w: W - 2 * B, h: H - 2 * B };
   p.stack('ground', 'sun', 'palms', 'town', 'wonders', 'sea', 'boats', 'fish', 'reef', 'birds', 'title', 'border');

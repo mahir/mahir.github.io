@@ -44,7 +44,7 @@ const MX0 = 120, MX1 = 470, MY0 = 930, MY1 = 1120;
 const TX0 = 110, TX1 = 782, TY0 = 380, TY1 = 828;
 
 function build() {
-  const p = new Plate({ paper: '#f3eee2', seed: 1956 });
+  const p = new Plate({ paper: '#f3eee2', seed: 1956, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: R - M, h: B - M };
   p.stack('sky', 'far', 'sea', 'village', 'wall', 'shade', 'door', 'works', 'vine', 'bloom', 'near', 'title', 'air', 'frame');

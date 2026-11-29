@@ -64,7 +64,7 @@ function inside(pt, poly0) {
 const rise = (X, Y) => (Y < 0 ? Math.min(22, -Y * 0.16) : Math.min(14, Y * 0.1));
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1930 });
+  const p = new Plate({ paper: PAPER, seed: 1930, stock: 'litho' });
   const r = p.r;
   p.clip = { x: 0, y: 0, w: W, h: H };
   p.stack('sky', 'sea', 'far', 'waves', 'land', 'town', 'front', 'live', 'title');

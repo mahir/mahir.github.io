@@ -29,7 +29,7 @@ export const city = {
 const X0 = 112, Y0 = 112, X1 = W - 112, Y1 = H - 112;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1394 });
+  const p = new Plate({ paper: PAPER, seed: 1394, stock: 'washi' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   // few layers: each one is a full canvas laid down every frame

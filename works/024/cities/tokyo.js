@@ -22,7 +22,7 @@ export const city = {
 const IX = 70, IY = 70, IW = W - 140, IH = 1750; // the picture; the margin below holds the title
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1868 });
+  const p = new Plate({ paper: PAPER, seed: 1868, stock: 'washi' });
   const r = p.r;
   p.clip = { x: IX, y: IY, w: IW, h: IH };
   p.stack('sky', 'fuji', 'far', 'mist', 'roofsFar', 'tower', 'roofs', 'mist2', 'river', 'pagoda', 'bridge', 'boats', 'branch', 'title', 'frame');

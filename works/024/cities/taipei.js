@@ -35,7 +35,7 @@ const TX = 1040; // the tower's axis
 const G = 1470;  // the tower's foot (behind the temple roof)
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 101 });
+  const p = new Plate({ paper: PAPER, seed: 101, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'brush', 'cloud', 'far', 'town', 'tower', 'mist', 'temple', 'ridge', 'street', 'live', 'title', 'frame');

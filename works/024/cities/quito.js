@@ -34,7 +34,7 @@ const BY = 1478; // its foot
 const FR = 1770; // the frieze's top
 
 function build() {
-  const p = new Plate({ paper: '#efe2c6', seed: 1534 });
+  const p = new Plate({ paper: '#efe2c6', seed: 1534, stock: 'panel' });
   const r = p.r;
   p.stack('sky', 'far', 'hills', 'back', 'church', 'detail', 'town', 'birds', 'frieze', 'title');
 

@@ -29,7 +29,7 @@ const X0 = 126, X1 = W - 126, Y0 = 126, Y1 = H - 126;
 const BANK = 1272, RIVER = 1330, RFOOT = 1624;
 
 function build() {
-  const p = new Plate({ paper: RED_D, seed: 1782 });
+  const p = new Plate({ paper: RED_D, seed: 1782, stock: 'panel' });
   const r = p.r;
   p.stack('ground', 'sky', 'scenes', 'trees', 'prangs', 'prang', 'bank', 'river', 'boats', 'border', 'live', 'title');
 

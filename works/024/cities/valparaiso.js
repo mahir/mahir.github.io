@@ -85,7 +85,7 @@ function kept(x0, y0, x1, y1) {
 }
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1536 });
+  const p = new Plate({ paper: CREAM, seed: 1536, stock: 'canvas' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PW, h: PH };
   p.stack('sky', 'far', 'hill', 'houses', 'ravine', 'marks', 'rails', 'cars', 'plan', 'sea', 'port', 'life', 'frame', 'title');

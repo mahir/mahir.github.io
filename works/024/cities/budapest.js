@@ -43,7 +43,7 @@ const PB = 1112;                                // the foot of the Parliament
 const PX0 = 800, PX1 = 1546, DC = 1176;         // its ends and its dome
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1896 });
+  const p = new Plate({ paper: PAPER, seed: 1896, stock: 'litho' });
   p.clip = { x: MG, y: MG, w: W - 2 * MG, h: FR - MG };
   p.stack('sky', 'sun', 'cloud', 'buda', 'river', 'pest', 'chain', 'bridge', 'near', 'live', 'band', 'title');
   for (const n of ['band', 'title']) p.layer(n, { clip: false });

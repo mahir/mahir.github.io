@@ -35,7 +35,7 @@ const ovalTop = (x) => OY0 - RY * Math.sqrt(Math.max(0, 1 - ((x - OX0) / RX) ** 
 const QUAY = 995, WATER = 1005, GAIA = 1165;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1886 });
+  const p = new Plate({ paper: PAPER, seed: 1886, stock: 'intaglio' });
   const r = p.r;
   p.stack('sky', 'far', 'hill', 'town', 'bridge', 'river', 'sail', 'boats', 'front', 'live', 'mask', 'border', 'type', 'title');
   for (const n of ['mask', 'border', 'type', 'title']) p.layer(n, { clip: false });

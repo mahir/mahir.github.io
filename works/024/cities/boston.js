@@ -63,7 +63,7 @@ const SH = { u: -0.24, v: 3.9 }, NORTH = { u: 0.47, v: 2.3 }, SOUTH = { u: -0.2,
 const BUNKER = { u: 1.5, v: 9.4 };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1630 });
+  const p = new Plate({ paper: PAPER, seed: 1630, stock: 'intaglio' });
   const r = p.r;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('sky', 'clouds', 'water', 'far', 'land', 'town', 'marks', 'wharf', 'rose', 'ships', 'live', 'cartouche', 'frame', 'key');

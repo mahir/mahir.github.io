@@ -26,7 +26,7 @@ const HZ = 1010; // the horizon behind Waikīkī
 const BEACH = 1086; // the waterline at the beach
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1959 });
+  const p = new Plate({ paper: PAPER, seed: 1959, stock: 'litho' });
   const r = p.r;
   p.stack('sky', 'clouds', 'hills', 'head', 'shore', 'sea', 'swell', 'wave', 'rider', 'palms', 'flowers', 'title');
   sky(p, r);

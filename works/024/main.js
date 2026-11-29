@@ -5,7 +5,7 @@
 //   ?still                  the finished poster at once, no cycling
 //   ?at=6.5                 (for checks) stop the poster at that second
 //   ?hold=12                seconds a finished poster stays
-import { Press, W, H } from './print.js';
+import { Press, makePaper, W, H } from './print.js';
 import { CITIES, load } from './cities/index.js';
 
 const HOLD = 12;
@@ -118,6 +118,7 @@ const fromHash = () => {
 
 // ---------------------------------------------------------------- the cycle
 let cur = null;        // { i, city, plate, press, el }
+let warm = null;       // makes the next city's paper
 let t = 0, phase = 'draw', holdT = 0, paused = false, last = 0, busy = false, want = null;
 
 async function make(i, el) {
@@ -176,7 +177,10 @@ async function go(i, opts = {}) {
     if (phase === 'draw' && !reduced) t = -TURN * 0.75;
   }
   // get the next city's drawing and type ready while this one draws
-  loadCity((i + 1) % CITIES.length).catch(() => null);
+  // and its paper, made in the hold, when nothing on the wall is drawing
+  const ni = (i + 1) % CITIES.length, cw = el.querySelector('canvas').width;
+  warm = null;
+  loadCity(ni).then((c) => { if (cur && cur.i === i) warm = () => makePaper(c.build(), cw); }).catch(() => null);
   busy = false;
   if (want != null) { const w = want; want = null; if (w !== i) go(w); }
 }
@@ -189,6 +193,7 @@ function tick(now) {
   if (!paused && phase !== 'still') {
     t += dt;
     if (phase === 'draw' && t >= cur.plate.end) { phase = 'hold'; holdT = 0; }
+    else if (phase === 'hold' && warm && holdT > 1) { const w = warm; warm = null; w(); }
     else if (phase === 'hold') {
       holdT += dt;
       holdBar.style.transform = `scaleX(${Math.min(1, holdT / holdS)})`;

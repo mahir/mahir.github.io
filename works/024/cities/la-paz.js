@@ -42,7 +42,7 @@ function cross(pts, y) {
 }
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1548 });
+  const p = new Plate({ paper: CREAM, seed: 1548, stock: 'cloth' });
   const r = p.r;
   p.stack('weave', 'stitch', 'cabins', 'birds', 'shuttle', 'title', 'warp');
 

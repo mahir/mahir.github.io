@@ -39,7 +39,7 @@ const SB = 1345; // the foot of the steps
 const TX = 1290; // the Macau Tower
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1602 });
+  const p = new Plate({ paper: PAPER, seed: 1602, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: PW, h: PH };
   p.stack('sky', 'stars', 'far', 'trees', 'facade', 'stairs', 'plaza', 'houses', 'fronts', 'lamps', 'live', 'sign');

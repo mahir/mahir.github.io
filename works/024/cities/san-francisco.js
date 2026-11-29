@@ -54,7 +54,7 @@ const deckT = (x) => lerp(20, 13, clamp((x - S.x) / (N.x - S.x), -0.6, 1.3));
 const ANCHOR = 1302;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1937 });
+  const p = new Plate({ paper: PAPER, seed: 1937, stock: 'screen' });
   const r = p.r;
   p.clip = { x: IX, y: IY, w: IW, h: IB - IY };
   p.stack('sky', 'sea', 'tam', 'marin', 'bridge', 'fog', 'fogLive', 'presidio', 'tele', 'down', 'bay', 'hillB', 'hillC', 'street', 'housesC', 'car', 'ladies', 'front', 'title', 'frame');

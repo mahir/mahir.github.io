@@ -41,7 +41,7 @@ const FRX = 640;                 // the Fraumünster's spire
 const LAKE_CALM = 1410;          // below this the lake is left plain for the type
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1218 });
+  const p = new Plate({ paper: PAPER, seed: 1218, stock: 'litho' });
   const r = p.r;
   p.stack('field', 'alps', 'back', 'towers', 'town', 'lake', 'water', 'boats', 'facts', 'live', 'title');
 

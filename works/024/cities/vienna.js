@@ -36,7 +36,7 @@ const CX = W / 2, GY = 1262; // the axis of the church and the line of the squar
 const POOL0 = 1270, POOL1 = 1388, WALK1 = 1414;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1897 });
+  const p = new Plate({ paper: PAPER, seed: 1897, stock: 'litho' });
   p.clip = { x: IX0, y: IY0, w: IX1 - IX0, h: IY1 - IY0 };
   p.stack('sheet', 'sky', 'wheel', 'far', 'church', 'mid', 'water', 'meadow', 'people', 'frame', 'title', 'glint');
   for (const n of ['sheet', 'frame', 'title', 'glint']) p.layer(n, { clip: false });

@@ -40,7 +40,7 @@ const G = new Ground({ cx: 800, hy: 1012, y0: P0.y + P0.h, U: 1300, K: 1 });
 const FOOT = 1104;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1695 });
+  const p = new Plate({ paper: PAPER, seed: 1695, stock: 'litho' });
   p.clip = { x: P0.x, y: P0.y, w: P0.w, h: P0.h };
   p.stack('sheet', 'sky', 'cloud', 'square', 'carpet', 'hall', 'tower', 'houses', 'gold', 'people', 'strip', 'live', 'frame', 'title');
   for (const n of ['sheet', 'strip', 'frame', 'title']) p.layer(n, { clip: false });

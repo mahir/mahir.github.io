@@ -89,7 +89,7 @@ const IX = 64, IY = 64, IW = W - 128, IH = 1800; // the picture
 const PEAK = [432, 598]; // Corcovado's summit
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1565 });
+  const p = new Plate({ paper: PAPER, seed: 1565, stock: 'screen' });
   const r = p.r;
   p.clip = { x: IX, y: IY, w: IW, h: IH };
   p.stack('sky', 'sun', 'far', 'sea', 'range', 'sugar', 'surf', 'land', 'city', 'beach', 'life', 'palms', 'garden', 'mask', 'title', 'frame');

@@ -113,6 +113,8 @@ called the Westerkerk the Munttoren).
   and builds, draws for 11 to 17 s, has every field, uses only fonts that loaded with every
   character, and draws the same finished poster twice. It also notes how many marks arrive
   at once. Your cities must pass it.
+- Name the poster's stock in `new Plate({ paper, seed, stock })` after its print tradition
+  (see `STOCKS` in `print.js`): the press lays the paper, uneven ink and register over it.
 
 ## Speed
 

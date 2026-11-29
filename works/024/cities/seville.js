@@ -80,7 +80,7 @@ const B = (x0, y0, x1, y1, pad = 4) => ({ x: x0 - pad, y: y0 - pad, w: x1 - x0 +
 function curve(f, x0, x1, step = 8) { const out = []; for (let x = x0; x <= x1 + 0.1; x += step) out.push([x, f(x)]); return out; }
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1929 });
+  const p = new Plate({ paper: CREAM, seed: 1929, stock: 'litho' });
   const r = p.r;
   p.clip = VIEW;
   p.stack('sky', 'far', 'plaza', 'towers', 'front', 'people', 'lanterns', 'wall', 'arch', 'trees', 'tiles', 'title', 'fringe');

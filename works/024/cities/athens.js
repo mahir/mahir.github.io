@@ -36,7 +36,7 @@ const SUN = [915, 640, 228];
 const F = '"Noto Serif Display", serif';
 
 function build() {
-  const p = new Plate({ paper: GL, seed: 447 });
+  const p = new Plate({ paper: GL, seed: 447, stock: 'glaze' });
   const r = p.r;
   p.stack('panel', 'bands', 'sun', 'far', 'rock', 'build', 'incise', 'white', 'olive', 'frieze', 'fincise', 'owl', 'birds', 'ship', 'torch', 'title');
 

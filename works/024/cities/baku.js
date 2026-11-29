@@ -49,7 +49,7 @@ const TOP = { x0: 34, x1: 142, y0: 30, y1: 56 }; // the panel for BAKI
 const BOT = { x0: 52, x1: 124, y0: 167, y1: 186 }; // the panel for BAKU
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1806 });
+  const p = new Plate({ paper: PAPER, seed: 1806, stock: 'cloth' });
   const r = p.r;
   p.stack('paper', 'warp', 'rug', 'letters', 'live');
   const rug = design(r);

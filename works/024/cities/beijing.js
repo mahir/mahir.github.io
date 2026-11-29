@@ -29,7 +29,7 @@ const CX = 800, CY = 592, CR = 390; // the round window
 const GROUND = 1400; // the moat strip
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1420 });
+  const p = new Plate({ paper: PAPER, seed: 1420, stock: 'washi' });
   const r = p.r;
   p.stack('sheet', 'cut', 'temple', 'tcut', 'city', 'ccut', 'kite', 'lanterns', 'pigeons', 'title');
 

@@ -40,7 +40,7 @@ const depth = (y) => (y - FAR) / (NEAR - FAR); // 0 far, 1 near
 const scaleAt = (y) => lerp(0.42, 1, depth(y));
 
 function build() {
-  const p = new Plate({ paper: MARGIN, seed: 1598 });
+  const p = new Plate({ paper: MARGIN, seed: 1598, stock: 'panel' });
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };
   p.stack('margin', 'sky', 'hills', 'ground', 'arcade', 'domes', 'mosque', 'trees', 'folk', 'riders', 'spires', 'panel', 'air');
   for (const n of ['margin', 'spires', 'panel', 'air']) p.layer(n, { clip: false });

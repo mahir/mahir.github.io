@@ -55,7 +55,7 @@ const ridgeY = (x) => {
 const TOP0 = 394, TOP1 = 1108;   // the flat top, end to end
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1952 });
+  const p = new Plate({ paper: PAPER, seed: 1952, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PR - PX, h: PB - PY };
   p.stack('sky', 'mtn', 'cloth', 'town', 'kaap', 'water', 'harbor', 'ships', 'front', 'band', 'live');

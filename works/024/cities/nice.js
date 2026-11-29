@@ -124,7 +124,7 @@ class Queue {
 }
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1926 });
+  const p = new Plate({ paper: PAPER, seed: 1926, stock: 'watercolor' });
   const r = p.r;
   p.stack('wash', 'wash2', 'ink', 'wash3', 'ink2', 'live', 'title');
   const Q = new Queue();

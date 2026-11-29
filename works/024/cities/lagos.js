@@ -33,7 +33,7 @@ const REC = [1000, 474], RR = 440;
 const inScene = (c) => { c.beginPath(); c.rect(SC.x, SC.y, SC.w, SC.h); c.clip(); };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1976 });
+  const p = new Plate({ paper: PAPER, seed: 1976, stock: { kind: 'sleeve', ring: [SL.x + SL.w / 2, SL.y + SL.h / 2, SL.w * 0.47], edge: [SL.x, SL.y, SL.w, SL.h] } });
   const r = p.r;
   p.stack('sheet', 'record', 'sleeve', 'sky', 'island', 'lagoon', 'shore', 'bridge', 'traffic', 'front', 'live', 'title');
   for (const n of p.order) p.layer(n, { clip: false });

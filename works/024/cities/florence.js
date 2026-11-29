@@ -51,7 +51,7 @@ function goldGrad(c, x0, y0, x1, y1) {
 }
 
 function build() {
-  const p = new Plate({ paper: GESSO, seed: 1436 });
+  const p = new Plate({ paper: GESSO, seed: 1436, stock: 'panel' });
   const r = p.r;
   p.clip = { x: X0, y: AC - R - 4, w: X1 - X0, h: YB - (AC - R) + 8 };
   p.stack('sky', 'far', 'city', 'monu', 'river', 'near', 'life', 'crack', 'frame', 'title');

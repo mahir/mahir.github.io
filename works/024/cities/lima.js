@@ -26,7 +26,7 @@ const P1 = { x: 70, y: 880, w: W - 140, h: 450 };   // the Plaza Mayor
 const P2 = { x: 70, y: 1352, w: W - 140, h: 350 };  // Miraflores
 
 function build() {
-  const p = new Plate({ paper: BLACK, seed: 1535 });
+  const p = new Plate({ paper: BLACK, seed: 1535, stock: 'screen' });
   const r = p.r;
   p.stack('frame', 'sky', 'plaza', 'plazaFront', 'coast', 'sea', 'type', 'live', 'title');
   frame(p);

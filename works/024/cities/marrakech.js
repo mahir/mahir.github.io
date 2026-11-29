@@ -56,7 +56,7 @@ function fieldPath(c) {
 }
 
 function build() {
-  const p = new Plate({ paper: STUCCO, seed: 1070 });
+  const p = new Plate({ paper: STUCCO, seed: 1070, stock: 'glaze' });
   const r = p.r;
   // the view is clipped to the arch's box; the wall above it covers the corners
   p.clip = { x: CX - R - 10, y: AC - R - 10, w: 2 * R + 20, h: SILL - (AC - R) + 40 };

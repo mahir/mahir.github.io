@@ -35,7 +35,7 @@ const OX0 = 340, OX1 = 1260, OY0 = 470, OY1 = 1640;
 const JW = 92, LY0 = 90, FLOOR = 1712;
 
 function build() {
-  const p = new Plate({ paper: PLASTER, seed: 968 });
+  const p = new Plate({ paper: PLASTER, seed: 968, stock: 'panel' });
   const r = p.r;
   p.clip = { x: OX0, y: OY0, w: OX1 - OX0, h: OY1 - OY0 };
   p.stack('sky', 'far', 'rock', 'forts', 'sea', 'palace', 'square', 'live', 'room', 'door', 'leaves', 'lintel', 'title', 'floor', 'smoke');

@@ -30,7 +30,7 @@ const LK = 1440; // the near shore, the islands
 const TX = 600; // the CN Tower
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1976 });
+  const p = new Plate({ paper: PAPER, seed: 1976, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: PB - M };
   p.stack('sky', 'title', 'haze', 'city', 'tower', 'shore', 'lake', 'boats', 'island', 'trees', 'live', 'foot');

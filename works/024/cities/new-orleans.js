@@ -31,7 +31,7 @@ const FAC = 6, CURB = 3.4, BAY = 3.4, Z0 = 2.0, ZEND = 38;
 const M = 52, TOP = 372, FOOT = 1736;
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1718 });
+  const p = new Plate({ paper: CREAM, seed: 1718, stock: 'screen' });
   const r = p.r;
   p.clip = { x: M, y: TOP, w: W - 2 * M, h: FOOT - TOP };
   p.stack('sky', 'cath', 'square', 'facade', 'gallery', 'street', 'car', 'band', 'lamps', 'notes', 'frame', 'title');

@@ -35,7 +35,7 @@ const BASE = 1340; // the hotels' foot, on the sidewalk
 const ROAD0 = 1366, ROAD1 = 1440, WALL0 = 1500, WALL1 = 1526, SURF = 1770;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1939 });
+  const p = new Plate({ paper: PAPER, seed: 1939, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: PY1 - M };
   p.stack('sky', 'hotels', 'facade', 'neon', 'street', 'beach', 'palms', 'tower', 'people', 'live', 'title');

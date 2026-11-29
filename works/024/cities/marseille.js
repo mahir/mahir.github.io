@@ -176,7 +176,7 @@ const quayR = (x) => 802 + ((x - 1290) / 310) * 230;
 const WATER = [[-20, quayL(-20)], [720, 805], [1290, 802], [1620, quayR(1620)], [1620, H + 20], [-20, H + 20]];
 
 function build() {
-  const p = new Plate({ paper: CANVAS, seed: 1906 });
+  const p = new Plate({ paper: CANVAS, seed: 1906, stock: 'canvas' });
   const r = p.r;
   p.stack('under', 'sky', 'land', 'town', 'water', 'refl', 'boats', 'rig', 'ink', 'live', 'title');
   const Q = new Queue();

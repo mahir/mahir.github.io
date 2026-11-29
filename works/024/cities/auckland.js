@@ -39,7 +39,7 @@ const RIM = { x: 790, y: 1620, rx: 610, ry: 320 };
 const FLOOR = { x: 800, y: 1676, rx: 160, ry: 50 };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1936 });
+  const p = new Plate({ paper: PAPER, seed: 1936, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: H - 2 * M };
   p.stack('sky', 'clouds', 'gulf', 'harbor', 'boats', 'shore', 'city', 'tower', 'suburbs', 'cone', 'crater', 'front', 'tree', 'title', 'air', 'frame');

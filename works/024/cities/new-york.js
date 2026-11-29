@@ -38,7 +38,7 @@ const uNJ = (v) => Lm(v) - 0.3 - 0.06 * Math.sin(v * 1.9 + 0.4) - 0.04 * v;
 const uBK = (v) => Rm(v) + 0.2 + 0.07 * Math.sin(v * 1.6 + 1.2) + 0.02 * v;
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1624 });
+  const p = new Plate({ paper: PAPER, seed: 1624, stock: 'intaglio' });
   const r = p.r;
   p.clip = { x: 46, y: 46, w: W - 92, h: H - 92 };
   p.stack('sky', 'clouds', 'title', 'water', 'far', 'land', 'city', 'bridge', 'harbor', 'front', 'frame');

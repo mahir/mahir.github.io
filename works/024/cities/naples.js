@@ -40,7 +40,7 @@ const HOR = VY, SHORE = 1150;
 const FAR_L = P(XL, 0, 1)[0], FAR_R = P(XR, 0, 1)[0], FLOOR_FAR = P(0, FLOORN, 1)[1];
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1953 });
+  const p = new Plate({ paper: PAPER, seed: 1953, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: PB - M };
   p.stack('sky', 'far', 'sea', 'hill', 'roofs', 'lwall', 'rwall', 'wdetail', 'floor', 'people', 'lines', 'live', 'title', 'margin');

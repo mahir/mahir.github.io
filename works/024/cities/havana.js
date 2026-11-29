@@ -28,7 +28,7 @@ const M = 56; // the cream margin
 const ROAD0 = 1356, ROAD1 = 1496, WALLTOP = 1540, WALLFOOT = 1620;
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1959 });
+  const p = new Plate({ paper: CREAM, seed: 1959, stock: 'screen' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: H - 2 * M - 60 };
   p.stack('sky', 'far', 'dome', 'houses', 'detail', 'road', 'cars', 'wall', 'sea', 'spray', 'title');

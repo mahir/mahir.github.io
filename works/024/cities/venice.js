@@ -48,7 +48,7 @@ const REFL = [];
 
 function build() {
   REFL.length = 0;
-  const p = new Plate({ paper: '#f4e9d3', seed: 1172 });
+  const p = new Plate({ paper: '#f4e9d3', seed: 1172, stock: 'intaglio' });
   const r = p.r;
   p.clip = { x: X0, y: APEX, w: X1 - X0, h: Y1 - APEX };
   p.stack('sky', 'far', 'salute', 'city', 'doge', 'riva', 'water', 'refl', 'boats', 'poles', 'gondola', 'air', 'mask', 'title');

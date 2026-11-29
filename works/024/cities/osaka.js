@@ -33,7 +33,7 @@ const P = (u, h, z) => [VX + (u * F) / z, VY + (h * F) / z];
 const WALL = 1.6, EDGE = 1.0, WALK = 1.2, WATER = 1.45, ZFAR = 15, BRIDGE = 6.2;
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1958 });
+  const p = new Plate({ paper: CREAM, seed: 1958, stock: 'litho' });
   const r = p.r;
   segs.length = 0; blades.length = 0;
   p.clip = { x: PX0, y: PY0, w: PX1 - PX0, h: PY1 - PY0 };

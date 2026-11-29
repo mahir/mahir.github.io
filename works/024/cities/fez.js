@@ -49,7 +49,7 @@ const field = (x, y) => Math.sin(x / 230 + 0.7) + Math.sin(y / 190 + 2.1) + 0.7 
 const warp = (x, y) => [x + 9 * Math.sin(y / 160 + 1.3) + 5 * Math.sin((x + y) / 77), y + 7 * Math.sin(x / 140 + 0.4) + 4 * Math.sin((x - y) / 63)];
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 808 });
+  const p = new Plate({ paper: PAPER, seed: 808, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('ground', 'outside', 'houses', 'qar', 'tannery', 'dusk', 'over', 'minarets', 'life', 'frame', 'title');

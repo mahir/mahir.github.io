@@ -38,7 +38,7 @@ const yUp = (x) => BEAR - UP_END - (UP_TOP - UP_END) * (1 - ((x - XM) / (SPAN / 
 const SX = 820, SY = 1062, SR = 150;
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1932 });
+  const p = new Plate({ paper: CREAM, seed: 1932, stock: 'litho' });
   const r = p.r;
   p.clip = { x: PX, y: PY, w: PW, h: PH };
   p.stack('sky', 'land', 'bridge', 'deck', 'traffic', 'pylons', 'water', 'opera', 'boats', 'gum', 'birds', 'title');

@@ -49,7 +49,7 @@ const RX0 = MG, RX1 = 748, RTOP = 936, TW0 = 296, TW1 = 414, SHAFT = 610;
 const GL = { y0: 930, y1: 1090 }; // the Glockenspiel's oriel
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1468 });
+  const p = new Plate({ paper: CREAM, seed: 1468, stock: 'litho' });
   p.clip = { x: MG, y: MG, w: W - 2 * MG, h: H - 2 * MG };
   p.stack('sky', 'church', 'hall', 'pole', 'trees', 'garden', 'man', 'woman', 'band', 'live', 'title');
   for (const n of ['band', 'title']) p.layer(n, { clip: false });

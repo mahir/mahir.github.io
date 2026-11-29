@@ -25,7 +25,7 @@ const TX = 900, TB = 1440; // the clock tower's middle and foot
 const RIVER = 1500; // the water at the foot of the palace's river wall
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1859 });
+  const p = new Plate({ paper: PAPER, seed: 1859, stock: 'relief' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'sun', 'clouds', 'far', 'fog', 'victoria', 'roofs', 'palace', 'river', 'tower', 'bridge', 'bridgeTop', 'boats', 'wisps', 'front', 'gulls', 'title', 'frame');

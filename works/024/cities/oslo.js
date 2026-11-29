@@ -33,7 +33,7 @@ const roadBot = (x) => lerp(1790, 1548, (x - X0) / (X1 - X0));
 const pillarW = (y) => { const k = clamp((y - HZ) / (NEAR - HZ)); return 34 + 44 * Math.sin(Math.min(1, k * 1.25) * Math.PI * 0.62) - 22 * k * k; };
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1905 });
+  const p = new Plate({ paper: PAPER, seed: 1905, stock: 'relief' });
   const r = p.r;
   p.clip = { x: X0 - 6, y: Y0 - 6, w: X1 - X0 + 12, h: Y1 - Y0 + 12 };
   p.stack('sky', 'far', 'water', 'gouge', 'town', 'boats', 'opera', 'slope', 'near', 'title', 'frame', 'margin');

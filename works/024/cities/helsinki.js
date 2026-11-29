@@ -31,7 +31,7 @@ const CX = 800;
 const STEP0 = 1000, STEP1 = 1110, TOWN = 1250, QUAY = 1300, SEA1 = 1590;
 
 function build() {
-  const p = new Plate({ paper: CLOTH, seed: 1952 });
+  const p = new Plate({ paper: CLOTH, seed: 1952, stock: 'cloth' });
   const r = p.r;
   p.clip = { x: 0, y: FY0, w: W, h: FY1 - FY0 };
   p.stack('ground', 'sun', 'cath', 'cathx', 'rock', 'town', 'sea', 'seax', 'sprig', 'weave', 'live', 'title');

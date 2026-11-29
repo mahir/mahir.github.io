@@ -29,7 +29,7 @@ const WATER = 1062;   // the far shore's waterline
 const SEAWALL = 1690; // the near walk
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1886 });
+  const p = new Plate({ paper: PAPER, seed: 1886, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'title', 'far', 'mid', 'shore', 'water', 'city', 'park', 'ship', 'boats', 'near', 'live', 'band');

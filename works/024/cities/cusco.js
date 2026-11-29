@@ -25,7 +25,7 @@ export const city = {
 };
 
 function build() {
-  const p = new Plate({ paper: GROUND, seed: 1650 });
+  const p = new Plate({ paper: GROUND, seed: 1650, stock: 'panel' });
   const r = p.r;
   p.stack('sky', 'mount', 'hills', 'town', 'church', 'plaza', 'portal', 'folk', 'inca', 'street', 'live', 'varnish', 'cartouche', 'frame', 'title');
   for (const n of ['frame', 'title']) p.layer(n, { clip: false });

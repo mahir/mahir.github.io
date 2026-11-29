@@ -46,7 +46,7 @@ function trackCoord(x, y) {
 }
 
 function build() {
-  const p = new Plate({ paper: PAPER, seed: 1955 });
+  const p = new Plate({ paper: PAPER, seed: 1955, stock: 'litho' });
   const r = p.r;
   p.clip = { x: M, y: M, w: W - 2 * M, h: H - 2 * M };
   p.stack('sky', 'clouds', 'far', 'harbor', 'victoria', 'town', 'hill', 'track', 'houses', 'car', 'front', 'air', 'title');

@@ -36,7 +36,7 @@ const HZ = 768; // where the basin meets the mountains
 const TERR = 1110; // where the terrace meets the wall and the hedge
 
 function build() {
-  const p = new Plate({ paper: CANVAS, seed: 1964 });
+  const p = new Plate({ paper: CANVAS, seed: 1964, stock: 'canvas' });
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('sky', 'far', 'basin', 'hills', 'palms', 'garden', 'terrace', 'pool', 'water', 'deck', 'title', 'air');
   p.layer('title', { clip: false });

@@ -36,7 +36,7 @@ const FX = -700, GY = 2050, RY = 2140; // the fronts' plane, the street, the wat
 const P = (X, z, d, y = GY) => { const s = sOf(d); return [VX + (X - VX) * s, VY + (y - z - VY) * s]; };
 
 function build() {
-  const p = new Plate({ paper: LAC, seed: 1934 });
+  const p = new Plate({ paper: LAC, seed: 1934, stock: 'litho' });
   const r = p.r;
   p.clip = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   p.stack('frame', 'sky', 'pudong', 'bund', 'windows', 'river', 'reflect', 'boats', 'live', 'gilt', 'title');

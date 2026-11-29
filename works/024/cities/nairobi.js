@@ -29,7 +29,7 @@ const HZ = 1120;           // the horizon
 const GROUND = 1640;       // where the giraffe and the big acacia stand
 
 function build() {
-  const p = new Plate({ paper: CREAM, seed: 1958 });
+  const p = new Plate({ paper: CREAM, seed: 1958, stock: 'litho' });
   const r = p.r;
   p.clip = { x: B, y: B, w: W - 2 * B, h: H - 2 * B };
   p.stack('sky', 'far', 'plain', 'herd', 'tree', 'giraffe', 'coat', 'grass', 'air', 'title', 'frame');
