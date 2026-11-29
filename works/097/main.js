@@ -1,9 +1,11 @@
 // Sketch · Eight ways to rank. The timeline: one row per lane, one dot per paper, and the place where
-// two lanes join. Above it, a row of buttons that light up one theme of the last year. Under it, the
+// two lanes join. Above it, a row of buttons that light up one theme of the last year, and the eight
+// ways as tiles that fill in as a handle on the time axis moves through the years. Under it, the
 // paper that is picked, beside the drawing of its lane.
 (function () {
   const P = window.Papers, D = window.Diagrams;
-  const fig = document.getElementById('fig'), panel = document.getElementById('paper'), lights = document.getElementById('lights');
+  const fig = document.getElementById('fig'), panel = document.getElementById('paper'), lights = document.getElementById('lights'), by = document.getElementById('by');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, attrs, parent, text) => {
     const e = document.createElementNS(NS, tag);
@@ -35,6 +37,11 @@
   // Which papers are lit: all of them (null), one theme, or the ones whose abstract names a company.
   let lit = null;
   const isLit = (p) => lit == null || (lit === 'at' ? !!p.at : p.theme === lit);
+  // The handle on the time axis: `now` is where it stands, in years. FIRST is each row's first paper.
+  const END = 2026.96, FIRST = Object.fromEntries(ROWS.map(([id], r) => [id, P.when(P.PAPERS[byRow[r][0]])]));
+  let now = END, geo = null, veil = null, cur = null, playing = 0;
+  const scrub = document.createElement('input');
+  scrub.type = 'range'; scrub.className = 'scrub'; scrub.min = 0; scrub.max = 1000; scrub.step = 1; scrub.setAttribute('aria-label', 'Move through the years');
 
   function render() {
     const narrow = window.matchMedia('(max-width: 700px)').matches;
@@ -122,9 +129,77 @@
       g.addEventListener('keydown', onKey);
       dots[i] = { g, ...pos[i] };
     });
+    // What lies after the handle is veiled, and the handle itself sits on the axis.
+    veil = svgEl('rect', { class: 'veil', y: 0, height: AXIS - 1 }, svg); cur = svgEl('path', { class: 'cur' }, svg);
+    geo = { tx, W, plot };
+    scrub.style.left = (gutter + PAD_L - 10) + 'px'; scrub.style.width = (plot + 20) + 'px'; scrub.style.top = (AXIS - 12) + 'px';
+    inner.appendChild(scrub);
     scroller.scrollLeft = keep;
-    select(selected, false); light();
+    select(selected, false); light(); setNow(now);
   }
+
+  // ---- the handle: the years it stands for, and the tiles above the figure
+  const fracAt = (t) => (geo.tx(t) - PAD_L) / geo.plot;
+  const timeAt = (f) => {
+    for (let k = 1; k < SEG.length; k++) if (f <= SEG[k][1] || k === SEG.length - 1) {
+      const [t0, f0] = SEG[k - 1], [t1, f1] = SEG[k];
+      return t0 + (t1 - t0) * (f - f0) / (f1 - f0);
+    }
+  };
+  const said = (t) => t < 2025 ? String(Math.floor(t)) : `${P.MONTHS[Math.min(11, Math.floor((t % 1) * 12))]} ${Math.floor(t)}`;
+  function setNow(t, typed) {
+    now = Math.max(2005, Math.min(END, t));
+    const x = geo.tx(now), end = now >= END - 0.005;
+    veil.setAttribute('x', x); veil.setAttribute('width', Math.max(0, geo.W - x)); veil.style.display = end ? 'none' : '';
+    cur.setAttribute('d', `M${x} 0V${AXIS}`); cur.style.display = end ? 'none' : '';
+    if (!typed) scrub.value = Math.round(1000 * fracAt(now));
+    scrub.setAttribute('aria-valuetext', said(now));
+    let n = 0;
+    ROWS.forEach(([id]) => {
+      const on = FIRST[id] <= now + 1e-6, a = by.querySelector(`[data-id="${id}"]`), yr = Math.floor(FIRST[id]);
+      if (on && !isJoin(id)) n++;
+      a.classList.toggle('on', on);
+      a.querySelector('small').textContent = on ? 'first paper here: ' + yr : 'no paper here yet';
+    });
+    const joined = FIRST.seqcross <= now;
+    by.querySelector('.say').textContent = end ? 'Today all eight ways have papers on this list, and two of them have joined.'
+      : n === 0 ? `In ${said(now)} none of the eight has a paper on this list yet.`
+      : `By ${said(now)}, ${n === 8 ? 'all eight ways have' : `${n} of the eight ways ${n === 1 ? 'has' : 'have'}`} a paper on this list${joined ? ', and two of them have joined' : ''}.`;
+  }
+  function stop() { if (still.matches) clearInterval(playing); else cancelAnimationFrame(playing); playing = 0; by.querySelector('.play').textContent = 'Play the years'; }
+  function play() {
+    if (playing) return stop();
+    by.querySelector('.play').textContent = 'Pause';
+    const fmax = fracAt(END);
+    // Keep the handle in sight where the figure scrolls sideways.
+    const follow = () => { const x = geo.tx(now) - scroller.scrollLeft, room = scroller.clientWidth - gutter; if (x > room - 30 || x < 20) scroller.scrollLeft = Math.max(0, geo.tx(now) - room * 0.5); };
+    if (still.matches) {
+      // No sweep: step from one first paper to the next.
+      const stops = [...new Set(Object.values(FIRST))].sort((a, b) => a - b).concat(END);
+      let k = now >= END - 0.005 ? 0 : stops.findIndex((s) => s > now + 1e-6);
+      setNow(stops[k]); follow();
+      playing = setInterval(() => { k++; if (k >= stops.length) return stop(); setNow(stops[k]); follow(); }, 1100);
+      return;
+    }
+    let f = fracAt(now) >= fmax - 0.002 ? 0 : fracAt(now), last = performance.now();
+    const tick = (ts) => {
+      f += (ts - last) / 16000; last = ts;
+      setNow(timeAt(Math.min(f, fmax))); follow();
+      if (f >= fmax) return stop();
+      playing = requestAnimationFrame(tick);
+    };
+    playing = requestAnimationFrame(tick);
+  }
+  scrub.addEventListener('input', () => { if (playing) stop(); setNow(timeAt(scrub.value / 1000), true); });
+  by.innerHTML = '<p class="by-top"><button type="button" class="play">Play the years</button><span class="say" aria-live="polite"></span></p><ol class="tiles"></ol>';
+  ROWS.forEach(([id]) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#way-${id}" data-id="${id}"${isJoin(id) ? ' class="j"' : ''}><b>${rowLabel(id)}</b><span></span><small></small></a>`;
+    li.querySelector('span').textContent = lane(id).name;
+    by.querySelector('.tiles').appendChild(li);
+  });
+  by.querySelector('.play').addEventListener('click', play);
+  by.hidden = false;
 
   function showTip(i) {
     const p = P.PAPERS[i], d = dots[i];

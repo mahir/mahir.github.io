@@ -11,399 +11,40 @@
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
+<div class="dark">
 <header class="top">
   <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
   <p class="work"><span>Sketch</span>Eight ways to rank</p>
 </header>
 
-<main>
-  <section class="lede">
-    <div>
-      <h1>Eight ways to rank</h1>
-      <p class="dek">How the models behind search results and feeds changed, 2005 to 2026.</p>
-    </div>
-    <p class="setup">A search page and a feed are both lists that a model put in order. To order a list, the model has to bring two things together: the person, or the words they searched for, and each item it could show. This page sorts the ways of doing that into eight. It draws each one, works each one through on the same small example, and places 87 papers on a timeline to show how each way changed, and where two of them become one model in 2025 and 2026.</p>
-  </section>
+<section class="lede">
+  <h1>Eight ways to rank</h1>
+  <div class="ask">
+    <p class="dek">Someone types two words. A moment later, five things appear. Why these five, in this order?</p>
+    <p class="setup">A model put them in order. To do that it has to bring two sides together: the person, and each item it could show. There are eight ways of doing it on this page. Pick one and watch where the two sides meet.</p>
+  </div>
+</section>
 
-  <section class="ways" aria-labelledby="h-ways">
-    <h2 id="h-ways">Eight ways the two sides meet</h2>
-    <div class="world">
-      <p><b>One example for all eight.</b> A person searches for &ldquo;blue mug&rdquo;. Five items could be shown. Each way works out a number for every item, in its own way, and the five are listed in the order of that number.</p>
-      <dl>
-        <div><dt>What they clicked before, oldest first</dt><dd>Tea towel, Bowl, Blanket, Coffee stand, Plate</dd></div>
-        <div><dt>The five items</dt><dd><span><i class="k">A</i> Blue ceramic mug</span> <span><i class="k">B</i> Navy stoneware cup</span> <span><i class="k">C</i> Speckled mug</span> <span><i class="k">D</i> Blue wool scarf</span> <span><i class="k">E</i> Oak serving board</span></dd></div>
-      </dl>
-      <p class="fine">The example is made up. It is no real shop and no real system, and every number that goes into it was set by hand. The arithmetic on those numbers is done by this page. The eight orders are not a contest: the ways read different things about the person, and they do different jobs in a working system. Ways 3, 6, 7 and 8 never read the query. They go by what the person clicked or by facts about them, as a feed does, so a scarf can come first.</p>
-    </div>
-    <p class="note">In each drawing, the orange part is where the two sides meet. The drawings are simplified and were made for this page. They are not figures from the papers.</p>
-    <div class="grid" id="stage">
-<!-- ways:start -->
-      <article class="way on" id="way-trees">
-        <div class="about">
-          <h3><span class="n">1</span>Hand-made features</h3>
-          <p class="how">People write the features that compare the two sides. A model, most often boosted trees, turns those features into a score.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="72" height="20" rx="3"/><text x="52" y="105.4">person</text><rect class="b" x="112" y="92" width="72" height="20" rx="3"/><text x="148" y="105.4">item</text><path class="l" d="M52 92L52 86"/><path class="h" d="M48.8 87L52 82L55.2 87Z"/><path class="l" d="M148 92L148 86"/><path class="h" d="M144.8 87L148 82L151.2 87Z"/><rect class="b" x="16" y="62" width="168" height="20" rx="3"/><text x="100" y="75.4">features, made by hand</text><path class="l" d="M100 62L100 60"/><path class="h" d="M96.8 61L100 56L103.2 61Z"/><rect class="b" x="40" y="28" width="120" height="27" rx="3"/><path class="l" d="M64 36L55 48"/><path class="l" d="M64 36L73 48"/><circle class="n" cx="64" cy="36" r="3"/><circle class="n" cx="55" cy="48" r="3"/><circle class="n" cx="73" cy="48" r="3"/><path class="l" d="M100 36L91 48"/><path class="l" d="M100 36L109 48"/><circle class="n" cx="100" cy="36" r="3"/><circle class="n" cx="91" cy="48" r="3"/><circle class="n" cx="109" cy="48" r="3"/><path class="l" d="M136 36L127 48"/><path class="l" d="M136 36L145 48"/><circle class="n" cx="136" cy="36" r="3"/><circle class="n" cx="127" cy="48" r="3"/><circle class="n" cx="145" cy="48" r="3"/><path class="l" d="M100 28L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>It needs little data and it is fast. Every feature can be read and checked by a person.</dd></div>
-              <div><dt>Where it stops</dt><dd>It sees only what someone thought to write a feature for. Each new signal is a person’s work.</dd></div>
-              <div><dt>Usual place</dt><dd>The ranking stage.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>4 papers, 2005 to 2016</summary>
-        <ol class="papers">
-          <li><span class="yr">2005</span> <span><b>RankNet</b> <span class="src">(ICML 2005, not on arXiv)</span>: A network learns which of two results should rank higher.</span></li>
-          <li><span class="yr">2010</span> <span><b>LambdaMART</b> <span class="src">(Microsoft Research report, 2010, not on arXiv)</span>: Boosted trees trained directly on a ranking metric.</span></li>
-          <li><span class="yr">2014</span> <span><b>Facebook’s ad-click paper</b> <span class="src">(ADKDD 2014, not on arXiv)</span>: Trees turn raw features into inputs for a linear model.</span></li>
-          <li><span class="yr">2016</span> <span><a href="https://arxiv.org/abs/1603.02754">XGBoost</a>: The widely used open library for boosted trees.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="trees">
-      <p class="reads"><b>Of the person, it reads</b> the query, and one fact about the person.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>points</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.80</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:63%"></i></span><span class="sc">0.50</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:50%"></i></span><span class="sc">0.40</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:0%"></i></span><span class="sc">0.00</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">−0.30</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <p class="step">Three features, written by people. The orange ones compare the two sides.</p>
-          <table class="feat"><tbody><tr class="meet"><td>Words of the query in the title</td><td>0 of 2</td></tr><tr><td>Times sold</td><td>96</td></tr><tr class="meet"><td>The person bought from this shop before</td><td>yes</td></tr></tbody></table>
-          <p class="step">Three small trees. Each reads one feature and adds or takes away points.</p><div class="tree"><p>How many words of the query are in the title?</p><ul><li class="on">none <b>−0.3</b></li><li>one <b>+0.2</b></li><li>both <b>+0.6</b></li></ul></div><div class="tree"><p>How many times was it sold?</p><ul><li class="on">up to 200 <b>0</b></li><li>201 to 1,000 <b>+0.2</b></li><li>over 1,000 <b>+0.3</b></li></ul></div><div class="tree"><p>Did the person buy from this shop before?</p><ul><li>no <b>0</b></li><li class="on">yes <b>+0.3</b></li></ul></div><p class="sum">−0.3 + 0 + 0.3 = <b>0.00</b></p><p class="aside">With these three features the model cannot see that a navy cup answers &ldquo;blue mug&rdquo;. Someone has to write a feature for that. Real systems have hundreds of features, some of them made by the other seven ways.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-dot">
-        <div class="about">
-          <h3><span class="n">2</span>Dot product</h3>
-          <p class="how">Each side becomes a list of numbers on its own. The two meet only at the end, in one multiplication.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="72" height="20" rx="3"/><text x="52" y="105.4">person</text><rect class="b" x="112" y="92" width="72" height="20" rx="3"/><text x="148" y="105.4">item</text><path class="l" d="M52 92L52 86"/><path class="h" d="M48.8 87L52 82L55.2 87Z"/><path class="l" d="M148 92L148 86"/><path class="h" d="M144.8 87L148 82L151.2 87Z"/><rect class="b" x="28" y="46" width="48" height="36" rx="3"/><text x="52" y="67.4">model</text><rect class="b" x="124" y="46" width="48" height="36" rx="3"/><text x="148" y="67.4">model</text><path class="l a" d="M52 46L93 34"/><path class="l a" d="M148 46L107 34"/><circle class="b a" cx="100" cy="32" r="7.5"/><text class="a" x="100" y="35.6">×</text><path class="l" d="M100 24L100 21"/><path class="h" d="M96.8 22L100 17L103.2 22Z"/><text class="out" x="100" y="13">score</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>The item side can be worked out ahead of time and stored. The nearest items among millions are then found in a few milliseconds.</dd></div>
-              <div><dt>Where it stops</dt><dd>The two sides never see each other before the last step, so one word of the query cannot be weighed against one word of the item.</dd></div>
-              <div><dt>Further down this lane</dt><dd>ColBERT (2020) keeps a vector per word, so the two sides still meet late but in more detail.</dd></div>
-              <div><dt>Usual place</dt><dd>Retrieval, since items can be worked out ahead of time.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>13 papers, 2009 to 2023</summary>
-        <ol class="papers">
-          <li><span class="yr">2009</span> <span><b>Matrix factorization</b> <span class="src">(IEEE Computer, 2009, not on arXiv)</span>: One vector per person, one per item.</span></li>
-          <li><span class="yr">2013</span> <span><b>DSSM</b> <span class="src">(CIKM 2013, not on arXiv)</span>: Two networks, one for the query and one for the document.</span></li>
-          <li><span class="yr">2016</span> <span><b>YouTube’s deep network paper</b> <span class="src">(RecSys 2016, not on arXiv)</span>: A vector for the person retrieves videos, then a second network ranks them.</span></li>
-          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1708.05031">Neural Collaborative Filtering</a>: Replaces the dot product with a network.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.08030">MIND</a>: Several vectors per person, one per interest.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2004.04906">Dense Passage Retrieval</a>: BERT towers beat keyword matching at retrieval.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2004.12832">ColBERT</a>: A vector per word, so the two sides still meet late but in more detail.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2005.09683">The reply to Neural Collaborative Filtering</a>: Argued that a well-tuned dot product holds up against the network that replaced it.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2006.11632">Facebook’s embedding-based retrieval</a>: The same idea in production search, with personalization.</span></li>
-          <li><span class="yr">2021</span> <span><a href="https://arxiv.org/abs/2107.05720">SPLADE</a>: Learned sparse vectors that run on a keyword index.</span></li>
-          <li><span class="yr">2022</span> <span><a href="https://arxiv.org/abs/2212.03533">E5</a>: One general-purpose model for turning text into vectors.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2306.04833">Etsy’s unified embedding retrieval</a>: Personalized embedding retrieval in Etsy search.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2310.08319">RepLLaMA</a>: A large language model as the encoder.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="dot">
-      <p class="reads"><b>Of the person, it reads</b> the query.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>product</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">1.21</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:88%"></i></span><span class="sc">1.06</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:65%"></i></span><span class="sc">0.79</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:46%"></i></span><span class="sc">0.56</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:33%"></i></span><span class="sc">0.40</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <div class="vec"><div class="vrow head"><span></span><i>tableware</i><i>textile</i><i>blue</i></div><div class="vrow"><span>The query, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.70">0.7</i></div><div class="vrow"><span>The item, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.60">0.6</i></div><div class="vrow meet"><span>Multiplied, pair by pair</span><i style="--a:0.64">0.64</i><i style="--a:0.00">0</i><i style="--a:0.42">0.42</i></div></div><p class="sum">0.64 + 0 + 0.42 = <b>1.06</b></p><p class="aside">The item&rsquo;s three numbers were worked out before anyone searched. The numbers are named here so they can be followed. A model&rsquo;s numbers have no names, and there are hundreds of them.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-graph">
-        <div class="about">
-          <h3><span class="n">3</span>Graph</h3>
-          <p class="how">People and items are points, joined by what was clicked or bought. Each point is described by its neighbors, and by their neighbors.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><path class="l" d="M58 94L142 62"/><path class="l" d="M58 94L142 94"/><path class="l a" d="M58 30L142 30"/><path class="l a" d="M58 62L142 30"/><path class="l a" d="M58 62L142 62"/><circle class="b" cx="52" cy="30" r="6"/><circle class="b" cx="52" cy="62" r="6"/><circle class="b" cx="52" cy="94" r="6"/><rect class="b" x="142" y="24" width="12" height="12" rx="2"/><rect class="b" x="142" y="56" width="12" height="12" rx="2"/><rect class="b" x="142" y="88" width="12" height="12" rx="2"/><circle class="b a" cx="52" cy="30" r="6"/><rect class="b a" x="142" y="56" width="12" height="12" rx="2"/><path class="l a dash" d="M58 33L142 59"/><text x="52" y="120">people</text><text x="148" y="120">items</text><text class="out" x="100" y="13">dashed: an item to suggest</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>It uses what other people clicked, so a person or an item with little history still gets a description.</dd></div>
-              <div><dt>Where it stops</dt><dd>An item that nobody has clicked has no neighbors. The graph also has to be kept up to date as people click.</dd></div>
-              <div><dt>Further down this lane</dt><dd>LightGCN (2020) stripped the model down to averaging neighbors, and did better.</dd></div>
-              <div><dt>Usual place</dt><dd>Making the vectors that retrieval uses.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>3 papers, 2018 to 2020</summary>
-        <ol class="papers">
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1806.01973">PinSage</a>: Graph convolutions at web scale.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1905.08108">NGCF</a>: Taste spreads along the graph of people and items.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2002.02126">LightGCN</a>: Strips the graph model down to averaging neighbors, and does better.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="graph">
-      <p class="reads"><b>Of the person, it reads</b> what they clicked, and what other people clicked. It does not read the query.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>paths</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">5</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:60%"></i></span><span class="sc">3</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:40%"></i></span><span class="sc">2</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:20%"></i></span><span class="sc">1</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">0</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <svg viewBox="0 0 340 176" role="img" aria-label="A graph from the person to the five items. 2 paths reach item B."><path class="e" d="M170 30L34 53"/><path class="e" d="M170 30L170 53"/><path class="e" d="M170 30L306 53"/><path class="e" d="M102 71L90 104"/><path class="e" d="M238 71L90 104"/><path class="e" d="M306 71L90 104"/><path class="e" d="M170 71L250 104"/><path class="e" d="M90 120L34 150"/><path class="e" d="M90 120L170 150"/><path class="e" d="M170 120L34 150"/><path class="e" d="M250 120L238 150"/><path class="e on" d="M170 30L102 53"/><path class="e on" d="M170 30L238 53"/><path class="e on" d="M102 71L170 104"/><path class="e on" d="M238 71L170 104"/><path class="e on" d="M170 120L102 150"/><circle class="nd on" cx="170" cy="18" r="12"/><text x="170" y="21.4">you</text><rect class="nd" x="3" y="53" width="62" height="18" rx="3"/><text x="34" y="65.4">Tea towel</text><rect class="nd on" x="71" y="53" width="62" height="18" rx="3"/><text x="102" y="65.4">Bowl</text><rect class="nd" x="139" y="53" width="62" height="18" rx="3"/><text x="170" y="65.4">Blanket</text><rect class="nd on" x="207" y="53" width="62" height="18" rx="3"/><text x="238" y="65.4">Coffee stand</text><rect class="nd" x="275" y="53" width="62" height="18" rx="3"/><text x="306" y="65.4">Plate</text><circle class="nd" cx="90" cy="112" r="8"/><circle class="nd on" cx="170" cy="112" r="8"/><circle class="nd" cx="250" cy="112" r="8"/><rect class="nd" x="22" y="150" width="24" height="20" rx="3"/><text class="k" x="34" y="164">A</text><rect class="nd on" x="90" y="150" width="24" height="20" rx="3"/><text class="k" x="102" y="164">B</text><rect class="nd" x="158" y="150" width="24" height="20" rx="3"/><text class="k" x="170" y="164">C</text><rect class="nd" x="226" y="150" width="24" height="20" rx="3"/><text class="k" x="238" y="164">D</text><rect class="nd" x="294" y="150" width="24" height="20" rx="3"/><text class="k" x="306" y="164">E</text></svg><p class="cap">From the top: the person, what they clicked, three other people who clicked some of the same things, and the five items.</p><p class="sum"><b>2</b> paths of three steps reach it</p><p class="aside">A graph model does not count paths. It passes each point&rsquo;s numbers to its neighbors, a few times over, and the count shows in small how much of the person arrives at each item.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-read">
-        <div class="about">
-          <h3><span class="n">4</span>Read together</h3>
-          <p class="how">The query and the item go through one model as a single input, so any word of one can be weighed against any word of the other.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="72" height="20" rx="3"/><text x="52" y="105.4">query</text><rect class="b" x="112" y="92" width="72" height="20" rx="3"/><text x="148" y="105.4">item</text><path class="l" d="M52 92L52 86"/><path class="h" d="M48.8 87L52 82L55.2 87Z"/><path class="l" d="M148 92L148 86"/><path class="h" d="M144.8 87L148 82L151.2 87Z"/><rect class="b a" x="16" y="42" width="168" height="40" rx="3"/><text x="100" y="65.4">one model reads both</text><path class="l" d="M100 42L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>Nothing is summarized before the two sides meet, so it judges whether an item answers a query more closely than two separate vectors can.</dd></div>
-              <div><dt>Where it stops</dt><dd>Nothing can be worked out ahead of time. The model runs once for every pair of query and item, so it only sees the results an earlier stage found.</dd></div>
-              <div><dt>Further down this lane</dt><dd>RankGPT (2023) hands a large language model the list and asks it to order it.</dd></div>
-              <div><dt>Usual place</dt><dd>Re-ranking the top results in search.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>5 papers, 2016 to 2023</summary>
-        <ol class="papers">
-          <li><span class="yr">2016</span> <span><a href="https://arxiv.org/abs/1711.08611">DRMM</a>: Before BERT: matching the words of query and document inside the network.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1901.04085">BERT re-ranking</a>: BERT reads the query and the passage together.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2003.06713">monoT5</a>: A text-generating model used as the ranker.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2304.09542">RankGPT</a>: A large language model is handed the list and asked to order it.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2312.02724">RankZephyr</a>: The same with a small open model.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="read">
-      <p class="reads"><b>Of the person, it reads</b> the query.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>sum of the grid</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">2.40</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:83%"></i></span><span class="sc">2.00</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:42%"></i></span><span class="sc">1.00</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:25%"></i></span><span class="sc">0.60</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">−0.40</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <table class="pairs"><thead><tr><td></td><th scope="col">navy</th><th scope="col">stoneware</th><th scope="col">cup</th></tr></thead><tbody><tr><th scope="row">blue</th><td style="--a:0.80">0.8</td><td style="--a:0.00">0</td><td style="--a:0.00">0</td></tr><tr><th scope="row">mug</th><td style="--a:0.00">0</td><td style="--a:0.40">0.4</td><td style="--a:0.80">0.8</td></tr></tbody></table>
-          <p class="cap">Down the side, the words of the query. Across the top, the words of the title. Each square is how much one word counts for the other, or against it.</p><p class="sum">0.8 + 0.4 + 0.8 = <b>2.00</b></p><p class="aside">Because one model reads both, &ldquo;navy&rdquo; can count for &ldquo;blue&rdquo;, &ldquo;cup&rdquo; for &ldquo;mug&rdquo;, and &ldquo;scarf&rdquo; against &ldquo;mug&rdquo;. A model does not hold a table like this one. It learns to weigh each word against the others as it reads.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-list">
-        <div class="about">
-          <h3><span class="n">5</span>The whole list at once</h3>
-          <p class="how">A last model reads the results already chosen and puts them in a new order, as a list and not one by one.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="24" y="96" width="20" height="20" rx="3"/><text x="34" y="109.4">A</text><rect class="b" x="57" y="96" width="20" height="20" rx="3"/><text x="67" y="109.4">B</text><rect class="b" x="90" y="96" width="20" height="20" rx="3"/><text x="100" y="109.4">C</text><rect class="b" x="123" y="96" width="20" height="20" rx="3"/><text x="133" y="109.4">D</text><rect class="b" x="156" y="96" width="20" height="20" rx="3"/><text x="166" y="109.4">E</text><path class="l" d="M100 96L100 90"/><path class="h" d="M96.8 91L100 86L103.2 91Z"/><rect class="b a" x="16" y="60" width="168" height="26" rx="3"/><text x="100" y="76.4">one model reads the list</text><path class="l" d="M100 60L100 48"/><path class="h" d="M96.8 49L100 44L103.2 49Z"/><rect class="b" x="24" y="20" width="20" height="20" rx="3"/><text x="34" y="33.4">B</text><rect class="b" x="57" y="20" width="20" height="20" rx="3"/><text x="67" y="33.4">A</text><rect class="b" x="90" y="20" width="20" height="20" rx="3"/><text x="100" y="33.4">D</text><rect class="b" x="123" y="20" width="20" height="20" rx="3"/><text x="133" y="33.4">E</text><rect class="b" x="156" y="20" width="20" height="20" rx="3"/><text x="166" y="33.4">C</text><text x="100" y="129">the list as it came in</text><text class="out" x="100" y="13">the list as shown</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>It sees what is next to what: two items that are almost the same, or a list that is all one kind.</dd></div>
-              <div><dt>Where it stops</dt><dd>It can only reorder what the earlier stages passed on. There are too many possible orders to try them all, so the list is built or scored approximately.</dd></div>
-              <div><dt>Further down this lane</dt><dd>Seq2Slate (2018) builds the final list one item at a time.</dd></div>
-              <div><dt>Usual place</dt><dd>The final re-ranking.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>6 papers, 2018 to 2026</summary>
-        <ol class="papers">
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1804.05936">DLCM</a>: Re-scores the top results after reading all of them.</span></li>
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1810.02019">Seq2Slate</a>: Builds the final list one item at a time.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.06813">Personalized Re-ranking</a>: A transformer over the list, for each person.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1912.05891">SetRank</a>: Scores a set of results whatever order they arrive in.</span></li>
-          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.07774">Generative Reasoning Re-ranker</a>: A language model, working on item codes, reasons first and then re-ranks the list.</span></li>
-          <li><span class="yr">Nov 2026</span> <span><a href="https://arxiv.org/abs/2611.04720">OneTrans-GSR</a>: One large decoder writes the final list item by item, in place of hand-made rules for re-ranking and for mixing kinds of content. It builds on OneTrans.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="list">
-      <p class="reads"><b>Of the person, it reads</b> nothing directly. It reads the five items together, with the scores an earlier stage gave them.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>after the rule</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.90</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:67%"></i></span><span class="sc">0.60</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:61%"></i></span><span class="sc">0.55</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:56%"></i></span><span class="sc">0.50</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:22%"></i></span><span class="sc">0.20</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <svg viewBox="0 0 340 150" role="img" aria-label="Item B came in 2nd and is shown 3rd."><text x="70" y="12">as it came in</text><text x="270" y="12">as shown</text><path class="e" d="M82 36L258 36"/><path class="e" d="M82 88L258 140"/><path class="e" d="M82 114L258 62"/><path class="e" d="M82 140L258 114"/><path class="e on" d="M82 62L258 88"/><rect class="nd" x="58" y="26" width="24" height="20" rx="3"/><text class="k" x="70" y="40">A</text><text class="v" x="50" y="39.6" style="text-anchor:end">0.90</text><rect class="nd on" x="58" y="52" width="24" height="20" rx="3"/><text class="k" x="70" y="66">B</text><text class="v" x="50" y="65.6" style="text-anchor:end">0.85</text><rect class="nd" x="58" y="78" width="24" height="20" rx="3"/><text class="k" x="70" y="92">C</text><text class="v" x="50" y="91.6" style="text-anchor:end">0.80</text><rect class="nd" x="58" y="104" width="24" height="20" rx="3"/><text class="k" x="70" y="118">D</text><text class="v" x="50" y="117.6" style="text-anchor:end">0.60</text><rect class="nd" x="58" y="130" width="24" height="20" rx="3"/><text class="k" x="70" y="144">E</text><text class="v" x="50" y="143.6" style="text-anchor:end">0.50</text><rect class="nd" x="258" y="26" width="24" height="20" rx="3"/><text class="k" x="270" y="40">A</text><text class="v" x="290" y="39.6" style="text-anchor:start">0.90</text><rect class="nd" x="258" y="52" width="24" height="20" rx="3"/><text class="k" x="270" y="66">D</text><text class="v" x="290" y="65.6" style="text-anchor:start">0.60</text><rect class="nd on" x="258" y="78" width="24" height="20" rx="3"/><text class="k" x="270" y="92">B</text><text class="v" x="290" y="91.6" style="text-anchor:start">0.55</text><rect class="nd" x="258" y="104" width="24" height="20" rx="3"/><text class="k" x="270" y="118">E</text><text class="v" x="290" y="117.6" style="text-anchor:start">0.50</text><rect class="nd" x="258" y="130" width="24" height="20" rx="3"/><text class="k" x="270" y="144">C</text><text class="v" x="290" y="143.6" style="text-anchor:start">0.20</text></svg><p class="sum">Came in <b>2nd</b>, shown <b>3rd</b></p><p class="cap">One cup or mug is already above it, so it loses 0.3: 0.85 − 0.3 = 0.55.</p><p class="aside">Here the five items are a row of suggestions, not search results. A rule stands in for the model: an item loses 0.3 for each item of its own kind already above it. A list model learns from data what this rule spells out.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-gen">
-        <div class="about">
-          <h3><span class="n">6</span>Learned index, then generation</h3>
-          <p class="how">The model learns its own index of the items. In the later papers each item gets a short code, and the model writes the code of the next item.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="24" y="96" width="20" height="20" rx="3"/><rect class="b" x="57" y="96" width="20" height="20" rx="3"/><rect class="b" x="90" y="96" width="20" height="20" rx="3"/><rect class="b" x="123" y="96" width="20" height="20" rx="3"/><rect class="b dash" x="156" y="96" width="20" height="20" rx="3"/><text x="166" y="109.4">?</text><path class="l" d="M100 96L100 90"/><path class="h" d="M96.8 91L100 86L103.2 91Z"/><rect class="b" x="16" y="60" width="168" height="26" rx="3"/><text x="100" y="76.4">model</text><path class="l" d="M100 60L100 50"/><path class="h" d="M96.8 51L100 46L103.2 51Z"/><rect class="b a" x="62" y="22" width="22" height="20" rx="3"/><text x="73" y="35.4">12</text><rect class="b a" x="89" y="22" width="22" height="20" rx="3"/><text x="100" y="35.4">4</text><rect class="b a" x="116" y="22" width="22" height="20" rx="3"/><text x="127" y="35.4">31</text><text x="90" y="129">history, oldest first</text><text class="out" x="100" y="13">the next item’s code</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>One model does the work of an index and a retriever, and is trained as one. Items that are alike share the start of their codes, so what is learned about one helps the other.</dd></div>
-              <div><dt>Where it stops</dt><dd>Every item needs a code, and the codes have to be remade as the catalog changes. Writing a code step by step also takes time.</dd></div>
-              <div><dt>Further down this lane</dt><dd>Expressiveness Limits (May 2026) shows that writing a code step by step ties an item’s score to its place in the tree of codes.</dd></div>
-              <div><dt>Usual place</dt><dd>Retrieval at first, and now more of the system.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>25 papers, 2018 to 2026</summary>
-        <ol class="papers">
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1801.02294">Tree-based Deep Model</a>: The index is a tree, learned together with the model.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2007.07203">Deep Retrieval</a>: Each item is a learned path of codes.</span></li>
-          <li><span class="yr">2022</span> <span><a href="https://arxiv.org/abs/2202.06991">Differentiable Search Index</a>: A transformer memorizes the collection and outputs document IDs.</span></li>
-          <li><span class="yr">2022</span> <span><a href="https://arxiv.org/abs/2203.13366">P5</a>: Recommendation rewritten as text tasks for a language model.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2305.05065">TIGER</a>: Items get semantic IDs, short codes built from their content, and the model writes the next one.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2306.08121">Semantic IDs in ranking</a>: The same codes used as features in a ranking model.</span></li>
-          <li><span class="yr">Feb 2025</span> <span><a href="https://arxiv.org/abs/2502.18965">OneRec</a>: One generative model replaces retrieve-then-rank. Deployed at Kuaishou.</span></li>
-          <li><span class="yr">May 2025</span> <span><a href="https://arxiv.org/abs/2505.18654">MTGR</a>: Generative, but keeps the cross features. Deployed at Meituan.</span></li>
-          <li><span class="yr">Sep 2025</span> <span><a href="https://arxiv.org/abs/2509.03236">OneSearch</a>: One generative model for e-commerce search, in place of the stages. Deployed at Kuaishou.</span></li>
-          <li><span class="yr">Oct 2025</span> <span><a href="https://arxiv.org/abs/2510.07784">PLUM</a>: A pre-trained language model adapted for recommendations. Launched at YouTube.</span></li>
-          <li><span class="yr">Jan 2026</span> <span><a href="https://arxiv.org/abs/2601.04674">PROMISE</a>: A small model checks each step of the code as it is written, so an early mistake does not derail the rest.</span></li>
-          <li><span class="yr">Jan 2026</span> <span><a href="https://arxiv.org/abs/2601.19711">Differentiable Semantic ID</a>: The item codes are trained by the recommendation loss, not fixed beforehand.</span></li>
-          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.22732">GR4AD</a>: A generative recommender built for real-time advertising. Deployed in Kuaishou’s ad system.</span></li>
-          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.08612">OneLive</a>: Generative recommendation adapted to live streams.</span></li>
-          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.02999">OneRanker</a>: Generation and ranking in one model, for ads. Deployed in Tencent’s WeiXin channels ad system.</span></li>
-          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.17540">Spotify’s generative retrieval for podcasts</a>: Generative retrieval with semantic IDs for podcast discovery. In production at Spotify.</span></li>
-          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.23183">Reasoning over Semantic IDs</a>: Reasoning steps for language-model recommenders that work on item codes.</span></li>
-          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.24422">OneSearch-V2</a>: The follow-up to OneSearch, with reasoning steps for complex queries.</span></li>
-          <li><span class="yr">May 2026</span> <span><a href="https://arxiv.org/abs/2605.06331">Expressiveness Limits</a>: Shows that writing a code step by step ties an item’s score to its place in the tree of codes.</span></li>
-          <li><span class="yr">May 2026</span> <span><a href="https://arxiv.org/abs/2605.12617">MLPs as distilled recommenders</a>: Finds that a transformer decoder is more than this task needs, and distills it into a simpler network.</span></li>
-          <li><span class="yr">May 2026</span> <span><a href="https://arxiv.org/abs/2605.14853">Discrimination Is Generation</a>: Argues that item codes built without personalization hold generation back, and rebuilds them.</span></li>
-          <li><span class="yr">Jul 2026</span> <span><a href="https://arxiv.org/abs/2607.18796">TSGR</a>: Generative retrieval for Taobao search that takes an item’s business value into account.</span></li>
-          <li><span class="yr">Jul 2026</span> <span><a href="https://arxiv.org/abs/2607.24439">Single decoder-only sequence</a>: Retrieval and ranking for several goals as one decoder-only sequence. Tested on Kuaishou.</span></li>
-          <li><span class="yr">Sep 2026</span> <span><a href="https://arxiv.org/abs/2609.00986">TGR</a>: A framework that moves recommendation toward generation in three directions. Deployed across Tencent products.</span></li>
-          <li><span class="yr">Nov 2026</span> <span><a href="https://arxiv.org/abs/2611.32590">LazUnirec</a>: One transformer for retrieval and ranking across several scenarios.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="gen">
-      <p class="reads"><b>Of the person, it reads</b> the history, as the codes of the things clicked. It does not read the query.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>chance</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.34</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:65%"></i></span><span class="sc">0.22</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:59%"></i></span><span class="sc">0.20</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:41%"></i></span><span class="sc">0.14</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:29%"></i></span><span class="sc">0.10</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <svg viewBox="0 0 340 172" role="img" aria-label="The tree of codes. Item B has the code 3, 1, 7."><circle class="root" cx="170" cy="14" r="4"/><path class="e" d="M70 100L40 118"/><text class="v" x="49.9" y="103.8">0.6</text><path class="e" d="M103.33333333333333 62L170 80"/><text class="v" x="139.3" y="64.7">0.2</text><path class="e" d="M170 100L170 118"/><text class="v" x="180.0" y="112.4">1</text><path class="e" d="M170 18L240 42"/><text class="v" x="208.2" y="23.9">0.1</text><path class="e" d="M240 62L240 80"/><text class="v" x="250.0" y="74.4">1</text><path class="e" d="M240 100L240 118"/><text class="v" x="250.0" y="112.4">1</text><path class="e" d="M170 18L300 42"/><text class="v" x="236.8" y="23.6">0.2</text><path class="e" d="M300 62L300 80"/><text class="v" x="310.0" y="74.4">1</text><path class="e" d="M300 100L300 118"/><text class="v" x="310.0" y="112.4">1</text><path class="e on" d="M170 18L103.33333333333333 42"/><text class="v on" x="133.3" y="24.0">0.7</text><path class="e on" d="M103.33333333333333 62L70 80"/><text class="v on" x="81.9" y="65.6">0.8</text><path class="e on" d="M70 100L100 118"/><text class="v on" x="90.1" y="103.8">0.4</text><circle class="nd on" cx="103.33333333333333" cy="52" r="10"/><text class="k" x="103.33333333333333" y="56">3</text><circle class="nd on" cx="70" cy="90" r="10"/><text class="k" x="70" y="94">1</text><circle class="nd" cx="40" cy="128" r="10"/><text class="k" x="40" y="132">4</text><path class="e" d="M40 138V149"/><rect class="nd" x="28" y="149" width="24" height="19" rx="3"/><text class="k" x="40" y="162.5">A</text><circle class="nd on" cx="100" cy="128" r="10"/><text class="k" x="100" y="132">7</text><path class="e on" d="M100 138V149"/><rect class="nd on" x="88" y="149" width="24" height="19" rx="3"/><text class="k" x="100" y="162.5">B</text><circle class="nd" cx="170" cy="90" r="10"/><text class="k" x="170" y="94">6</text><circle class="nd" cx="170" cy="128" r="10"/><text class="k" x="170" y="132">2</text><path class="e" d="M170 138V149"/><rect class="nd" x="158" y="149" width="24" height="19" rx="3"/><text class="k" x="170" y="162.5">C</text><circle class="nd" cx="240" cy="52" r="10"/><text class="k" x="240" y="56">5</text><circle class="nd" cx="240" cy="90" r="10"/><text class="k" x="240" y="94">2</text><circle class="nd" cx="240" cy="128" r="10"/><text class="k" x="240" y="132">9</text><path class="e" d="M240 138V149"/><rect class="nd" x="228" y="149" width="24" height="19" rx="3"/><text class="k" x="240" y="162.5">D</text><circle class="nd" cx="300" cy="52" r="10"/><text class="k" x="300" y="56">8</text><circle class="nd" cx="300" cy="90" r="10"/><text class="k" x="300" y="94">4</text><circle class="nd" cx="300" cy="128" r="10"/><text class="k" x="300" y="132">1</text><path class="e" d="M300 138V149"/><rect class="nd" x="288" y="149" width="24" height="19" rx="3"/><text class="k" x="300" y="162.5">E</text></svg><p class="cap">Each item has a code of three numbers. Items that are alike share the start: A and B both begin 3, 1. The model writes one number at a time, and each line shows the chance of that number. The chances are set by hand here. A model works them out from the history.</p><p class="sum">0.7 × 0.8 × 0.4 = <b>0.22</b></p><p class="aside">The model does not score the five items one by one. It writes a code, and the code names an item. Only codes that exist can be written, so with five items some steps have one choice.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-seq">
-        <div class="about">
-          <h3><span class="n">7</span>Sequence</h3>
-          <p class="how">The person is their history, read in order. The item being scored decides which parts of the history matter.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="96" width="20" height="20" rx="3"/><rect class="b" x="42" y="96" width="20" height="20" rx="3"/><rect class="b" x="68" y="96" width="20" height="20" rx="3"/><rect class="b" x="94" y="96" width="20" height="20" rx="3"/><rect class="b" x="120" y="96" width="20" height="20" rx="3"/><rect class="b a" x="152" y="96" width="32" height="20" rx="3"/><text x="168" y="109.4">item</text><path class="l a" style="stroke-width:0.7" d="M168 96Q97 58 26 96"/><path class="l a" style="stroke-width:2.6" d="M168 96Q110 63 52 96"/><path class="l a" style="stroke-width:0.7" d="M168 96Q123 68 78 96"/><path class="l a" style="stroke-width:1.2" d="M168 96Q136 73 104 96"/><path class="l a" style="stroke-width:3.2" d="M168 96Q149 78 130 96"/><rect class="b" x="52" y="34" width="96" height="22" rx="3"/><text x="100" y="48.4">weighs the history</text><path class="l" d="M100 68L100 60"/><path class="h" d="M96.8 61L100 56L103.2 61Z"/><path class="l" d="M100 34L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text><text x="78" y="129">history, oldest first</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>The person is no longer one fixed summary. Someone who looked at bowls and at blankets is read one way for a mug and another way for a scarf.</dd></div>
-              <div><dt>Where it stops</dt><dd>The cost grows with the length of the history, so a very long history needs a shortcut.</dd></div>
-              <div><dt>Further down this lane</dt><dd>SIM (2020) searches a very long history first, then attends to what was found.</dd></div>
-              <div><dt>Usual place</dt><dd>The ranking stage.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>11 papers, 2015 to 2026</summary>
-        <ol class="papers">
-          <li><span class="yr">2015</span> <span><a href="https://arxiv.org/abs/1511.06939">GRU4Rec</a>: A recurrent network reads a session.</span></li>
-          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1706.06978">DIN</a>: The candidate item decides which parts of the history matter.</span></li>
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1808.09781">SASRec</a>: Self-attention over the history.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.06690">BERT4Rec</a>: Reads the history in both directions.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1905.06874">Behavior Sequence Transformer</a>: A transformer over the history inside a production ranker.</span></li>
-          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2006.05639">SIM</a>: Searches a very long history first, then attends to what was found.</span></li>
-          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2302.02352">TWIN</a>: The same two steps, made to agree with each other.</span></li>
-          <li><span class="yr">2024</span> <span><a href="https://arxiv.org/abs/2402.17152">HSTU</a>: Treats recommendation as predicting the next action in one long sequence, at very large scale.</span></li>
-          <li><span class="yr">May 2025</span> <span><a href="https://arxiv.org/abs/2505.04421">LONGER</a>: The whole long history in one model, without the search step. Deployed at ByteDance.</span></li>
-          <li><span class="yr">Nov 2025</span> <span><a href="https://arxiv.org/abs/2511.06077">Douyin’s 10,000-item histories</a>: Histories of 10,000 actions, read from the candidate item’s side. In production at Douyin.</span></li>
-          <li><span class="yr">Jan 2026</span> <span><a href="https://arxiv.org/abs/2601.20083">LLaTTE</a>: Finds that sequence models for ads get predictably better as they grow, as language models do. Deployed at Meta.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="seq">
-      <p class="reads"><b>Of the person, it reads</b> the history. It does not read the query.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>product</span></p>
-          <ol class="order"><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.80</span></div></li><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:91%"></i></span><span class="sc">0.73</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:88%"></i></span><span class="sc">0.70</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:80%"></i></span><span class="sc">0.64</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:44%"></i></span><span class="sc">0.35</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <p class="step">How much each thing in the history counts, for this item. Oldest first.</p><ol class="hist"><li><span>Tea towel</span><span class="bar"><i style="width:15%"></i></span><b>6%</b></li><li><span>Bowl</span><span class="bar"><i style="width:100%"></i></span><b>39%</b></li><li><span>Blanket</span><span class="bar"><i style="width:13%"></i></span><b>5%</b></li><li><span>Coffee stand</span><span class="bar"><i style="width:41%"></i></span><b>16%</b></li><li><span>Plate</span><span class="bar"><i style="width:85%"></i></span><b>33%</b></li></ol>
-          <div class="vec"><div class="vrow head"><span></span><i>tableware</i><i>textile</i><i>blue</i></div><div class="vrow"><span>The person, read for this item</span><i style="--a:0.76">0.76</i><i style="--a:0.09">0.09</i><i style="--a:0.05">0.05</i></div><div class="vrow"><span>The item, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.60">0.6</i></div><div class="vrow meet"><span>Multiplied, pair by pair</span><i style="--a:0.61">0.61</i><i style="--a:0.00">0</i><i style="--a:0.03">0.03</i></div></div><p class="sum">0.61 + 0 + 0.03 = <b>0.64</b></p><p class="aside">In way 2 the first side is the same three numbers whatever the item. Here it changes with the item: pick the scarf and the blanket takes over. This small example leaves out one thing the models use, the order of the history.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-      <article class="way" id="way-cross">
-        <div class="about">
-          <h3><span class="n">8</span>Feature crosses</h3>
-          <p class="how">Features of both sides go in side by side, and the model learns which combinations of them matter.</p>
-          <div class="pair">
-            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="20" height="20" rx="3"/><rect class="b" x="42" y="92" width="20" height="20" rx="3"/><rect class="b" x="68" y="92" width="20" height="20" rx="3"/><rect class="b" x="112" y="92" width="20" height="20" rx="3"/><rect class="b" x="138" y="92" width="20" height="20" rx="3"/><rect class="b" x="164" y="92" width="20" height="20" rx="3"/><path class="l a" d="M26 92L56 69"/><path class="l a" d="M122 92L64 69"/><circle class="b a" cx="60" cy="63" r="7"/><text class="a" x="60" y="66.6">×</text><path class="l" d="M60 56L84 48"/><path class="l a" d="M52 92L96 69"/><path class="l a" d="M148 92L104 69"/><circle class="b a" cx="100" cy="63" r="7"/><text class="a" x="100" y="66.6">×</text><path class="l" d="M100 56L100 48"/><path class="l a" d="M78 92L136 69"/><path class="l a" d="M174 92L144 69"/><circle class="b a" cx="140" cy="63" r="7"/><text class="a" x="140" y="66.6">×</text><path class="l" d="M140 56L116 48"/><rect class="b" x="56" y="30" width="88" height="18" rx="3"/><text x="100" y="42.4">deep network</text><path class="l" d="M100 30L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text><text x="52" y="127">person’s features</text><text x="148" y="127">item’s features</text></svg></div>
-            <dl class="facts">
-              <div><dt>Good at</dt><dd>It learns combinations that neither side shows alone, such as this kind of person with this kind of item.</dd></div>
-              <div><dt>Where it stops</dt><dd>The number of possible combinations grows quickly, so someone, or the model, has to choose which to keep.</dd></div>
-              <div><dt>Further down this lane</dt><dd>AutoInt (2018) uses attention to pick which features to cross.</dd></div>
-              <div><dt>Usual place</dt><dd>The ranking stage.</dd></div>
-            </dl>
-          </div>
-          <details>
-            <summary>13 papers, 2010 to 2026</summary>
-        <ol class="papers">
-          <li><span class="yr">2010</span> <span><b>Factorization machines</b> <span class="src">(ICDM 2010, not on arXiv)</span>: Every pair of features gets a learned interaction.</span></li>
-          <li><span class="yr">2016</span> <span><a href="https://arxiv.org/abs/1606.07792">Wide &amp; Deep</a>: Hand-made crosses next to a deep network.</span></li>
-          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1703.04247">DeepFM</a>: The hand-made crosses are replaced by learned ones.</span></li>
-          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1708.05123">Deep &amp; Cross</a>: Layers built to cross features explicitly.</span></li>
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1804.07931">ESMM</a>: One model predicts the click and the purchase after it.</span></li>
-          <li><span class="yr">2018</span> <span><b>MMoE</b> <span class="src">(KDD 2018, not on arXiv)</span>: One model predicts several goals, with shared experts.</span></li>
-          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1810.11921">AutoInt</a>: Attention picks which features to cross.</span></li>
-          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1906.00091">DLRM</a>: Facebook’s open reference design.</span></li>
-          <li><span class="yr">2024</span> <span><a href="https://arxiv.org/abs/2403.02545">Wukong</a>: A cross model built so that making it bigger keeps helping.</span></li>
-          <li><span class="yr">Jul 2025</span> <span><a href="https://arxiv.org/abs/2507.15551">RankMixer</a>: Crosses redesigned for GPUs instead of CPUs.</span></li>
-          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.06563">TokenMixer-Large</a>: A deeper, larger version of RankMixer’s design. Deployed at ByteDance.</span></li>
-          <li><span class="yr">Apr 2026</span> <span><a href="https://arxiv.org/abs/2604.00590">UniMixer</a>: One framework for three kinds of scalable design: attention, token mixing and factorization machines.</span></li>
-          <li><span class="yr">Jun 2026</span> <span><a href="https://arxiv.org/abs/2606.16838">OneRank</a>: Moves the several-goals part inside the transformer instead of after it.</span></li>
-        </ol>
-          </details>
-        </div>
-<div class="eg" data-way="cross">
-      <p class="reads"><b>Of the person, it reads</b> three facts about them. It does not read the query.</p>
-      <div class="split">
-        <div class="pick">
-          <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>sum</span></p>
-          <ol class="order"><li><div class="it" data-k="A"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.95</span></div></li><li><div class="it" data-k="C"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:84%"></i></span><span class="sc">0.80</span></div></li><li><div class="it" data-k="E"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:68%"></i></span><span class="sc">0.65</span></div></li><li><div class="it on" data-k="B"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:53%"></i></span><span class="sc">0.50</span></div></li><li><div class="it" data-k="D"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:47%"></i></span><span class="sc">0.45</span></div></li></ol>
-          
-        </div>
-        <div class="calc">
-          <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
-          <p class="step">Three crosses. Each joins a fact about the person with a fact about the item, and counts only when both hold.</p><ul class="xs"><li class="on"><span>Often buys tableware</span><i>×</i><span>Kind: tableware</span><b>+0.5</b></li><li><span>Lives in the US</span><i>×</i><span>Ships from the UK</span><b>0</b></li><li><span>Usually spends under $30</span><i>×</i><span>Price: $34</span><b>0</b></li></ul><p class="sum">0.5 = <b>0.50</b></p><p class="aside">Three crosses, written out by hand. A model holds a great many, and the later papers learn which to keep. The deep network that sits beside the crosses is not shown.</p>
-        </div>
-      </div>
-    </div>
-      </article>
-<!-- ways:end -->
-    </div>
+<section class="stage" aria-label="The eight ways, on one example">
+  <div class="scene" id="scene"></div>
+  <noscript><p class="plain">The scene needs scripts. Each of the eight ways is written out further down, with the same example worked through.</p></noscript>
+</section>
+</div>
+
+<main>
+  <section class="told" id="told"></section>
+  <section class="fine">
+    <p>The person, the five items and every number that goes in are made up and were set by hand. It is no real shop and no real system. The arithmetic on those numbers is done by this page. The eight orders are not a contest: the ways read different things about the person, and they do different jobs in a working system. Ways 3, 6, 7 and 8 never read the search. They go by what the person clicked or by facts about them, as a feed does, so a scarf can come first. The drawings are simplified and were made for this page. They are not figures from the papers.</p>
   </section>
 
   <section class="time" aria-labelledby="h-time">
-    <h2 id="h-time">How each one changed</h2>
-    <p class="note">Each dot is a paper, in its lane, at the month it was posted on arXiv. Pick a dot to read what it changed. Under each lane&rsquo;s name is its usual place in a working system. With a keyboard, the arrow keys move between papers.<span class="narrow"> On a phone the timeline scrolls sideways, and it opens at the first join.</span></p>
+    <h2 id="h-time">Twenty years of the eight</h2>
+    <p class="note">Each dot is a paper, in its lane, at the month it was posted on arXiv. Pick a dot to read what it changed. Under each lane&rsquo;s name is its usual place in a working system. Drag the handle on the time axis, or play the years, to see which ways had a paper on this list by then. With a keyboard, the arrow keys move between papers.<span class="narrow"> On a phone the timeline scrolls sideways, and it opens at the first join.</span></p>
     <div class="lights" id="lights" hidden></div>
+    <div class="by" id="by" hidden></div>
     <p class="key" aria-hidden="true"><span class="ki"><i class="d"></i>a paper on arXiv</span><span class="ki"><i class="d hollow"></i>a paper that is not on arXiv</span><span class="ki"><i class="d jn"></i>a paper that does two lanes&rsquo; work in one model</span><span class="ki"><i class="ln"></i>no later paper in this list</span></p>
     <div class="fig" id="fig">
-      <noscript><p class="note">The timeline needs scripts. Every paper on it is also listed under its lane above, and under the join below.</p></noscript>
+      <noscript><p class="note">The timeline needs scripts. Every paper on it is also listed under its lane and under the join, below.</p></noscript>
     </div>
     <div class="paper" id="paper" aria-live="polite"></div>
     <p class="note axis">The time axis is not even. 2005 to 2015 is squeezed and 2025 to 2026 is stretched, because that is where the papers are. The eight papers that are not on arXiv are placed in the year they were published, and so is DRMM, which was posted a year after it came out.</p>
@@ -452,6 +93,320 @@
     </div>
   </section>
 
+  <section class="ways" aria-labelledby="h-ways">
+    <h2 id="h-ways">The eight ways, with their papers</h2>
+    <div class="grid" id="lanes">
+<!-- ways:start -->
+      <article class="way" id="lane-trees">
+        <div class="about">
+          <h3><span class="n">1</span>Hand-made features</h3>
+          <p class="how">People write the features that compare the two sides. A model, most often boosted trees, turns those features into a score.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="72" height="20" rx="3"/><text x="52" y="105.4">person</text><rect class="b" x="112" y="92" width="72" height="20" rx="3"/><text x="148" y="105.4">item</text><path class="l" d="M52 92L52 86"/><path class="h" d="M48.8 87L52 82L55.2 87Z"/><path class="l" d="M148 92L148 86"/><path class="h" d="M144.8 87L148 82L151.2 87Z"/><rect class="b" x="16" y="62" width="168" height="20" rx="3"/><text x="100" y="75.4">features, made by hand</text><path class="l" d="M100 62L100 60"/><path class="h" d="M96.8 61L100 56L103.2 61Z"/><rect class="b" x="40" y="28" width="120" height="27" rx="3"/><path class="l" d="M64 36L55 48"/><path class="l" d="M64 36L73 48"/><circle class="n" cx="64" cy="36" r="3"/><circle class="n" cx="55" cy="48" r="3"/><circle class="n" cx="73" cy="48" r="3"/><path class="l" d="M100 36L91 48"/><path class="l" d="M100 36L109 48"/><circle class="n" cx="100" cy="36" r="3"/><circle class="n" cx="91" cy="48" r="3"/><circle class="n" cx="109" cy="48" r="3"/><path class="l" d="M136 36L127 48"/><path class="l" d="M136 36L145 48"/><circle class="n" cx="136" cy="36" r="3"/><circle class="n" cx="127" cy="48" r="3"/><circle class="n" cx="145" cy="48" r="3"/><path class="l" d="M100 28L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>It needs little data and it is fast. Every feature can be read and checked by a person.</dd></div>
+              <div><dt>Where it stops</dt><dd>It sees only what someone thought to write a feature for. Each new signal is a person’s work.</dd></div>
+              <div><dt>Usual place</dt><dd>The ranking stage.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>4 papers, 2005 to 2016</summary>
+        <ol class="papers">
+          <li><span class="yr">2005</span> <span><b>RankNet</b> <span class="src">(ICML 2005, not on arXiv)</span>: A network learns which of two results should rank higher.</span></li>
+          <li><span class="yr">2010</span> <span><b>LambdaMART</b> <span class="src">(Microsoft Research report, 2010, not on arXiv)</span>: Boosted trees trained directly on a ranking metric.</span></li>
+          <li><span class="yr">2014</span> <span><b>Facebook’s ad-click paper</b> <span class="src">(ADKDD 2014, not on arXiv)</span>: Trees turn raw features into inputs for a linear model.</span></li>
+          <li><span class="yr">2016</span> <span><a href="https://arxiv.org/abs/1603.02754">XGBoost</a>: The widely used open library for boosted trees.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> the search, and one fact about them.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>points</span></p>
+      <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">1.10</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:64%"></i></span><span class="sc">0.70</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:45%"></i></span><span class="sc">0.50</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">0.00</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:0%"></i></span><span class="sc">−0.30</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <table class="feat"><tbody><tr class="meet"><td>Words of the search in the title</td><td>0 of 2</td></tr><tr class="meet"><td>Price within what the person usually spends</td><td>no</td></tr><tr><td>Times sold</td><td>96</td></tr></tbody></table>
+      <p class="cap">Three features, written by people. The marked ones compare the two sides. Three small trees each read one feature and add or take away points: none, −0.3; no, 0; up to 200, 0.</p><p class="sum">−0.3 + 0 + 0 = <b>−0.30</b></p>
+      <p class="aside">With these three features the model cannot see that a navy cup answers “blue mug”. Someone has to write a feature for that. Real systems have hundreds of features, some of them made by the other seven ways.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-dot">
+        <div class="about">
+          <h3><span class="n">2</span>Dot product</h3>
+          <p class="how">Each side becomes a list of numbers on its own. The two meet only at the end, in one multiplication.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="72" height="20" rx="3"/><text x="52" y="105.4">person</text><rect class="b" x="112" y="92" width="72" height="20" rx="3"/><text x="148" y="105.4">item</text><path class="l" d="M52 92L52 86"/><path class="h" d="M48.8 87L52 82L55.2 87Z"/><path class="l" d="M148 92L148 86"/><path class="h" d="M144.8 87L148 82L151.2 87Z"/><rect class="b" x="28" y="46" width="48" height="36" rx="3"/><text x="52" y="67.4">model</text><rect class="b" x="124" y="46" width="48" height="36" rx="3"/><text x="148" y="67.4">model</text><path class="l a" d="M52 46L93 34"/><path class="l a" d="M148 46L107 34"/><circle class="b a" cx="100" cy="32" r="7.5"/><text class="a" x="100" y="35.6">×</text><path class="l" d="M100 24L100 21"/><path class="h" d="M96.8 22L100 17L103.2 22Z"/><text class="out" x="100" y="13">score</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>The item side can be worked out ahead of time and stored. The nearest items among millions are then found in a few milliseconds.</dd></div>
+              <div><dt>Where it stops</dt><dd>The two sides never see each other before the last step, so one word of the search cannot be weighed against one word of the item.</dd></div>
+              <div><dt>Further down this lane</dt><dd>ColBERT (2020) keeps a vector per word, so the two sides still meet late but in more detail.</dd></div>
+              <div><dt>Usual place</dt><dd>Retrieval, since items can be worked out ahead of time.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>13 papers, 2009 to 2023</summary>
+        <ol class="papers">
+          <li><span class="yr">2009</span> <span><b>Matrix factorization</b> <span class="src">(IEEE Computer, 2009, not on arXiv)</span>: One vector per person, one per item.</span></li>
+          <li><span class="yr">2013</span> <span><b>DSSM</b> <span class="src">(CIKM 2013, not on arXiv)</span>: Two networks, one for the query and one for the document.</span></li>
+          <li><span class="yr">2016</span> <span><b>YouTube’s deep network paper</b> <span class="src">(RecSys 2016, not on arXiv)</span>: A vector for the person retrieves videos, then a second network ranks them.</span></li>
+          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1708.05031">Neural Collaborative Filtering</a>: Replaces the dot product with a network.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.08030">MIND</a>: Several vectors per person, one per interest.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2004.04906">Dense Passage Retrieval</a>: BERT towers beat keyword matching at retrieval.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2004.12832">ColBERT</a>: A vector per word, so the two sides still meet late but in more detail.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2005.09683">The reply to Neural Collaborative Filtering</a>: Argued that a well-tuned dot product holds up against the network that replaced it.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2006.11632">Facebook’s embedding-based retrieval</a>: The same idea in production search, with personalization.</span></li>
+          <li><span class="yr">2021</span> <span><a href="https://arxiv.org/abs/2107.05720">SPLADE</a>: Learned sparse vectors that run on a keyword index.</span></li>
+          <li><span class="yr">2022</span> <span><a href="https://arxiv.org/abs/2212.03533">E5</a>: One general-purpose model for turning text into vectors.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2306.04833">Etsy’s unified embedding retrieval</a>: Personalized embedding retrieval in Etsy search.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2310.08319">RepLLaMA</a>: A large language model as the encoder.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> the search.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>product</span></p>
+      <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">1.21</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:88%"></i></span><span class="sc">1.06</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:65%"></i></span><span class="sc">0.79</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:46%"></i></span><span class="sc">0.56</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:33%"></i></span><span class="sc">0.40</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <div class="vec"><div class="vrow head"><span></span><i>tableware</i><i>textile</i><i>blue</i></div><div class="vrow"><span>The search, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.70">0.7</i></div><div class="vrow"><span>The item, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.60">0.6</i></div><div class="vrow meet"><span>Multiplied, pair by pair</span><i style="--a:0.64">0.64</i><i style="--a:0.00">0</i><i style="--a:0.42">0.42</i></div></div><p class="sum">0.64 + 0 + 0.42 = <b>1.06</b></p>
+      <p class="aside">The item’s three numbers were worked out before anyone searched. The numbers are named here (tableware, textile, blue) so they can be followed. A model’s numbers have no names, and there are hundreds of them. In the ColBERT drawing each word of a title has its own three numbers, also set by hand. ColBERT compares directions, not plain products as here, and it also gives numbers to padding in the search.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-graph">
+        <div class="about">
+          <h3><span class="n">3</span>Graph</h3>
+          <p class="how">People and items are points, joined by what was clicked or bought. Each point is described by its neighbors, and by their neighbors.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><path class="l" d="M58 94L142 62"/><path class="l" d="M58 94L142 94"/><path class="l a" d="M58 30L142 30"/><path class="l a" d="M58 62L142 30"/><path class="l a" d="M58 62L142 62"/><circle class="b" cx="52" cy="30" r="6"/><circle class="b" cx="52" cy="62" r="6"/><circle class="b" cx="52" cy="94" r="6"/><rect class="b" x="142" y="24" width="12" height="12" rx="2"/><rect class="b" x="142" y="56" width="12" height="12" rx="2"/><rect class="b" x="142" y="88" width="12" height="12" rx="2"/><circle class="b a" cx="52" cy="30" r="6"/><rect class="b a" x="142" y="56" width="12" height="12" rx="2"/><path class="l a dash" d="M58 33L142 59"/><text x="52" y="120">people</text><text x="148" y="120">items</text><text class="out" x="100" y="13">dashed: an item to suggest</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>It uses what other people clicked, so a person or an item with little history still gets a description.</dd></div>
+              <div><dt>Where it stops</dt><dd>An item that nobody has clicked has no neighbors. The graph also has to be kept up to date as people click.</dd></div>
+              <div><dt>Further down this lane</dt><dd>LightGCN (2020) stripped the model down to averaging neighbors, and did better.</dd></div>
+              <div><dt>Usual place</dt><dd>Making the vectors that retrieval uses.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>3 papers, 2018 to 2020</summary>
+        <ol class="papers">
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1806.01973">PinSage</a>: Graph convolutions at web scale.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1905.08108">NGCF</a>: Taste spreads along the graph of people and items.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2002.02126">LightGCN</a>: Strips the graph model down to averaging neighbors, and does better.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> what they clicked, and what other people clicked. It does not read the search.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>paths</span></p>
+      <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">5</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:60%"></i></span><span class="sc">3</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:40%"></i></span><span class="sc">2</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:20%"></i></span><span class="sc">1</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">0</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <p class="sum"><b>2</b> paths of three steps reach it</p><p class="cap">A path runs from the person to something they clicked, to another person who clicked it, to an item that person clicked.</p>
+      <p class="aside">Nobody near this person has clicked the board, so the graph has nothing to say about it. A graph model does not count paths. It passes each point’s numbers to its neighbors, a few times over, and the count shows in small how much of the person arrives at each item.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-read">
+        <div class="about">
+          <h3><span class="n">4</span>Read together</h3>
+          <p class="how">The search and the item go through one model as a single input, so any word of one can be weighed against any word of the other.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="72" height="20" rx="3"/><text x="52" y="105.4">search</text><rect class="b" x="112" y="92" width="72" height="20" rx="3"/><text x="148" y="105.4">item</text><path class="l" d="M52 92L52 86"/><path class="h" d="M48.8 87L52 82L55.2 87Z"/><path class="l" d="M148 92L148 86"/><path class="h" d="M144.8 87L148 82L151.2 87Z"/><rect class="b a" x="16" y="42" width="168" height="40" rx="3"/><text x="100" y="65.4">one model reads both</text><path class="l" d="M100 42L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>Nothing is summarized before the two sides meet, so it judges whether an item answers a search more closely than two separate vectors can.</dd></div>
+              <div><dt>Where it stops</dt><dd>Nothing can be worked out ahead of time. The model runs once for every pair of search and item, so it only sees the results an earlier stage found.</dd></div>
+              <div><dt>Further down this lane</dt><dd>RankGPT (2023) hands a large language model the list and asks it to order it.</dd></div>
+              <div><dt>Usual place</dt><dd>Re-ranking the top results in search.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>5 papers, 2016 to 2023</summary>
+        <ol class="papers">
+          <li><span class="yr">2016</span> <span><a href="https://arxiv.org/abs/1711.08611">DRMM</a>: Before BERT: matching the words of query and document inside the network.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1901.04085">BERT re-ranking</a>: BERT reads the query and the passage together.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2003.06713">monoT5</a>: A text-generating model used as the ranker.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2304.09542">RankGPT</a>: A large language model is handed the list and asked to order it.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2312.02724">RankZephyr</a>: The same with a small open model.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> the search.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>sum of the grid</span></p>
+      <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">2.40</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:83%"></i></span><span class="sc">2.00</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:42%"></i></span><span class="sc">1.00</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:25%"></i></span><span class="sc">0.60</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">−0.40</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <table class="pairs"><thead><tr><td></td><th scope="col">navy</th><th scope="col">stoneware</th><th scope="col">cup</th></tr></thead><tbody><tr><th scope="row">blue</th><td style="--a:0.80">0.8</td><td style="--a:0.00">0</td><td style="--a:0.00">0</td></tr><tr><th scope="row">mug</th><td style="--a:0.00">0</td><td style="--a:0.40">0.4</td><td style="--a:0.80">0.8</td></tr></tbody></table>
+      <p class="cap">Down the side, the words of the search. Across the top, the words of the title. Each square is how much one word counts for the other, or against it.</p><p class="sum">0.8 + 0.4 + 0.8 = <b>2.00</b></p>
+      <p class="aside">Because one model reads both, “navy” can count for “blue”, “cup” for “mug”, and “scarf” against “mug”. A model does not hold a table like this one. It learns to weigh each word against the others as it reads.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-list">
+        <div class="about">
+          <h3><span class="n">5</span>The whole list at once</h3>
+          <p class="how">A last model reads the results already chosen and puts them in a new order, as a list and not one by one.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="24" y="96" width="20" height="20" rx="3"/><text x="34" y="109.4">A</text><rect class="b" x="57" y="96" width="20" height="20" rx="3"/><text x="67" y="109.4">B</text><rect class="b" x="90" y="96" width="20" height="20" rx="3"/><text x="100" y="109.4">C</text><rect class="b" x="123" y="96" width="20" height="20" rx="3"/><text x="133" y="109.4">D</text><rect class="b" x="156" y="96" width="20" height="20" rx="3"/><text x="166" y="109.4">E</text><path class="l" d="M100 96L100 90"/><path class="h" d="M96.8 91L100 86L103.2 91Z"/><rect class="b a" x="16" y="60" width="168" height="26" rx="3"/><text x="100" y="76.4">one model reads the list</text><path class="l" d="M100 60L100 48"/><path class="h" d="M96.8 49L100 44L103.2 49Z"/><rect class="b" x="24" y="20" width="20" height="20" rx="3"/><text x="34" y="33.4">B</text><rect class="b" x="57" y="20" width="20" height="20" rx="3"/><text x="67" y="33.4">A</text><rect class="b" x="90" y="20" width="20" height="20" rx="3"/><text x="100" y="33.4">D</text><rect class="b" x="123" y="20" width="20" height="20" rx="3"/><text x="133" y="33.4">E</text><rect class="b" x="156" y="20" width="20" height="20" rx="3"/><text x="166" y="33.4">C</text><text x="100" y="129">the list as it came in</text><text class="out" x="100" y="13">the list as shown</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>It sees what is next to what: two items that are almost the same, or a list that is all one kind.</dd></div>
+              <div><dt>Where it stops</dt><dd>It can only reorder what the earlier stages passed on. There are too many possible orders to try them all, so the list is built or scored approximately.</dd></div>
+              <div><dt>Further down this lane</dt><dd>Seq2Slate (2018) builds the final list one item at a time.</dd></div>
+              <div><dt>Usual place</dt><dd>The final re-ranking.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>6 papers, 2018 to 2026</summary>
+        <ol class="papers">
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1804.05936">DLCM</a>: Re-scores the top results after reading all of them.</span></li>
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1810.02019">Seq2Slate</a>: Builds the final list one item at a time.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.06813">Personalized Re-ranking</a>: A transformer over the list, for each person.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1912.05891">SetRank</a>: Scores a set of results whatever order they arrive in.</span></li>
+          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.07774">Generative Reasoning Re-ranker</a>: A language model, working on item codes, reasons first and then re-ranks the list.</span></li>
+          <li><span class="yr">Nov 2026</span> <span><a href="https://arxiv.org/abs/2611.04720">OneTrans-GSR</a>: One large decoder writes the final list item by item, in place of hand-made rules for re-ranking and for mixing kinds of content. It builds on OneTrans.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> nothing directly. It reads the five items together, with the scores an earlier stage gave them.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>after the rule</span></p>
+      <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.90</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:67%"></i></span><span class="sc">0.60</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:61%"></i></span><span class="sc">0.55</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:56%"></i></span><span class="sc">0.50</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:22%"></i></span><span class="sc">0.20</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <p class="cap">Came in 2nd, shown 3rd. One item of its kind already above it.</p><p class="sum">0.85 − 0.3 = <b>0.55</b></p>
+      <p class="aside">Here the five items are a row of suggestions, not search results. A rule stands in for the model: an item loses points for each item of its own kind already above it. A list model learns from data what this rule spells out.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-gen">
+        <div class="about">
+          <h3><span class="n">6</span>Learned index, then generation</h3>
+          <p class="how">The model learns its own index of the items. In the later papers each item gets a short code, and the model writes the code of the next item.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="24" y="96" width="20" height="20" rx="3"/><rect class="b" x="57" y="96" width="20" height="20" rx="3"/><rect class="b" x="90" y="96" width="20" height="20" rx="3"/><rect class="b" x="123" y="96" width="20" height="20" rx="3"/><rect class="b dash" x="156" y="96" width="20" height="20" rx="3"/><text x="166" y="109.4">?</text><path class="l" d="M100 96L100 90"/><path class="h" d="M96.8 91L100 86L103.2 91Z"/><rect class="b" x="16" y="60" width="168" height="26" rx="3"/><text x="100" y="76.4">model</text><path class="l" d="M100 60L100 50"/><path class="h" d="M96.8 51L100 46L103.2 51Z"/><rect class="b a" x="62" y="22" width="22" height="20" rx="3"/><text x="73" y="35.4">12</text><rect class="b a" x="89" y="22" width="22" height="20" rx="3"/><text x="100" y="35.4">4</text><rect class="b a" x="116" y="22" width="22" height="20" rx="3"/><text x="127" y="35.4">31</text><text x="90" y="129">history, oldest first</text><text class="out" x="100" y="13">the next item’s code</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>One model does the work of an index and a retriever, and is trained as one. Items that are alike share the start of their codes, so what is learned about one helps the other.</dd></div>
+              <div><dt>Where it stops</dt><dd>Every item needs a code, and the codes have to be remade as the catalog changes. Writing a code step by step also takes time.</dd></div>
+              <div><dt>Further down this lane</dt><dd>Expressiveness Limits (May 2026) shows that writing a code step by step ties an item’s score to its place in the tree of codes.</dd></div>
+              <div><dt>Usual place</dt><dd>Retrieval at first, and now more of the system.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>25 papers, 2018 to 2026</summary>
+        <ol class="papers">
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1801.02294">Tree-based Deep Model</a>: The index is a tree, learned together with the model.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2007.07203">Deep Retrieval</a>: Each item is a learned path of codes.</span></li>
+          <li><span class="yr">2022</span> <span><a href="https://arxiv.org/abs/2202.06991">Differentiable Search Index</a>: A transformer memorizes the collection and outputs document IDs.</span></li>
+          <li><span class="yr">2022</span> <span><a href="https://arxiv.org/abs/2203.13366">P5</a>: Recommendation rewritten as text tasks for a language model.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2305.05065">TIGER</a>: Items get semantic IDs, short codes built from their content, and the model writes the next one.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2306.08121">Semantic IDs in ranking</a>: The same codes used as features in a ranking model.</span></li>
+          <li><span class="yr">Feb 2025</span> <span><a href="https://arxiv.org/abs/2502.18965">OneRec</a>: One generative model replaces retrieve-then-rank. Deployed at Kuaishou.</span></li>
+          <li><span class="yr">May 2025</span> <span><a href="https://arxiv.org/abs/2505.18654">MTGR</a>: Generative, but keeps the cross features. Deployed at Meituan.</span></li>
+          <li><span class="yr">Sep 2025</span> <span><a href="https://arxiv.org/abs/2509.03236">OneSearch</a>: One generative model for e-commerce search, in place of the stages. Deployed at Kuaishou.</span></li>
+          <li><span class="yr">Oct 2025</span> <span><a href="https://arxiv.org/abs/2510.07784">PLUM</a>: A pre-trained language model adapted for recommendations. Launched at YouTube.</span></li>
+          <li><span class="yr">Jan 2026</span> <span><a href="https://arxiv.org/abs/2601.04674">PROMISE</a>: A small model checks each step of the code as it is written, so an early mistake does not derail the rest.</span></li>
+          <li><span class="yr">Jan 2026</span> <span><a href="https://arxiv.org/abs/2601.19711">Differentiable Semantic ID</a>: The item codes are trained by the recommendation loss, not fixed beforehand.</span></li>
+          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.22732">GR4AD</a>: A generative recommender built for real-time advertising. Deployed in Kuaishou’s ad system.</span></li>
+          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.08612">OneLive</a>: Generative recommendation adapted to live streams.</span></li>
+          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.02999">OneRanker</a>: Generation and ranking in one model, for ads. Deployed in Tencent’s WeiXin channels ad system.</span></li>
+          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.17540">Spotify’s generative retrieval for podcasts</a>: Generative retrieval with semantic IDs for podcast discovery. In production at Spotify.</span></li>
+          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.23183">Reasoning over Semantic IDs</a>: Reasoning steps for language-model recommenders that work on item codes.</span></li>
+          <li><span class="yr">Mar 2026</span> <span><a href="https://arxiv.org/abs/2603.24422">OneSearch-V2</a>: The follow-up to OneSearch, with reasoning steps for complex queries.</span></li>
+          <li><span class="yr">May 2026</span> <span><a href="https://arxiv.org/abs/2605.06331">Expressiveness Limits</a>: Shows that writing a code step by step ties an item’s score to its place in the tree of codes.</span></li>
+          <li><span class="yr">May 2026</span> <span><a href="https://arxiv.org/abs/2605.12617">MLPs as distilled recommenders</a>: Finds that a transformer decoder is more than this task needs, and distills it into a simpler network.</span></li>
+          <li><span class="yr">May 2026</span> <span><a href="https://arxiv.org/abs/2605.14853">Discrimination Is Generation</a>: Argues that item codes built without personalization hold generation back, and rebuilds them.</span></li>
+          <li><span class="yr">Jul 2026</span> <span><a href="https://arxiv.org/abs/2607.18796">TSGR</a>: Generative retrieval for Taobao search that takes an item’s business value into account.</span></li>
+          <li><span class="yr">Jul 2026</span> <span><a href="https://arxiv.org/abs/2607.24439">Single decoder-only sequence</a>: Retrieval and ranking for several goals as one decoder-only sequence. Tested on Kuaishou.</span></li>
+          <li><span class="yr">Sep 2026</span> <span><a href="https://arxiv.org/abs/2609.00986">TGR</a>: A framework that moves recommendation toward generation in three directions. Deployed across Tencent products.</span></li>
+          <li><span class="yr">Nov 2026</span> <span><a href="https://arxiv.org/abs/2611.32590">LazUnirec</a>: One transformer for retrieval and ranking across several scenarios.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> the history, as the codes of the things clicked. It does not read the search.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>chance</span></p>
+      <ol class="order"><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.375</span></div></li><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:64%"></i></span><span class="sc">0.24</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:43%"></i></span><span class="sc">0.16</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:33%"></i></span><span class="sc">0.125</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:27%"></i></span><span class="sc">0.1</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <p class="cap">Each item has a code of three numbers: this one is 3, 1, 7. Items that are alike share the start. The model writes one number at a time, and the chances of the three steps are multiplied.</p><p class="sum">0.5 × 0.8 × 0.4 = <b>0.16</b></p>
+      <p class="aside">The model does not score the five items one by one. It writes a code, and the code names an item. The scarf has its branch to itself, so it keeps the whole chance of 5, while the three cups and mugs share the chance of 3. Here the chance of the first number is counted from the clicks, and the later ones are set by hand. A model learns all of them.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-seq">
+        <div class="about">
+          <h3><span class="n">7</span>Sequence</h3>
+          <p class="how">The person is their history, read in order. The item being scored decides which parts of the history matter.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="96" width="20" height="20" rx="3"/><rect class="b" x="42" y="96" width="20" height="20" rx="3"/><rect class="b" x="68" y="96" width="20" height="20" rx="3"/><rect class="b" x="94" y="96" width="20" height="20" rx="3"/><rect class="b" x="120" y="96" width="20" height="20" rx="3"/><rect class="b a" x="152" y="96" width="32" height="20" rx="3"/><text x="168" y="109.4">item</text><path class="l a" style="stroke-width:0.7" d="M168 96Q97 58 26 96"/><path class="l a" style="stroke-width:2.6" d="M168 96Q110 63 52 96"/><path class="l a" style="stroke-width:0.7" d="M168 96Q123 68 78 96"/><path class="l a" style="stroke-width:1.2" d="M168 96Q136 73 104 96"/><path class="l a" style="stroke-width:3.2" d="M168 96Q149 78 130 96"/><rect class="b" x="52" y="34" width="96" height="22" rx="3"/><text x="100" y="48.4">weighs the history</text><path class="l" d="M100 68L100 60"/><path class="h" d="M96.8 61L100 56L103.2 61Z"/><path class="l" d="M100 34L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text><text x="78" y="129">history, oldest first</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>The person is no longer one fixed summary. Someone who looked at bowls and at blankets is read one way for a mug and another way for a scarf.</dd></div>
+              <div><dt>Where it stops</dt><dd>The cost grows with the length of the history, so a very long history needs a shortcut.</dd></div>
+              <div><dt>Further down this lane</dt><dd>SIM (2020) searches a very long history first, then attends to what was found.</dd></div>
+              <div><dt>Usual place</dt><dd>The ranking stage.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>11 papers, 2015 to 2026</summary>
+        <ol class="papers">
+          <li><span class="yr">2015</span> <span><a href="https://arxiv.org/abs/1511.06939">GRU4Rec</a>: A recurrent network reads a session.</span></li>
+          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1706.06978">DIN</a>: The candidate item decides which parts of the history matter.</span></li>
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1808.09781">SASRec</a>: Self-attention over the history.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.06690">BERT4Rec</a>: Reads the history in both directions.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1905.06874">Behavior Sequence Transformer</a>: A transformer over the history inside a production ranker.</span></li>
+          <li><span class="yr">2020</span> <span><a href="https://arxiv.org/abs/2006.05639">SIM</a>: Searches a very long history first, then attends to what was found.</span></li>
+          <li><span class="yr">2023</span> <span><a href="https://arxiv.org/abs/2302.02352">TWIN</a>: The same two steps, made to agree with each other.</span></li>
+          <li><span class="yr">2024</span> <span><a href="https://arxiv.org/abs/2402.17152">HSTU</a>: Treats recommendation as predicting the next action in one long sequence, at very large scale.</span></li>
+          <li><span class="yr">May 2025</span> <span><a href="https://arxiv.org/abs/2505.04421">LONGER</a>: The whole long history in one model, without the search step. Deployed at ByteDance.</span></li>
+          <li><span class="yr">Nov 2025</span> <span><a href="https://arxiv.org/abs/2511.06077">Douyin’s 10,000-item histories</a>: Histories of 10,000 actions, read from the candidate item’s side. In production at Douyin.</span></li>
+          <li><span class="yr">Jan 2026</span> <span><a href="https://arxiv.org/abs/2601.20083">LLaTTE</a>: Finds that sequence models for ads get predictably better as they grow, as language models do. Deployed at Meta.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> the history. It does not read the search.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>product</span></p>
+      <ol class="order"><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.80</span></div></li><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:91%"></i></span><span class="sc">0.73</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:88%"></i></span><span class="sc">0.70</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:80%"></i></span><span class="sc">0.64</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:44%"></i></span><span class="sc">0.35</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <p class="cap">How much each earlier click counts for this item: Tea towel 6%, Bowl 39%, Blanket 5%, Coffee stand 16%, Plate 33%.</p>
+      <div class="vec"><div class="vrow head"><span></span><i>tableware</i><i>textile</i><i>blue</i></div><div class="vrow"><span>The person, read for this item</span><i style="--a:0.76">0.76</i><i style="--a:0.09">0.09</i><i style="--a:0.05">0.05</i></div><div class="vrow"><span>The item, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.60">0.6</i></div><div class="vrow meet"><span>Multiplied, pair by pair</span><i style="--a:0.61">0.61</i><i style="--a:0.00">0</i><i style="--a:0.03">0.03</i></div></div><p class="sum">0.61 + 0 + 0.03 = <b>0.64</b></p>
+      <p class="aside">In way 2 the first side is the same three numbers whatever the item. Here it changes with the item: pick the scarf and the blanket takes over. This small example leaves out one thing the models use, the order of the history. Deep Interest Network does not make its weights add up to 100%; this drawing does. SIM’s histories run to 54,000 actions, and its search step keeps a few hundred of them; with five clicks the step saves nothing.</p>
+    </div>
+      </article>
+      <article class="way" id="lane-cross">
+        <div class="about">
+          <h3><span class="n">8</span>Feature crosses</h3>
+          <p class="how">Features of both sides go in side by side, and the model learns which combinations of them matter.</p>
+          <div class="pair">
+            <div class="dia"><svg viewBox="0 0 200 132" role="img" aria-hidden="true"><rect class="b" x="16" y="92" width="20" height="20" rx="3"/><rect class="b" x="42" y="92" width="20" height="20" rx="3"/><rect class="b" x="68" y="92" width="20" height="20" rx="3"/><rect class="b" x="112" y="92" width="20" height="20" rx="3"/><rect class="b" x="138" y="92" width="20" height="20" rx="3"/><rect class="b" x="164" y="92" width="20" height="20" rx="3"/><path class="l a" d="M26 92L56 69"/><path class="l a" d="M122 92L64 69"/><circle class="b a" cx="60" cy="63" r="7"/><text class="a" x="60" y="66.6">×</text><path class="l" d="M60 56L84 48"/><path class="l a" d="M52 92L96 69"/><path class="l a" d="M148 92L104 69"/><circle class="b a" cx="100" cy="63" r="7"/><text class="a" x="100" y="66.6">×</text><path class="l" d="M100 56L100 48"/><path class="l a" d="M78 92L136 69"/><path class="l a" d="M174 92L144 69"/><circle class="b a" cx="140" cy="63" r="7"/><text class="a" x="140" y="66.6">×</text><path class="l" d="M140 56L116 48"/><rect class="b" x="56" y="30" width="88" height="18" rx="3"/><text x="100" y="42.4">deep network</text><path class="l" d="M100 30L100 22"/><path class="h" d="M96.8 23L100 18L103.2 23Z"/><text class="out" x="100" y="13">score</text><text x="52" y="127">person’s features</text><text x="148" y="127">item’s features</text></svg></div>
+            <dl class="facts">
+              <div><dt>Good at</dt><dd>It learns combinations that neither side shows alone, such as this kind of person with this kind of item.</dd></div>
+              <div><dt>Where it stops</dt><dd>The number of possible combinations grows quickly, so someone, or the model, has to choose which to keep.</dd></div>
+              <div><dt>Further down this lane</dt><dd>AutoInt (2018) uses attention to pick which features to cross.</dd></div>
+              <div><dt>Usual place</dt><dd>The ranking stage.</dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>13 papers, 2010 to 2026</summary>
+        <ol class="papers">
+          <li><span class="yr">2010</span> <span><b>Factorization machines</b> <span class="src">(ICDM 2010, not on arXiv)</span>: Every pair of features gets a learned interaction.</span></li>
+          <li><span class="yr">2016</span> <span><a href="https://arxiv.org/abs/1606.07792">Wide &amp; Deep</a>: Hand-made crosses next to a deep network.</span></li>
+          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1703.04247">DeepFM</a>: The hand-made crosses are replaced by learned ones.</span></li>
+          <li><span class="yr">2017</span> <span><a href="https://arxiv.org/abs/1708.05123">Deep &amp; Cross</a>: Layers built to cross features explicitly.</span></li>
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1804.07931">ESMM</a>: One model predicts the click and the purchase after it.</span></li>
+          <li><span class="yr">2018</span> <span><b>MMoE</b> <span class="src">(KDD 2018, not on arXiv)</span>: One model predicts several goals, with shared experts.</span></li>
+          <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1810.11921">AutoInt</a>: Attention picks which features to cross.</span></li>
+          <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1906.00091">DLRM</a>: Facebook’s open reference design.</span></li>
+          <li><span class="yr">2024</span> <span><a href="https://arxiv.org/abs/2403.02545">Wukong</a>: A cross model built so that making it bigger keeps helping.</span></li>
+          <li><span class="yr">Jul 2025</span> <span><a href="https://arxiv.org/abs/2507.15551">RankMixer</a>: Crosses redesigned for GPUs instead of CPUs.</span></li>
+          <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.06563">TokenMixer-Large</a>: A deeper, larger version of RankMixer’s design. Deployed at ByteDance.</span></li>
+          <li><span class="yr">Apr 2026</span> <span><a href="https://arxiv.org/abs/2604.00590">UniMixer</a>: One framework for three kinds of scalable design: attention, token mixing and factorization machines.</span></li>
+          <li><span class="yr">Jun 2026</span> <span><a href="https://arxiv.org/abs/2606.16838">OneRank</a>: Moves the several-goals part inside the transformer instead of after it.</span></li>
+        </ol>
+          </details>
+        </div>
+<div class="eg">
+      <p class="reads"><b>Of the person, it reads</b> three facts about them. It does not read the search.</p>
+      <p class="oh"><span>The five items, in this way&rsquo;s order</span><span>sum</span></p>
+      <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.95</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:84%"></i></span><span class="sc">0.80</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:68%"></i></span><span class="sc">0.65</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:53%"></i></span><span class="sc">0.50</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:47%"></i></span><span class="sc">0.45</span></div></li></ol>
+      <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
+      <ul class="xs"><li class="on"><span>Often buys tableware</span><i>×</i><span>Kind: tableware</span><b>+0.5</b></li><li><span>Lives in the US</span><i>×</i><span>Ships from the UK</span><b>0</b></li><li><span>Usually spends under $30</span><i>×</i><span>Price: $34</span><b>0</b></li></ul><p class="sum">0.5 = <b>0.50</b></p>
+      <p class="aside">Three crosses, written out by hand. A model holds a great many, and the later papers learn which to keep. The deep network that sits beside the crosses is not shown.</p>
+    </div>
+      </article>
+<!-- ways:end -->
+    </div>
+  </section>
+
   <section class="made" aria-labelledby="h-made">
     <h2 id="h-made">How this list was made</h2>
     <ul>
@@ -461,7 +416,9 @@
       <li><b>The 2026 papers were not picked by citations.</b> Almost every well-cited 2026 paper is from January to March, so the count measures the month. They were picked by the themes that kept coming up.</li>
       <li><b>The eight lanes are this page’s own sorting,</b> not a published one. Some papers could sit elsewhere: ColBERT could go under Read together, and models with several goals could be a lane of their own.</li>
       <li><b>Some of the page is general knowledge.</b> The &ldquo;good at&rdquo;, &ldquo;where it stops&rdquo; and &ldquo;usual place&rdquo; lines, and the account of a system&rsquo;s stages, describe how these systems are commonly built. They are not taken from the papers found.</li>
-      <li><b>The example is made up.</b> The person, the five items and every number that goes in were set by hand, to show each way&rsquo;s arithmetic at a size that can be followed. It is no real shop or system, and it says nothing about which way ranks better.</li>
+      <li><b>The order of the eight is the page&rsquo;s own.</b> The line that leads from each way to the next is a line of reasoning, not the order they were invented in. The timeline has the dates.</li>
+      <li><b>Three drawings follow a paper.</b> In ways 2 and 7 the scene can be switched to what one paper changed: ColBERT, the model that Deep Interest Network starts from, and SIM. Those three papers were read in full for this, and each drawing keeps only the step named in its caption.</li>
+      <li><b>The example is made up.</b> The person, the five items and every number that goes in were set by hand, to show each way&rsquo;s arithmetic at a size that can be followed. In way 6 the chance of a code&rsquo;s first number is counted from the clicks; the rest are set by hand. It is no real shop or system, and it says nothing about which way ranks better.</li>
       <li><b>A dashed line is a gap in this list, not in the field.</b> The Dot product and Graph lanes stop in 2023 and 2020 here, and search has few 2026 papers, because the searches behind this page found little there.</li>
     </ul>
   </section>
@@ -474,7 +431,7 @@
 <script src="papers.js"></script>
 <script src="diagrams.js"></script>
 <script src="example.js"></script>
-<script src="stage.js"></script>
+<script src="scene.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

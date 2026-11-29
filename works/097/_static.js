@@ -19,7 +19,7 @@ const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const fact = (dt, dd) => dd ? `              <div><dt>${dt}</dt><dd>${esc(dd)}</dd></div>\n` : '';
 const ways = P.LANES.map((l, i) => {
   const ps = sorted(l.id);
-  return `      <article class="way${i ? '' : ' on'}" id="way-${l.id}">
+  return `      <article class="way" id="lane-${l.id}">
         <div class="about">
           <h3><span class="n">${i + 1}</span>${esc(l.name)}</h3>
           <p class="how">${esc(l.how)}</p>
@@ -33,7 +33,7 @@ ${fact('Good at', l.good)}${fact('Where it stops', l.stops)}${fact('Further down
 ${list(ps)}
           </details>
         </div>
-${E.render(l.id, E.DEFAULT, false)}
+${E.render(l.id)}
       </article>`;
 }).join('\n');
 

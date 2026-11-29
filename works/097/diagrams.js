@@ -35,7 +35,7 @@
         text(52, 120, 'people') + text(148, 120, 'items') + text(100, 13, 'dashed: an item to suggest', 'out');
     },
     read() {
-      return sides('query') + up(52, 92, 82) + up(148, 92, 82) + box(16, 42, 168, 40, 'one model reads both', 'a') + up(100, 42, 18) + score;
+      return sides('search') + up(52, 92, 82) + up(148, 92, 82) + box(16, 42, 168, 40, 'one model reads both', 'a') + up(100, 42, 18) + score;
     },
     list() {
       const xs = [24, 57, 90, 123, 156];
