@@ -666,7 +666,8 @@ function frame(s, A, opts) {
   const tgt = new THREE.Vector3(ctr.x, Math.max(box.min.y + standing * .46, standing * .42) + (sinkW > .5 ? .4 : 0), 0);
   if (sinkW > .3 || s.hidden > .3) tgt.y = lerp(tgt.y, .5, Math.max(sinkW, s.hidden));
   if (!cam.ready) { cam.target.copy(tgt); cam.dist = dist; cam.ready = true; }
-  const k = opts.jump ? 1 : .12;
+  const dtc = Math.min(.1, t - (cam.t ?? t)); cam.t = t;
+  const k = opts.jump ? 1 : 1 - Math.exp(-dtc / .5); // the camera settles in about a second, at any frame rate
   cam.target.lerp(tgt, k); cam.dist = lerp(cam.dist, dist, k);
   const az = reduced ? -.18 : -.18 + Math.sin(t * .07) * .07, el = .085 + wLand * .03;
   camera.position.set(cam.target.x + Math.sin(az) * cam.dist * Math.cos(el), cam.target.y + Math.sin(el) * cam.dist + .3, Math.cos(az) * cam.dist * Math.cos(el));

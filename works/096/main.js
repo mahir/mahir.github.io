@@ -261,8 +261,21 @@
     g.restore();
   }
 
+  // what the stage shows trails the state a little, so a choice (the Moon, a reef, hanging it) eases in instead of cutting
+  const soft = { a: null, b: null };
+  function soften(s, dt) {
+    if (!soft.a || REDUCED) { soft.a = { ...s }; soft.b = { ...s }; return soft.b; }
+    const k = 1 - Math.exp(-dt / (dragging || tipFrom ? .05 : .2));
+    for (const key in s) {
+      if (typeof s[key] !== 'number') { soft.b[key] = s[key]; continue; }
+      const a = soft.a[key] ?? s[key]; soft.a[key] = a + (s[key] - a) * k;
+      const b = soft.b[key] ?? s[key]; soft.b[key] = b + (soft.a[key] - b) * k;
+      if (Math.abs(soft.b[key] - s[key]) < 1e-4) soft.a[key] = soft.b[key] = s[key];
+    }
+    return soft.b;
+  }
   function draw() {
-    const s = blendState(p); let g = cx;
+    const s = soft.b || blendState(p); let g = cx;
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (window.Stage3D) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(DPR, 0, 0, DPR, 0, 0); return draw3d(g, s); }
     // while the 3D stage loads, hold the paper; draw in 2D only if it has not come within a few seconds
@@ -647,8 +660,8 @@
   $('play').onclick = () => {
     if (playing) { stopPlay(); return; }
     playing = true; $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', 'true');
-    if (target >= LAST) target = p = 0;
-    playT = performance.now();
+    if (target >= LAST) { target = p = 0; tw = null; }
+    playT = performance.now(); restT = playT - REST_MS + 350; // the first move starts at once
   };
 
   /* ---------- places ---------- */
@@ -720,11 +733,19 @@
   function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
 
   /* ---------- loop ---------- */
-  let last = performance.now();
+  let last = performance.now(), tw = null, restT = 0;
+  const REST_MS = 2600; // Play holds each stop this long before it moves on
   function frame(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (playing) { target = Math.min(LAST, target + dt / 2.6); if (target >= LAST) stopPlay(); p = target; }
-    else if (!dragging) { p += (target - p) * Math.min(1, dt * 6); if (Math.abs(target - p) < .001) p = target; }
+    if (playing && !tw && !carving && now - restT > REST_MS) { if (p >= LAST - .001) stopPlay(); else target = Math.min(LAST, Math.floor(p + .001) + 1); }
+    if (dragging) tw = null;
+    else if (target !== p) {
+      if (!tw || tw.to !== target) { const d = Math.abs(target - p); tw = { from: p, to: target, t0: now, dur: REDUCED ? 250 : Math.min(3000, 1100 + 480 * Math.sqrt(d) + (d > 1.5 ? 300 : 0)) }; }
+      const u = Math.min(1, (now - tw.t0) / tw.dur), e = .5 - .5 * Math.cos(Math.PI * u); // gentle: each stop already blends on a smoothstep
+      p = tw.from + (tw.to - tw.from) * e;
+      if (u >= 1) { p = target; tw = null; restT = now; }
+    } else tw = null;
+    soften(blendState(p), dt);
     tear = Math.max(0, tear - dt * .5);
     if (playing && Math.abs(p - 15) < .3 && !carving && carve < 1) carving = true; // Play sends the toolpath on its own
     if (carving) { carve = Math.min(1, carve + dt / 4); if (carve >= 1) { carving = false; if (Math.round(p) === 15) renderAct(15); } }
