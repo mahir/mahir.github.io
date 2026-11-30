@@ -9,6 +9,7 @@ On the site they are called experiments ("Experiments", "Open the experiment"); 
 - `/works/` only sends old links on to the list on `/` (`/#experiments`). It can become an archive of its own once there are many works.
 - `/works/NNN/` is one work. It can look like anything.
 - `works.js` is the schedule, and the only list of works.
+- `share.js` puts a Share button beside the "← Home" link of every work in `works.js` (`_build.py` adds the script to each page, with the structured data). It copies the Home link's classes, so it takes each page's own look; it opens the phone's or browser's share sheet, or else copies the address, hash and all, and shows only its glyph where the word would run into the page's other controls. A page whose top bar has no room arranges it in its own CSS (No. 012 does, on phones).
 - `_build.py` writes today's work, the list and the latest posts (from the Substack feed; if it can't be read, the posts already listed stay) onto the homepage, and what search engines and AI assistants read, from that list (see below).
 
 "Today" is New York's calendar day. A GitHub Action (`.github/workflows/daily.yml`) runs the build just after midnight there and publishes the change when a work's date has come; on a day with no new work, the latest one stays up and nothing is committed. It can also be run by hand from the repository's Actions tab.

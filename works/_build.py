@@ -477,8 +477,10 @@ def main():
     for w in works:
         page = f'works/{number(w)}/index.html'
         if (ROOT / page).exists():
+            # the structured data, and the Share button beside the page's Home link (works/share.js)
             fill(page, 'ld', ld(WEBSITE, PERSON, artwork(w), breadcrumbs(
-                ('Mahir Yavuz', f'{SITE}/'), (f'No. {number(w)} · {w["title"]}', url(w)))))
+                ('Mahir Yavuz', f'{SITE}/'), (f'No. {number(w)} · {w["title"]}', url(w))))
+                 + '\n<script src="/works/share.js" defer></script>')
         else:
             print(f'skipped {page}: no page yet')
 
