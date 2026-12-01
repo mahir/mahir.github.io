@@ -1,4 +1,4 @@
-// Sketch · One test, five graders. The test, with no DOM in it: it runs in the page and in node.
+// Sketch · Two tests, five graders. The tests, with no DOM in it: it runs in the page and in node.
 //
 // Nothing here is generated. data.js holds a test that was run once: three versions of one system
 // answered the same questions, and a judge read every answer twice and gave it three scores from
@@ -106,6 +106,29 @@
     return best && { points: Math.max(1, Math.round(best.d * 100)), w: best.w, first: best.first, clear: best.clear };
   }
 
-  const api = { QUALITIES, SYSTEMS, GRADERS, P, N, SIZES, DATA: D, TESTS, build, summarize, verdict, field, shares, nearest };
+  // One question at a time: the versions each grader's rubric marks highest for question i (more than
+  // one when their marks are level), and what the five make of it together:
+  //   one     one answer is the pick of all five (a grader may mark another level with it)
+  //   level   two or three answers are each the pick of all five
+  //   differ  no answer is the pick of all five
+  function reading(W, i) {
+    const picks = GRADERS.map((g) => {
+      const m = W.answers.map((rows) => g.w[0] * rows[i][0] + g.w[1] * rows[i][1] + g.w[2] * rows[i][2]), top = Math.max(...m);
+      return m.map((x, v) => (top - x < 1e-9 ? v : -1)).filter((v) => v >= 0);
+    });
+    const shared = W.systems.map((_, v) => v).filter((v) => picks.every((p) => p.includes(v)));
+    return { picks, kind: !shared.length ? 'differ' : shared.length === 1 ? 'one' : 'level', versions: shared };
+  }
+  // Every question of a test read that way, and the count of each outcome. one[v]: all five pick version v.
+  function readings(W) {
+    const all = Array.from({ length: W.n }, (_, i) => reading(W, i));
+    const one = W.systems.map((_, v) => all.filter((r) => r.kind === 'one' && r.versions[0] === v).length);
+    return { all, one, level: all.filter((r) => r.kind === 'level').length, differ: all.filter((r) => r.kind === 'differ').length };
+  }
+
+  // The first question, in the order the test was asked, that the five graders read that way.
+  const first = (W, kind) => Array.from({ length: W.n }, (_, i) => i).find((i) => reading(W, i).kind === kind) ?? -1;
+
+  const api = { QUALITIES, SYSTEMS, GRADERS, P, N, SIZES, DATA: D, TESTS, build, summarize, verdict, field, shares, nearest, reading, readings, first };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Model = api;
 })(typeof window !== 'undefined' ? window : globalThis);

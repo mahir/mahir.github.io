@@ -1,8 +1,9 @@
-// Sketch · One test, five graders. The page: five questions, then the test itself. Every answer is a
-// dot placed by its mark, and a dot can be read: the question, the answer, what the judge said. The
-// triangle of rubrics is the control beside it, and the five graders are five small copies of the test.
+// Sketch · Two tests, five graders. The page: who wins under each grader, then the questions one at a
+// time as two walls of squares, then the test itself. Every answer is a dot placed by its mark, and a
+// dot can be read: the question, the answer, what the judge said. The triangle of rubrics is the
+// control beside it, and the five graders are five small copies of the test.
 (() => {
-  const M = window.Model, Q = window.Quiz;
+  const M = window.Model;
   const $ = (id) => document.getElementById(id);
   const css = getComputedStyle(document.documentElement), tok = (n) => css.getPropertyValue(n).trim();
   const COLOR = { long: tok('--long'), short: tok('--short'), mid: tok('--mid') };
@@ -18,25 +19,24 @@
   };
   if (q.get('w')) { const p = q.get('w').split('-').map(Number); if (p.length === 3 && p.every((x) => x >= 0) && p[0] + p[1] + p[2] === 100) state.w = p; }
 
-  const W1 = M.build(0);             // the first test: the five opening questions are five of its own
   let W = M.build(state.test);       // the test on the bench: the answers, as they were given and judged
   state.n = W.sizes.includes(+q.get('n')) ? +q.get('n') : W.n;
-  // Both tests over all of their questions, whichever is on the bench: for what a reader's picks say,
-  // and for the line on a grader's card about the other test.
+  // Both tests over all of their questions, whichever is on the bench: for the line on a grader's
+  // card about the other test.
   const FULL = M.TESTS.map((t) => { const full = M.summarize(t, t.n); return { W: t, T: full, cells: M.field(full, 100) }; });
-  const NTH = ['first', 'second'];
+  const KIND = ['direct', 'open'];       // the first test's questions name what the customer is after; the second's do not
   let T, cells, sh;                  // the test of the first n, every rubric's verdict, shares
   const col = (i) => COLOR[W.systems[i].id], colL = (i) => LIGHT[W.systems[i].id];
   const wf = () => state.w.map((x) => x / 100);
-  // The rubric as the two drawings show it. It runs after state.w, so a jump (a grader picked, the
-  // quiz finished) is seen as a slide and not as a cut.
+  // The rubric as the two drawings show it. It runs after state.w, so a jump (a grader picked) is
+  // seen as a slide and not as a cut.
   let wNow = wf(), trail = [], raf = 0;
   function retest() {
     T = M.summarize(W, state.n);
     cells = M.field(T, 100);
     sh = M.shares(cells, W.systems.length);
     rowY = null; unpeek();
-    paintField(); render(); renderYou(); draw();
+    paintField(); render(); draw();
   }
 
   // ---------- the triangle ----------
@@ -100,8 +100,6 @@
     cx.textAlign = 'center'; cx.fillText('All on correct', G.top[0], G.top[1] - 16);
     cx.textAlign = 'left'; cx.fillText('All on complete', G.left[0], G.left[1] + 17);
     cx.textAlign = 'right'; cx.fillText('All on brief', G.right[0], G.right[1] + 17);
-    // the rubrics that fit the reader's picks
-    if (fit) { cx.fillStyle = INK; cells.forEach((c, k) => { if (fit.inArea[k]) { const [x, y] = at(c.w); cx.beginPath(); cx.arc(x, y, 1.1, 0, 7); cx.fill(); } }); }
     // where the rubric has been
     if (trail.length > 1) {
       cx.lineWidth = 2; cx.lineJoin = cx.lineCap = 'round';
@@ -253,14 +251,14 @@
         ? `Move ${pts(lose)} of weight toward ${toward(lose)} and the win is gone.` + (win ? ` Move ${pts(win)} toward ${toward(win)} and <b>${W.systems[win.first].name}</b> wins instead.` : '')
         : win ? `The nearest win is ${pts(win)} of weight away, toward ${toward(win)}: <b>${W.systems[win.first].name}</b>.` : `No rubric gives this test a winner.`;
     const pc = (x) => Math.round(100 * x) + '%';
-    $('shares').innerHTML = `Of every rubric in the triangle, over ${state.n} questions of the ${NTH[state.test]} test: ` + W.systems.map((s, i) => `${s.name} wins <b>${pc(sh.win[i])}</b>`).join(', ') + `, and <b>${pc(sh.close)}</b> name no winner.`;
+    $('shares').innerHTML = `Of every rubric in the triangle, over these ${state.n} ${KIND[state.test]} questions: ` + W.systems.map((s, i) => `${s.name} wins <b>${pc(sh.win[i])}</b>`).join(', ') + `, and <b>${pc(sh.close)}</b> name no winner.`;
     cv.setAttribute('aria-valuetext', `Correct ${state.w[0]}, complete ${state.w[1]}, brief ${state.w[2]}. ${$('verdict').textContent}`);
     tv.setAttribute('aria-label', `The marks of each version's ${state.n} answers. ` + v.order.map((i) => `${W.systems[i].name} averages ${f2(v.marks[i])}`).join(', ') + '. ' + $('verdict').textContent);
 
     // the five graders: five small copies of the same test
     const rows = M.GRADERS.map((g) => ({ g, v: M.verdict(T, g.w) }));
     const firsts = new Set(rows.map((r) => r.v.first)), wins = rows.filter((r) => r.v.clear).length;
-    $('gsum').innerHTML = `Five rubrics a team could defend, each used to mark the same ${3 * state.n} answers. They put <b>${firsts.size === 1 ? 'one version' : firsts.size + ' different versions'}</b> ahead, and ${wins === 0 ? 'none of the five have' : wins === 5 ? 'all five have' : wins === 1 ? '1 of the five has' : wins + ' of the five have'} a gap wide enough to call a win. Pick a grader to mark the test above with that rubric.${FULL[1] ? ` This is the ${NTH[state.test]} test; each card ends with what its grader finds in the other.` : ''}`;
+    $('gsum').innerHTML = `Five rubrics a team could defend, each used to mark the same ${3 * state.n} answers. They put <b>${firsts.size === 1 ? 'one version' : firsts.size + ' different versions'}</b> ahead, and ${wins === 0 ? 'none of the five have' : wins === 5 ? 'all five have' : wins === 1 ? '1 of the five has' : wins + ' of the five have'} a gap wide enough to call a win. Pick a grader to mark the test above with that rubric.${FULL[1] ? ` Each card ends with what its grader finds on the ${KIND[1 - state.test]} questions.` : ''}`;
     const far = FULL[1] ? FULL[1 - state.test] : null;
     $('five').innerHTML = rows.map(({ g, v: r }, gi) => {
       const pts100 = g.w.map((x) => Math.round(x * 100)), mine = pts100.every((x, i) => x === state.w[i]), lead = r.marks[r.first];
@@ -269,12 +267,12 @@
         <span class="ws">${pts100.map((x, i) => `<i>${M.QUALITIES[i].toLowerCase()} <b>${x}</b></i>`).join('')}</span>
         <span class="trk"><span class="band${r.clear ? '' : ' close'}" style="left:${pos(lead - r.margin)};right:calc(100% - ${pos(lead)})"></span>${r.order.map((i) => `<i style="left:${pos(r.marks[i])};background:${colL(i)}"></i>`).join('')}</span>
         <span class="ord">${r.order.map((i) => `<span><i style="background:${colL(i)}"></i>${W.systems[i].name} ${f2(r.marks[i])}</span>`).join('')}</span>
-        <span class="res${r.clear ? '' : ' close'}"><i${r.clear ? ` style="background:${colL(r.first)}"` : ''}></i>${r.clear ? W.systems[r.first].name + ' wins' : 'Too close to call'}</span>${far ? (() => { const o = M.verdict(far.T, g.w); return `<span class="oth">${NTH[1 - state.test]} test: ${o.clear ? `<b>${W.systems[o.first].name} wins</b>` : 'too close to call'}</span>`; })() : ''}</button>`;
+        <span class="res${r.clear ? '' : ' close'}"><i${r.clear ? ` style="background:${colL(r.first)}"` : ''}></i>${r.clear ? W.systems[r.first].name + ' wins' : 'Too close to call'}</span>${far ? (() => { const o = M.verdict(far.T, g.w); return `<span class="oth">${KIND[1 - state.test]} questions: ${o.clear ? `<b>${W.systems[o.first].name} wins</b>` : 'too close to call'}</span>`; })() : ''}</button>`;
     }).join('');
 
     // the ending: the reader's rubric in one line
     $('keep').hidden = false;
-    $('line').textContent = `Your rubric is ${state.w[0]} correct, ${state.w[1]} complete, ${state.w[2]} brief. Under it, over ${state.n} questions of the ${NTH[state.test]} test: ${v.clear ? W.systems[v.first].name + ' wins' : 'no winner'}. ${said[1]} ${$('flip').textContent}`;
+    $('line').textContent = `${state.w[0]} correct, ${state.w[1]} complete, ${state.w[2]} brief. Over ${state.n} ${KIND[state.test]} questions: ${v.clear ? W.systems[v.first].name + ' wins' : 'no winner'}.`;
     $('copied').textContent = '';
     document.querySelectorAll('#sizes button').forEach((bt) => bt.setAttribute('aria-pressed', String(+bt.dataset.n === state.n)));
     document.querySelectorAll('#tests button').forEach((bt) => bt.setAttribute('aria-pressed', String(+bt.dataset.t === state.test)));
@@ -308,87 +306,109 @@
   renderSizes();
   $('sizes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.n = +b.dataset.n; retest(); $('sizes').querySelector(`[data-n="${state.n}"]`).focus({ preventScroll: true }); });
   // The two tests: the same versions, judge and graders; different questions.
+  function setTest(t) { if (t === state.test || !M.TESTS[t]) return; state.test = t; W = M.build(t); state.n = W.n; renderSizes(); retest(); }
   if (M.TESTS[1] && $('tests')) {
     $('tests').hidden = false;
-    $('tests').innerHTML = '<span>Test</span>' + M.TESTS.map((t, i) => `<button type="button" data-t="${i}">${NTH[i]}: ${t.n}${i ? ' open' : ''}<i> questions</i></button>`).join('');
+    $('tests').innerHTML = '<span>Test</span>' + M.TESTS.map((t, i) => `<button type="button" data-t="${i}">${t.n} ${KIND[i]}<i> questions</i></button>`).join('');
     $('tests').addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b || +b.dataset.t === state.test) return;
-      state.test = +b.dataset.t; W = M.build(state.test); state.n = W.n; renderSizes(); retest();
-      $('tests').querySelector(`[data-t="${state.test}"]`).focus({ preventScroll: true });
+      const b = e.target.closest('button'); if (!b) return;
+      setTest(+b.dataset.t); $('tests').querySelector(`[data-t="${state.test}"]`).focus({ preventScroll: true });
     });
   }
   let lastW = 0;
   new ResizeObserver(() => { if (cv.clientWidth + tv.clientWidth !== lastW) { lastW = cv.clientWidth + tv.clientWidth; if (size()) { paintField(); rowY = null; draw(); } } }).observe($('lab'));
   $('copy').addEventListener('click', () => {
-    const done = picks.filter((x) => x != null).length === Q.QUIZ.length;
-    const url = location.origin + location.pathname + `?w=${state.w.join('-')}&n=${state.n}` + (state.test ? '&t=2' : '') + (done ? '&picks=' + picks.map((k) => LETTER[k]).join('') : '');
+    const url = location.origin + location.pathname + `?w=${state.w.join('-')}&n=${state.n}` + (state.test ? '&t=2' : '');
     const say = (t) => { $('copied').textContent = t; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => say('Copied. The link opens this page on your rubric.'), () => say(url)); else say(url);
   });
 
-  // ---------- the five questions, and what the picks say ----------
-  const picks = []; let qi = 0, fit = null;
-  const LETTER = 'ABC';
-  const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  const picksOf = (g, k) => Q.choices(g.w, k);          // the answers a grader's rubric marks highest
-  function renderQuiz() {
-    const el = $('quiz'), qn = Q.QUIZ[qi], picked = picks[qi];
-    const who = qn.answers.map((_, k) => M.GRADERS.filter((g) => picksOf(g, qi).includes(k)).map((g) => g.name));
-    const told = (a, k) => `<span class="after"><span>Written by ${tag(a.v)}.</span><span class="off"><b>The judge:</b> ${judged(W1.rows[a.v][qn.index])}</span>`
-      + `<span>${who[k].length ? `The pick of <b>${list(who[k])}</b>` : 'None of the five graders would pick this'}</span></span>`;
-    el.innerHTML = `<p class="step"><span class="pips">${Q.QUIZ.map((_, k) => `<i class="${picks[k] != null ? 'done' : ''}"></i>`).join('')}</span>Question ${qi + 1} of ${Q.QUIZ.length}</p>
-      <div class="q"><h2 class="ask">${esc(qn.ask)}</h2>
-      <p class="page"><b>The help page says</b>${esc(qn.page)}</p></div>
-      <div class="opts">${qn.answers.map((a, k) => `<button type="button" class="opt${picked === k ? ' mine' : ''}" data-k="${k}"${picked != null ? ' disabled' : ''}><span class="letter">${LETTER[k]}${picked === k ? ' · your pick' : ''}</span><span>${esc(a.text)}</span>${picked != null ? told(a, k) : ''}</button>`).join('')}</div>
-      <p class="next">${picked == null ? 'Pick one. All three are answers the system gave to this question, word for word.' : `<button type="button" class="btn" id="next">${qi + 1 < Q.QUIZ.length ? 'Next question' : 'See your rubric'}</button><span>${who[picked].length ? `You marked this one like ${who[picked].length === 1 ? 'the ' + who[picked][0] : who[picked].length + ' of the five graders'}.` : 'You marked this one like none of the five.'}</span>`}</p>`;
-    if (picked != null) $('next').focus({ preventScroll: true });
-  }
-  $('quiz').addEventListener('click', (e) => {
-    const o = e.target.closest('.opt');
-    if (o && picks[qi] == null) { picks[qi] = +o.dataset.k; renderQuiz(); return; }
-    if (e.target.id === 'next') {
-      if (qi + 1 < Q.QUIZ.length) { qi++; renderQuiz(); $('quiz').scrollIntoView({ block: 'nearest' }); }
-      else finish();
-    }
+  // ---------- who wins under each grader: a result picked is shown on the bench ----------
+  document.querySelector('.verdicts').addEventListener('click', (e) => {
+    const b = e.target.closest('.cell'); if (!b) return;
+    setTest(+b.dataset.t); setW(M.GRADERS[+b.dataset.g].w.map((x) => Math.round(x * 100)));
+    $('lab').scrollIntoView({ block: 'start' });
   });
-  function finish() {
-    fit = Q.infer(picks, 100);
-    const a = Math.round(fit.mean[0] * 100), b = Math.round(fit.mean[1] * 100);
-    $('fitkey').hidden = false; $('you').hidden = false;
-    state.w = [-1, -1, -1]; setW([a, b, 100 - a - b]); renderYou();
-    $('you').scrollIntoView({ block: 'start' });
-  }
-  // What the picks say: about what rubric, which grader it resembles, and what each test then says.
-  // It reads both tests over all of their questions, whatever is on the bench.
-  function renderYou() {
-    if (!fit) return;
-    const pc = (x) => Math.round(100 * x) + '%';
-    const said = FULL.map((F) => { const win = W.systems.map(() => 0); let close = 0; F.cells.forEach((c, k) => { if (c.clear) win[c.first] += fit.p[k]; else close += fit.p[k]; }); const top = win.indexOf(Math.max(...win)); return { win, close, top, wins: win[top] > 0.5 }; });
-    const five = (x) => 5 * Math.round(x * 20), about = [five(fit.mean[0]), five(fit.mean[1])]; about.push(100 - about[0] - about[1]);
-    const same = M.GRADERS.map((g) => Q.QUIZ.filter((_, k) => picksOf(g, k).includes(picks[k])).length), twin = same.indexOf(Math.max(...same));
-    const wrote = W.systems.map((_, v) => Q.QUIZ.filter((qn, k) => qn.answers[picks[k]].v === v).length);          // whose answers the reader picked
-    const none = (x) => `<b>no winner</b>: under ${pc(x.close)} of the rubrics that fit your picks, the gap between the best two versions is too small to call`;
-    const a = said[0], b = said[1];
-    const one = a.wins
-      ? `Marked your way, that test has a winner: ${tag(a.top)}, the version that ${W.systems[a.top].line}. It wins under ${pc(a.win[a.top])} of the rubrics that fit your picks.`
-      : `Marked your way, that test has ${none(a)}. Nothing went wrong with the test. Your picks point to rubrics where the best two cannot be told apart.`;
-    let twoText = '';
-    if (b) {
-      // a grader the second test answers differently for
-      const read = M.GRADERS.map((g) => ({ g, v: M.verdict(FULL[1].T, g.w) }));
-      const other = read.filter((r) => r.v.clear && !(b.wins && r.v.first === b.top)).sort((x, y) => y.v.gap - x.v.gap)[0];
-      twoText = `<p>Then all three answered ${FULL[1].W.n} open questions, where the customer names a topic or a situation and not a fact. Marked your way, that test has `
-        + (b.wins ? `${a.wins && a.top === b.top ? 'the same winner' : a.wins ? 'a different winner' : 'a winner'}: ${tag(b.top)}, under ${pc(b.win[b.top])} of the rubrics that fit your picks.` : `${none(b)}.`)
-        + (other ? ` Hand those answers to the <b>${other.g.name}</b> and ${tag(other.v.first)} wins.` : '') + '</p>';
-    }
-    $('you').innerHTML = `<h2>You marked with a rubric. It looks about like this.</h2>
-      <div class="about">${M.QUALITIES.map((n, i) => `<div>${about[i]}<small>${n}, of 100</small></div>`).join('')}</div>
-      <div class="says"><p>Five picks cannot pin a rubric down, so this is an area, not a point. Of the five graders you were closest to the <b>${M.GRADERS[twin].name}</b>: the same pick on ${same[twin]} of ${Q.QUIZ.length}. The answers you chose between came from three versions of the system: you picked ${list(W.systems.map((sys, v) => wrote[v] ? `${tag(v)} ${wrote[v] === 1 ? 'once' : wrote[v] === 2 ? 'twice' : wrote[v] + ' times'}` : '').filter(Boolean))}. All three answered the same ${FULL[0].W.n} questions, and a judge scored every answer. ${one}</p>${twoText}</div>
-      <p class="go"><button type="button" class="btn" id="tolab">See the tests</button></p>`;
-  }
-  $('you').addEventListener('click', (e) => { if (e.target.id === 'tolab') $('lab').scrollIntoView({ block: 'start' }); });
-  if (q.get('picks')) { q.get('picks').split('').forEach((ch, k) => { const v = LETTER.indexOf(ch.toUpperCase()); if (v >= 0 && k < Q.QUIZ.length) picks[k] = v; }); qi = Math.min(Q.QUIZ.length - 1, picks.length); }
 
-  renderQuiz(); unpeek(); size(); retest();
-  if (picks.filter((x) => x != null).length === Q.QUIZ.length) { fit = Q.infer(picks, 100); const a = Math.round(fit.mean[0] * 100), b = Math.round(fit.mean[1] * 100); if (!q.get('w')) { state.w = [a, b, 100 - a - b]; wNow = wf(); } $('fitkey').hidden = false; $('you').hidden = false; render(); renderYou(); draw(); }
+  // ---------- one question at a time: two walls of squares, and one question read ----------
+  // A square is a question. Its color is the answer all five graders' rubrics mark highest; it is split
+  // where two or three answers are each the pick of all five, and white where no answer is.
+  // A wall lists its questions by that reading, so the squares of one color sit together.
+  const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const READ = M.TESTS.map((t) => M.readings(t));
+  const SHOW = ['short', 'mid', 'long'].map((id) => W.systems.findIndex((s) => s.id === id));
+  const rank = (r) => (r.kind === 'one' ? SHOW.indexOf(r.versions[0]) : r.kind === 'level' ? 3 : 4);
+  const WALL = READ.map((R) => R.all.map((_, i) => i).sort((a, b) => rank(R.all[a]) - rank(R.all[b]) || a - b));
+  // The question each wall opens on, by rule: the first, in the order asked, on which all five pick one
+  // answer; and for the open questions the first on which no answer is the pick of all five.
+  const OPENS = [M.first(M.TESTS[0], 'one'), M.TESTS[1] ? M.first(M.TESTS[1], 'differ') : -1];
+  const sel = { t: 0, i: OPENS[0] }; let full = false;
+  // ?q=d12 or ?q=o5 opens on a question by its place in the order asked: d for direct, o for open.
+  { const m = /^([do])(\d+)$/.exec(q.get('q') || ''), t = m && m[1] === 'o' ? 1 : 0; if (m && M.TESTS[t] && +m[2] >= 1 && +m[2] <= M.TESTS[t].n) { sel.t = t; sel.i = +m[2] - 1; } }
+  const paint = (r) => (r.kind === 'differ' ? INK : r.versions.length === 1 ? col(r.versions[0])
+    : `linear-gradient(135deg, ${r.versions.map((v, k, a) => `${col(v)} ${100 * k / a.length}% ${100 * (k + 1) / a.length}%`).join(', ')})`);
+  const told = (r) => (r.kind === 'one' ? `All five graders pick ${W.systems[r.versions[0]].name}.` : r.kind === 'level' ? `All five mark ${list(r.versions.map((v) => W.systems[v].name))} level.` : 'No answer is the pick of all five graders.');
+  function renderWalls() {
+    $('walls').innerHTML = M.TESTS.map((t, ti) => {
+      const R = READ[ti];
+      return `<div class="wall"><h3>${t.n} ${KIND[ti]} questions</h3>
+        <div class="tiles" role="group" data-t="${ti}" aria-label="The ${t.n} ${KIND[ti]} questions, one square each. The arrow keys move between them.">${WALL[ti].map((i) => `<button type="button" class="t" data-i="${i}" tabindex="-1" style="background:${paint(R.all[i])}" aria-label="${esc(t.questions[i].q)} ${told(R.all[i])}"></button>`).join('')}</div>
+        <p class="cnt">${SHOW.map((v) => `<span><i style="background:${col(v)}"></i>${W.systems[v].name} <b>${R.one[v]}</b></span>`).join('')}<span><i class="lvl"></i>level <b>${R.level}</b></span><span><i class="dif"></i>differ <b>${R.differ}</b></span></p></div>`;
+    }).join('') + '<p class="cnt wkey"><span><i class="three"></i>all five graders pick that version&rsquo;s answer</span><span><i class="lvl"></i>level: all five mark the same answers level</span><span><i class="dif"></i>differ: no answer is the pick of all five</span></p>';
+  }
+  function select(t, i, focus) {
+    sel.t = t; sel.i = i;
+    document.querySelectorAll('#walls .tiles').forEach((w) => {
+      let on = null;
+      w.querySelectorAll('.t').forEach((b) => { const mine = +w.dataset.t === t && +b.dataset.i === i; b.setAttribute('aria-pressed', String(mine)); b.tabIndex = -1; if (mine) on = b; });
+      (on || w.firstElementChild).tabIndex = 0;        // one tab stop to a wall
+      if (on && focus) on.focus({ preventScroll: true });
+    });
+    renderReader();
+  }
+  function renderReader() {
+    const { t, i } = sel, X = M.TESTS[t], R = READ[t], r = R.all[i];
+    const state = r.kind === 'one' ? `All five graders pick ${tag(r.versions[0])}&rsquo;s answer, as on ${R.one[r.versions[0]]} of the ${X.n} ${KIND[t]} questions.`
+      : r.kind === 'level' ? `All five mark ${list(r.versions.map(tag))} level. That happens on ${R.level} of the ${X.n} ${KIND[t]} questions.`
+        : `No answer is the pick of all five graders, as on ${R.differ} of the ${X.n} ${KIND[t]} questions.`;
+    const most = Math.max(...X.rows.map((rows) => rows[i].w));
+    const seg = (v) => [1, 2, 3, 4, 5].map((k) => `<i class="${v >= k ? 'on' : v >= k - 0.5 ? 'half' : ''}"></i>`).join('');
+    const uniq = (a) => [...new Set(a.flat())];
+    const cards = X.systems.map((sys, v) => {
+      const x = X.rows[v][i], a = X.answers[v][i], wrong = uniq(x.wrong), missing = uniq(x.missing);
+      const who = M.GRADERS.map((g, gi) => (r.picks[gi].includes(v) ? `<span class="who${r.picks[gi].length > 1 ? ' tie' : ''}"><i class="dot">${gi + 1}</i>${g.name}${r.picks[gi].length > 1 ? ' <small>level</small>' : ''}</span>` : '')).join('');
+      return `<article class="a" style="--v:${col(v)}">
+        <p class="hd">${tag(v)}<span class="wd"><i style="width:${(100 * x.w / most).toFixed(1)}%"></i></span><small>${x.w} words</small></p>
+        <p class="tx">${esc(x.t)}</p>
+        ${wrong.length || missing.length ? `<p class="nt">${wrong.length ? `<span><b>Wrong:</b> ${esc(wrong.join('; '))}.</span>` : ''}${missing.length ? `<span><b>Left out:</b> ${esc(missing.join('; '))}.</span>` : ''}</p>` : ''}
+        <dl class="mt">${M.QUALITIES.map((n, k) => `<div><dt>${n.toLowerCase()}</dt><dd><span class="m" role="img" aria-label="${+a[k].toFixed(1)} of 5">${seg(a[k])}</span></dd></div>`).join('')}</dl>
+        <p class="pk">${who ? `<small>The pick of</small>${who}` : '<small>No grader&rsquo;s pick</small>'}</p>
+      </article>`;
+    }).join('');
+    $('reader').classList.toggle('full', full);
+    $('reader').innerHTML = `<p class="rk">${KIND[t][0].toUpperCase() + KIND[t].slice(1)} question ${i + 1} of ${X.n}</p>
+      <h3 class="ask">${esc(X.questions[i].q)}</h3>
+      <p class="st">${state}</p>
+      <div class="ans">${cards}</div>
+      <p class="nav">${OPENS[1 - t] >= 0 ? `<button type="button" id="hop" class="go">${t ? 'Now a direct question' : 'Now an open question'}</button>` : ''}<button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" id="more" aria-pressed="${full}">${full ? 'Show less' : 'Read the answers in full'}</button></p>`;
+  }
+  $('walls').addEventListener('click', (e) => { const b = e.target.closest('.t'); if (b) select(+b.parentNode.dataset.t, +b.dataset.i, true); });
+  $('walls').addEventListener('keydown', (e) => {
+    const b = e.target.closest('.t'); if (!b) return;
+    const all = [...b.parentNode.children], k = all.indexOf(b), cols = all.filter((x) => x.offsetTop === all[0].offsetTop).length;
+    const to = { ArrowLeft: k - 1, ArrowRight: k + 1, ArrowUp: k - cols, ArrowDown: k + cols, Home: 0, End: all.length - 1 }[e.key];
+    if (to == null) return;
+    e.preventDefault(); if (to >= 0 && to < all.length) select(+b.parentNode.dataset.t, +all[to].dataset.i, true);
+  });
+  $('reader').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'more') { full = !full; renderReader(); $('more').focus({ preventScroll: true }); return; }
+    if (b.id === 'hop') { select(1 - sel.t, OPENS[1 - sel.t]); $('hop').focus({ preventScroll: true }); return; }
+    // Previous and Next walk the squares in the order the walls show them, the direct wall and then the open one.
+    const flat = WALL.flatMap((w, t) => w.map((i) => [t, i])), at = flat.findIndex(([t, i]) => t === sel.t && i === sel.i), go = +b.dataset.go;
+    const [t, i] = flat[(at + go + flat.length) % flat.length];
+    select(t, i); $('reader').querySelector(`[data-go="${go}"]`).focus({ preventScroll: true });
+  });
+
+  renderWalls(); select(sel.t, sel.i); unpeek(); size(); retest();
 })();

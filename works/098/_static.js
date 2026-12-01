@@ -4,7 +4,7 @@
 // longer true.
 // Running it twice changes nothing.
 const fs = require('fs'), path = require('path');
-const M = require('./model.js'), Q = require('./quiz.js'), D = M.DATA;
+const M = require('./model.js'), D = M.DATA;
 const file = path.join(__dirname, 'index.html');
 const W = M.build(), T = M.summarize(W, M.N), cells = M.field(T, 100), sh = M.shares(cells, 3);
 const pc = (x) => Math.round(100 * x) + '%', f2 = (x) => x.toFixed(2);
@@ -24,9 +24,6 @@ need(rows.every((r) => r.v.clear && r.v.first === SHORT), 'all five graders put 
 need(!cells.some((c) => c.clear && c.first === LONG), 'Long wins nowhere');
 need(midCells.length > 0, 'Middle wins somewhere');
 { const T30 = M.summarize(W, 30); need(M.GRADERS.filter((g) => !M.verdict(T30, g.w).clear).length === 2, 'over the first 30 questions two graders cannot call it'); }
-{ const every = (qi) => { const hit = [0, 0, 0]; let t = 0; for (let i = 0; i <= 50; i++) for (let j = 0; j <= 50 - i; j++) { t++; for (const k of Q.choices([i / 50, j / 50, (50 - i - j) / 50], qi)) hit[k]++; } const top = hit.map((h, k) => (h === t ? k : -1)).filter((k) => k >= 0); return top.length === 1 ? Q.QUIZ[qi].answers[top[0]].v : null; };   // the one answer no rubric marks below another
-  const best = Q.QUIZ.map((_, qi) => every(qi));
-  need(best.filter((v) => v === MID).length === 2 && best.filter((v) => v === SHORT).length === 1 && best.filter((v) => v === null).length === 2, 'of the five opening questions, Middle is best under every rubric on two, Short on one, and two depend on the rubric'); }
 need(D.readings === 2 && D.route === 'sessions', 'two readings, run in sessions');
 // Batch by batch, as the answers were written: under which graders is Short ever not ahead?
 { const B = D.answerBatch, mark = (v, i, w) => w[0] * W.answers[v][i][0] + w[1] * W.answers[v][i][1] + w[2] * W.answers[v][i][2];
@@ -94,10 +91,64 @@ const how = (n, f, w) => (w === 0 ? 'none of the five have' : w === 5 ? 'all fiv
 const cell = (r) => `${r.v.order.map((i) => `${W.systems[i].name} ${f2(r.v.marks[i])}`).join(', ')}<small>${r.v.clear ? W.systems[r.v.first].name + ' wins' : 'Too close to call'}</small>`;
 const others = rows2.filter((r) => !r.v.clear).length;
 
+
+// ---------- one question at a time (a look taken after both tests were run) ----------
+const R1 = M.readings(W), R2 = M.readings(W2);
+const share = (x, n) => Math.round(100 * x / n);
+need(new Set(D.questions.map((x) => x.kind)).size === 5 && ['plain', 'two', 'applied', 'absent', 'premise'].every((k) => D.questions.some((x) => x.kind === k)), 'the first test has the five kinds of question the copy lists');
+need(R1.one[SHORT] * 2 > M.N && R1.one[SHORT] === Math.max(...R1.one), 'on more than half of the direct questions all five graders pick Short\'s answer');
+need(Math.max(...R2.one) * 3 < N2, 'on the open questions no version\'s answer is all five graders\' pick on even a third');
+need(share(R2.differ, N2) > 2 * share(R1.differ, M.N), 'no answer is the pick of all five graders more than twice as often on the open questions');
+// The question each wall opens on, by rule: the first on which all five pick one answer, and the first open one on which no answer is the pick of all five.
+const EX1 = M.first(W, 'one'), EX2 = M.first(W2, 'differ');
+need(EX1 >= 0 && EX2 >= 0, 'each wall has a question to open on');
+// The Reader in a hurry's win over the open questions is thin.
+const hurry2 = by('hurry').v;
+need(hurry2.clear && hurry2.gap < 1.25 * hurry2.margin, 'the Reader in a hurry\'s win in the second test is under a quarter above the least that counts');
+need(N2 < M.N, 'the second test is the smaller one');
+// What the judge noted, version by version, in each test.
+const notedIn = (X, v, what) => X.rows[v].filter((x) => x[what].some((r) => r.length)).length;
+need(notedIn(W2, SHORT, 'missing') / N2 > 2 * notedIn(W, SHORT, 'missing') / M.N && notedIn(W2, LONG, 'wrong') / N2 > 2 * notedIn(W, LONG, 'wrong') / M.N, 'on open questions Short left something out, and Long got something wrong, more than twice as often');
+
+const VC = W.systems.map((s) => 'v-' + s.id);
+const quote = (t) => `&ldquo;${esc(t)}&rdquo;`;
+const gridRow = (t, X, rs, label, ex) => `      <div class="r" role="row">
+        <span class="rl" role="rowheader"><b>${label}</b><small>${quote(X.questions[ex].q)}</small></span>
+${rs.map((r, gi) => `        <span role="cell"><button type="button" class="cell" data-t="${t}" data-g="${gi}"><i class="disc ${VC[r.v.first]}${r.v.clear ? '' : ' close'}"></i><span>${r.v.clear ? W.systems[r.v.first].name + ' wins' : 'Too close'}</span><small>${r.v.clear ? `by ${f2(r.v.gap)}` : `${W.systems[r.v.first].name} ahead`}</small></button></span>`).join('\n')}
+      </div>`;
+const grid = `
+    <div class="vg" role="table" aria-label="Who wins under each grader, on direct questions and on open ones">
+      <div class="r head" role="row">
+        <span class="rl" role="columnheader"><small>Five graders, and how many points in 100 each gives to correct, complete and brief</small></span>
+${M.GRADERS.map((g, gi) => `        <span class="gh" role="columnheader"><i class="dot">${gi + 1}</i><b>${g.name}</b><small class="motto">${g.line}</small><small class="num">${g.w.map((x) => Math.round(x * 100)).join(' · ')}</small></span>`).join('\n')}
+      </div>
+${gridRow(0, W, rows, `${M.N} direct questions`, EX1)}
+${gridRow(1, W2, rows2, `${N2} open questions`, EX2)}
+    </div>
+`;
+// Three small charts: words, something left out, something wrong; direct beside open.
+const bars = (vals, max, label) => W.systems.map((s, v) => `<div class="bar ${VC[v]}"><span>${s.name}</span><i><i style="width:${(100 * vals[v] / max).toFixed(1)}%"></i></i><b>${label(vals[v])}</b></div>`).join('');
+const panel = (title, note, a, b, la, lb) => { const max = Math.max(...a.map((x, i) => x / (la ? 1 : M.N)), ...b.map((x) => x / (lb ? 1 : N2)));
+  return `      <figure class="pn"><figcaption><b>${title}</b>${note}</figcaption><div class="pair"><div><small>direct</small>${bars(a.map((x) => (la ? x : x / M.N)), max, la || ((x) => `${Math.round(x * M.N)} of ${M.N}`))}</div><div><small>open</small>${bars(b.map((x) => (lb ? x : x / N2)), max, lb || ((x) => `${Math.round(x * N2)} of ${N2}`))}</div></div></figure>`; };
+const wordsOf = (X) => X.systems.map((_, v) => Math.round(mean(X.rows[v].map((x) => x.w))));
+const figure = `
+    <div class="fig">
+${panel('Words in an answer', 'on average', wordsOf(W), wordsOf(W2), String, String)}
+${panel('Something left out', 'answers where the judge noted it', W.systems.map((_, v) => notedIn(W, v, 'missing')), W.systems.map((_, v) => notedIn(W2, v, 'missing')))}
+${panel('Something wrong', 'answers where the judge noted it', W.systems.map((_, v) => notedIn(W, v, 'wrong')), W.systems.map((_, v) => notedIn(W2, v, 'wrong')))}
+    </div>
+`;
+const top2 = R2.one.indexOf(Math.max(...R2.one));
+const wallOf = (R, n, kind) => `Of the ${n} ${kind} questions, all five graders pick Short&rsquo;s answer on ${R.one[SHORT]}, Middle&rsquo;s on ${R.one[MID]} and Long&rsquo;s on ${R.one[LONG]}; on ${R.level} they mark the same answers level, and on ${R.differ} no answer is the pick of all five.`;
+
 const out = {
+  grid, figure,
+  thin: `The Reader in a hurry&rsquo;s win on the open questions is thin: ${f2(hurry2.gap)} of a mark, where ${f2(hurry2.margin)} is the least that counts.`,
+  byq: `<span class="jsonly">Each square is one question, colored by the answer the five graders pick. </span>On <b>${R1.one[SHORT]} of the ${M.N}</b> direct questions all five pick Short&rsquo;s. On the open ones no version&rsquo;s answer is the pick on more than <b>${R2.one[top2]} of ${N2}</b>, and on <b>${share(R2.differ, N2)}%</b> no answer is the pick of all five, against ${share(R1.differ, M.N)}%.`,
+  wallsline: `${wallOf(R1, M.N, 'direct')} ${wallOf(R2, N2, 'open')}`,
   n: String(M.N),
   shares: `Of every rubric in the triangle, over the first test&rsquo;s ${M.N} questions: ${W.systems.map((s, i) => `${s.name} wins ${pc(sh.win[i])}`).join(', ')}, and ${pc(sh.close)} name no winner. Over the second test&rsquo;s ${N2}: ${W.systems.map((s, i) => `${s.name} wins ${pc(sh2.win[i])}`).join(', ')}, and ${pc(sh2.close)} name no winner.`,
-  gsum: `Five rubrics a team could defend, each used to mark the same answers. In the first test they put ${firsts.size === 1 ? 'one version' : firsts.size + ' different versions'} ahead, and ${how(M.N, firsts, wins)} a gap wide enough to call a win. In the second they put ${firsts2.size === 1 ? 'one version' : firsts2.size + ' different versions'} ahead, and ${how(N2, firsts2, wins2)} a gap wide enough to call a win.`,
+  gsum: `Five rubrics a team could defend, each used to mark the same answers. On the direct questions they put ${firsts.size === 1 ? 'one version' : firsts.size + ' different versions'} ahead, and ${how(M.N, firsts, wins)} a gap wide enough to call a win. On the open ones they put ${firsts2.size === 1 ? 'one version' : firsts2.size + ' different versions'} ahead, and ${how(N2, firsts2, wins2)} a gap wide enough to call a win.`,
   graders: '\n' + rows.map((r, i) => `          <tr><td><b>${r.g.name}</b><small>${r.g.line}</small></td><td>${r.g.w.map((x) => Math.round(x * 100)).join(' / ')}</td><td>${cell(r)}</td><td>${cell(rows2[i])}</td></tr>`).join('\n') + '\n',
   nopen: String(N2),
   example: `&ldquo;${esc(EXAMPLE)}&rdquo;`,
