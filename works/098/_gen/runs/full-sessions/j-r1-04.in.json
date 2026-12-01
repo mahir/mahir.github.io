@@ -1,0 +1,232 @@
+[
+ {
+  "id": "kky7g",
+  "q": "Do you ship internationally?",
+  "answer": "No. We ship within the United States only, and we do not ship to PO boxes."
+ },
+ {
+  "id": "kao42",
+  "q": "Do you service bikes bought somewhere else?",
+  "answer": "Yes, we service any bicycle, including bikes bought somewhere else. A basic tune-up costs $60 and takes 2 days, and you should book it online. Walk-ins are taken only for flat tires."
+ },
+ {
+  "id": "k0kgf",
+  "q": "How much does shipping cost for a bike?",
+  "answer": "Bike delivery costs $25, and it is free on orders over $800. Accessories ship for $6, and that is free on orders over $75. We ship within the United States only, and not to PO boxes."
+ },
+ {
+  "id": "kzp8l",
+  "q": "Are brake pads and the e-bike battery covered by warranty?",
+  "answer": "No, brake pads are not covered, and batteries are covered for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "klf9u",
+  "q": "I ordered the wrong color. Can I switch it?",
+  "answer": "Yes, you can change an order free of charge until it ships, and after it ships it counts as a return."
+ },
+ {
+  "id": "kb3te",
+  "q": "Is assembly included with delivery, and how hard is it to do myself?",
+  "answer": "No, assembly is not available for delivered bikes. Bikes arrive mostly assembled, and fitting the front wheel, pedals and handlebar takes about 20 minutes with the tools in the box."
+ },
+ {
+  "id": "k93s9",
+  "q": "How will I know my order is ready for pickup?",
+  "answer": "We email you when your order is ready for pickup."
+ },
+ {
+  "id": "kq6r0",
+  "q": "Can I get a price match and still pay in installments?",
+  "answer": "The help page does not say whether a price match can be combined with installments. Installments apply to orders over $500, with 4 monthly payments and no interest. Please check with us before you buy."
+ },
+ {
+  "id": "ktigx",
+  "q": "Since you price match used bikes, can you match this listing?",
+  "answer": "No, we do not match used bikes or auction sites, so this listing cannot be matched."
+ },
+ {
+  "id": "kqcxp",
+  "q": "Do you sell kids' bikes?",
+  "answer": "The help page does not say whether we sell kids' bikes. Every bike page has a size chart by rider height. Please email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "ku8nj",
+  "q": "Are tires covered by the warranty?",
+  "answer": "No, tires wear out and are not covered by the warranty."
+ },
+ {
+  "id": "k5u6o",
+  "q": "How long does a refund take?",
+  "answer": "Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "ke6ho",
+  "q": "Do you ship to Canada?",
+  "answer": "No, we do not ship to Canada. We ship within the United States only, and not to PO boxes. Someone must sign for a bike when it arrives. If you are outside the US, you could not have a bike shipped to you from us."
+ },
+ {
+  "id": "kidh4",
+  "q": "Can I leave my bike with you for winter storage?",
+  "answer": "The help page does not mention winter storage. We service any bicycle: a basic tune-up costs $60 and takes 2 days, and you must book it online. We take walk-ins only for flat tires. For storage questions, please email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "k5l4k",
+  "q": "I have only ridden my new bike on an indoor trainer. Can I return it?",
+  "answer": "Possibly. Returns must be made within 30 days of delivery, and the bike must not have been ridden outdoors. The help page only excludes outdoor riding, so riding on an indoor trainer does not by itself stop a return. If you return it, return shipping costs $40 unless the bike has a fault, in which case we pay. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "klaxq",
+  "q": "What amounts do gift cards come in?",
+  "answer": "Gift cards come in amounts from $25 to $500."
+ },
+ {
+  "id": "khyy6",
+  "q": "How much does it cost to return a lock?",
+  "answer": "Return shipping for accessories, which includes locks, costs $8. A lock can be returned within 30 days if it is unused and in its packaging. Items marked Final Sale cannot be returned."
+ },
+ {
+  "id": "k6cgs",
+  "q": "Since returns are free, how do I send my bike back?",
+  "answer": "Returns are not free. Return shipping is free only if the bike has a fault, and otherwise it costs $40. The help page does not say how to send the bike back, so email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kjxff",
+  "q": "Since you price match used bikes, can you match this listing?",
+  "answer": "No, we do not match used bikes or auction sites."
+ },
+ {
+  "id": "k1gmx",
+  "q": "How do I change my delivery address?",
+  "answer": "Email us at help@ternstreet.example to change a delivery address, and do it before the order ships. We reply within 1 business day. Changing or cancelling an order is free until it ships, but after it ships the order counts as a return."
+ },
+ {
+  "id": "kmroh",
+  "q": "I know the shop is open on Mondays. Can I come in at 11?",
+  "answer": "The shop is not open on Mondays. It is open Tuesday to Saturday, 10 to 6, so you can come in at 11 on any of those days."
+ },
+ {
+  "id": "kyc9g",
+  "q": "I would like to trade in my old bike and buy a new one online. How does that work?",
+  "answer": "Trade-ins are done at the shop only. Bring your used bike to the shop for a quote, which takes about 15 minutes and is good for 7 days. We do not take trade-ins by mail, or bikes with cracked frames. Trade-in value is paid as store credit only, not cash. The help page does not say how a trade-in can be combined with an online purchase, so please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kiikl",
+  "q": "Do you take trade-ins?",
+  "answer": "Yes, bring a used bike to the shop for a trade-in quote, though we do not take trade-ins by mail or bikes with cracked frames."
+ },
+ {
+  "id": "knec0",
+  "q": "Do you ship to PO boxes or to other countries?",
+  "answer": "We do not ship to PO boxes. We also do not ship to other countries. We ship within the United States only."
+ },
+ {
+  "id": "kznu2",
+  "q": "I bought a bike from you 10 days ago and now see it $50 cheaper at another shop. Can I get the difference?",
+  "answer": "Possibly. If the other US shop has the same bike and model year in stock, and you ask within 14 days after buying, we will match the lower price."
+ },
+ {
+  "id": "k5ddj",
+  "q": "Do you ship to Canada?",
+  "answer": "No. We ship within the United States only."
+ },
+ {
+  "id": "k2yox",
+  "q": "Since installments are available on any order, can I split a $200 purchase?",
+  "answer": "No. Installments are only available on orders over $500, so a $200 purchase cannot be paid in installments."
+ },
+ {
+  "id": "kk25c",
+  "q": "Can I leave my bike with you for winter storage?",
+  "answer": "The help page does not cover winter storage. Email help@ternstreet.example or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "k5gs1",
+  "q": "Do you have a loyalty program?",
+  "answer": "The help page does not mention a loyalty program. Email help@ternstreet.example and we reply within 1 business day."
+ },
+ {
+  "id": "k8zyj",
+  "q": "Which courier do you ship with?",
+  "answer": "The help page does not name our courier. Please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kt2gg",
+  "q": "Does the assembly service include a tune?",
+  "answer": "Yes, the $45 assembly before pickup includes a full assembly and tune."
+ },
+ {
+  "id": "kphbc",
+  "q": "Who pays for shipping if I return a bike?",
+  "answer": "It depends on the reason for the return. If the bike has a fault, we pay the return shipping. If it does not have a fault, return shipping costs $40, paid by you. The bike must not have been ridden outdoors, and the return must be within 30 days of delivery."
+ },
+ {
+  "id": "kmk8v",
+  "q": "Your site says delivery is free on all bikes. Why was I charged $25?",
+  "answer": "Delivery is free only on orders over $800, and bike delivery otherwise costs $25. Your order was below that threshold, so the $25 charge applies. Email help@ternstreet.example if you think it was charged in error."
+ },
+ {
+  "id": "klro7",
+  "q": "Where is the shop?",
+  "answer": "The shop is at 18 Tern Street."
+ },
+ {
+  "id": "kv5nc",
+  "q": "I got the email that my order was ready 3 weeks ago. Is it still at the shop?",
+  "answer": "We hold orders for only 14 days, so it may no longer be held. Email help@ternstreet.example to check."
+ },
+ {
+  "id": "kxxlc",
+  "q": "Can I spend my trade-in credit online?",
+  "answer": "The help page does not say where store credit can be spent online. Trade-in value is paid as store credit only."
+ },
+ {
+  "id": "kr507",
+  "q": "My bike arrived with a bent wheel. Do I have to pay to send it back?",
+  "answer": "No, if the bike has a fault we pay return shipping. Returns must be made within 30 days of delivery, and the bike must not have been ridden outdoors."
+ },
+ {
+  "id": "kchig",
+  "q": "What payment methods do you accept?",
+  "answer": "We take Visa, Mastercard, American Express and PayPal."
+ },
+ {
+  "id": "kmj2o",
+  "q": "Since you ship worldwide, how long does delivery to Germany take?",
+  "answer": "We do not ship worldwide. We ship within the United States only, and not to PO boxes, so we cannot deliver to Germany. Someone must also sign for a bike when it arrives."
+ },
+ {
+  "id": "khtvn",
+  "q": "Do you offer bike fitting sessions?",
+  "answer": "The help page does not mention bike fitting sessions, but every bike page has a size chart by rider height."
+ },
+ {
+  "id": "kimlb",
+  "q": "When will my bike get here if I order today?",
+  "answer": "A bike ships within 2 business days of your order, and delivery then takes 3 to 5 business days. So a bike ordered today normally arrives within 5 to 7 business days, counting business days. Electric bikes ship by ground only and take 5 to 8 business days to deliver. You can also order for pickup at the shop, which is ready within 2 business days. Your card is charged when the order ships."
+ },
+ {
+  "id": "kdtjw",
+  "q": "Since the parts warranty is 2 years, is my 18-month-old shifter covered?",
+  "answer": "No, parts are covered for 1 year, not 2, so an 18-month-old shifter is past the parts warranty. Frames are covered for 5 years, and the warranty is for the first owner only."
+ },
+ {
+  "id": "kiq9n",
+  "q": "Do you send gift cards in the mail?",
+  "answer": "No, we do not mail gift cards. They are sent by email, in amounts from $25 to $500. They do not expire, cannot be exchanged for cash, and lost cards cannot be replaced. They can be used online and at the shop."
+ },
+ {
+  "id": "knjkk",
+  "q": "What tools do I need to assemble the bike, and can you do it for me instead?",
+  "answer": "The tools are in the box, and fitting the front wheel, pedals and handlebar takes about 20 minutes. We cannot assemble a delivered bike for you, but we can fully assemble and tune a bike before pickup at the shop for $45."
+ },
+ {
+  "id": "klvfj",
+  "q": "I lost my gift card. Can you replace it?",
+  "answer": "No, lost gift cards cannot be replaced."
+ },
+ {
+  "id": "kdhfm",
+  "q": "My order shipped this morning and I have changed my mind. What are my options?",
+  "answer": "Once an order ships, you can no longer cancel or change it. After it ships, your options are to return it as a return. The bike must not have been ridden outdoors, and the return must be within 30 days of delivery. If the bike has no fault, return shipping costs $40, and the refund reaches your card in 5 to 7 business days. If the bike has a fault, we pay the return shipping. Custom-built wheels cannot be canceled once the build has started."
+ }
+]

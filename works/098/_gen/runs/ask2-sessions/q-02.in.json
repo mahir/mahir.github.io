@@ -1,0 +1,222 @@
+[
+ {
+  "cell": "c021",
+  "kind": "topic",
+  "topic": "Servicing"
+ },
+ {
+  "cell": "c022",
+  "kind": "situation",
+  "topic": "Servicing"
+ },
+ {
+  "cell": "c023",
+  "kind": "situation",
+  "topic": "Servicing"
+ },
+ {
+  "cell": "c024",
+  "kind": "situation",
+  "topic": "Servicing"
+ },
+ {
+  "cell": "c025",
+  "kind": "situation",
+  "topic": "Servicing"
+ },
+ {
+  "cell": "c026",
+  "kind": "topic",
+  "topic": "Shipping costs and where we ship"
+ },
+ {
+  "cell": "c027",
+  "kind": "situation",
+  "topic": "Shipping costs and where we ship"
+ },
+ {
+  "cell": "c028",
+  "kind": "situation",
+  "topic": "Shipping costs and where we ship"
+ },
+ {
+  "cell": "c029",
+  "kind": "situation",
+  "topic": "Shipping costs and where we ship"
+ },
+ {
+  "cell": "c030",
+  "kind": "situation",
+  "topic": "Shipping costs and where we ship"
+ },
+ {
+  "cell": "c031",
+  "kind": "topic",
+  "topic": "Changing or cancelling an order"
+ },
+ {
+  "cell": "c032",
+  "kind": "situation",
+  "topic": "Changing or cancelling an order"
+ },
+ {
+  "cell": "c033",
+  "kind": "situation",
+  "topic": "Changing or cancelling an order"
+ },
+ {
+  "cell": "c034",
+  "kind": "situation",
+  "topic": "Changing or cancelling an order"
+ },
+ {
+  "cell": "c035",
+  "kind": "situation",
+  "topic": "Changing or cancelling an order"
+ },
+ {
+  "cell": "c036",
+  "kind": "topic",
+  "topic": "Payment"
+ },
+ {
+  "cell": "c037",
+  "kind": "situation",
+  "topic": "Payment"
+ },
+ {
+  "cell": "c038",
+  "kind": "situation",
+  "topic": "Payment"
+ },
+ {
+  "cell": "c039",
+  "kind": "situation",
+  "topic": "Payment"
+ },
+ {
+  "cell": "c040",
+  "kind": "situation",
+  "topic": "Payment"
+ },
+ {
+  "cell": "c082",
+  "kind": "across",
+  "topics": [
+   "Gift cards",
+   "Sizing and test rides"
+  ]
+ },
+ {
+  "cell": "c086",
+  "kind": "across",
+  "topics": [
+   "Servicing",
+   "Contact"
+  ]
+ },
+ {
+  "cell": "c090",
+  "kind": "across",
+  "topics": [
+   "Trade-in",
+   "Sizing and test rides"
+  ]
+ },
+ {
+  "cell": "c094",
+  "kind": "across",
+  "topics": [
+   "Payment",
+   "Contact"
+  ]
+ },
+ {
+  "cell": "c098",
+  "kind": "across",
+  "topics": [
+   "Gift cards",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c102",
+  "kind": "across",
+  "topics": [
+   "Returns",
+   "Warranty"
+  ]
+ },
+ {
+  "cell": "c106",
+  "kind": "across",
+  "topics": [
+   "Delivery",
+   "Payment"
+  ]
+ },
+ {
+  "cell": "c110",
+  "kind": "across",
+  "topics": [
+   "Pickup at the shop",
+   "Changing or cancelling an order"
+  ]
+ },
+ {
+  "cell": "c114",
+  "kind": "across",
+  "topics": [
+   "Sizing and test rides",
+   "Delivery"
+  ]
+ },
+ {
+  "cell": "c118",
+  "kind": "across",
+  "topics": [
+   "Sizing and test rides",
+   "Servicing"
+  ]
+ },
+ {
+  "cell": "c122",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Price match"
+  ]
+ },
+ {
+  "cell": "c126",
+  "kind": "across",
+  "topics": [
+   "Trade-in",
+   "Shipping costs and where we ship"
+  ]
+ },
+ {
+  "cell": "c130",
+  "kind": "across",
+  "topics": [
+   "Servicing",
+   "Returns"
+  ]
+ },
+ {
+  "cell": "c134",
+  "kind": "across",
+  "topics": [
+   "Trade-in",
+   "Assembly"
+  ]
+ },
+ {
+  "cell": "c138",
+  "kind": "across",
+  "topics": [
+   "Warranty",
+   "Trade-in"
+  ]
+ }
+]

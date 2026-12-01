@@ -1,0 +1,232 @@
+[
+ {
+  "id": "kofc2",
+  "q": "I bought a helmet from you last week and now I see the same one cheaper at another shop. What can I do about that?",
+  "answer": "The help page does not cover price matching for helmets. Our price match applies only to the same bike, same model year, in stock at a US shop, and you must ask before you buy or within 14 days after. Because your helmet purchase was last week, you are within the 14-day window for the bike rule, but that rule does not apply to helmets. Your option is to return the helmet if it is unworn. You have 30 days from delivery to return it, and return shipping for accessories costs $8. Email help@ternstreet.example, which replies within 1 business day, if you want to ask whether an exception applies."
+ },
+ {
+  "id": "khav3",
+  "q": "I sent you a message on Instagram about returning a lock I bought and never heard back. What should I do?",
+  "answer": "We do not answer questions on social media, so please email help@ternstreet.example, which gets a reply within 1 business day. Accessories can be returned within 30 days if unused and in their packaging, with return shipping for accessories at $8. Include your order details in the email."
+ },
+ {
+  "id": "ka0m9",
+  "q": "I want to send a lock and a helmet to my brother in Canada as a gift, and he may need to send the helmet back if it doesn't fit. Will that work?",
+  "answer": "We ship within the United States only, so we cannot send a lock or a helmet to Canada."
+ },
+ {
+  "id": "kt00r",
+  "q": "I ordered a lock, opened the package, and realized it's too short to go around my bike rack. Is there anything I can do?",
+  "answer": "Accessories can be returned within 30 days of delivery if they are unused and still in their packaging. Your lock is an accessory, so it may qualify, but since you have opened the package, check that the lock is unused and that the packaging is still in good condition. Return shipping for accessories costs $8, and the refund reaches your card in 5 to 7 business days after the return is processed. Sale items marked Final Sale cannot be returned, so check the order if the lock was on sale. If you are unsure whether the lock qualifies, email help@ternstreet.example, which we answer within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "k3u9e",
+  "q": "I ordered a bike to be delivered to my house, but now I'm thinking I'd rather have you put it together for me. What are my options?",
+  "answer": "Assembly is not available for delivered bikes, so you cannot have it assembled after delivery. You can change or cancel the order free until it ships, or pick it up at the shop, where full assembly costs $45."
+ },
+ {
+  "id": "koalc",
+  "q": "I live in Honolulu and I'd like to order one of your electric bikes. How would that work?",
+  "answer": "We cannot ship an electric bike to Honolulu or to anywhere in Hawaii. Electric bikes ship by ground only, and we cannot ship them to Alaska or Hawaii. Your other option is to pick the bike up at the Tern Street shop at 18 Tern Street, which is free. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID to collect it. The help page does not say how far the shop is from Honolulu, so ask at help@ternstreet.example before you plan the trip."
+ },
+ {
+  "id": "kjxvl",
+  "q": "I have a charity ride coming up this weekend and my bike hasn't been looked at in a couple of years. What would getting it ready with you involve?",
+  "answer": "A basic tune-up costs $60 and takes 2 days. We service any bicycle, so your bike can be serviced here even if it is not one we sold. You need to book the tune-up online, because we take walk-ins only for flat tires. Because the service takes 2 days, book it early enough that the bike will be back before the weekend. We cannot promise an earlier date than the schedule allows. Our shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6. If you have questions about what the tune-up covers, email help@ternstreet.example, which we answer within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "ksr2h",
+  "q": "I'm thinking about ordering a bike online, but I'm nervous about buying one I haven't seen in person. How do returns work with you?",
+  "answer": "Returns are accepted within 30 days of delivery if the bike has not been ridden outdoors. We pay return shipping if the bike has a fault; otherwise it costs $40."
+ },
+ {
+  "id": "kwza3",
+  "q": "I placed an order earlier this week and I still don't see anything on my card statement. Is something wrong?",
+  "answer": "Your card is charged when the order ships, so a charge may not show until then. Orders ship within 2 business days, so the charge should appear soon after."
+ },
+ {
+  "id": "krhu3",
+  "q": "I live in Anchorage and I'm ready to buy an electric bike, but another shop has the same one listed for less than you do. What are my options with you?",
+  "answer": "We cannot ship electric bikes to Alaska, so you would need to pick it up at the shop. We also match a lower price from another US shop on the same bike and model year if it is in stock there, as long as you ask before buying or within 14 days after."
+ },
+ {
+  "id": "kqybz",
+  "q": "I already swapped my bike once for a smaller size, and the new one still doesn't feel right. What are my options now?",
+  "answer": "Returns are accepted within 30 days of delivery, and the bike must not have been ridden outdoors. The exchange rule is that if the size is wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order. If you have already used a size exchange on this order, the free exchange shipping has been used, and the page does not say whether another exchange would be free. If the bike has a fault, we pay the return shipping; otherwise, return shipping costs $40. Refunds reach your card in 5 to 7 business days. Every bike page has a size chart by rider height, and you can book a free test ride at our shop at 18 Tern Street. Email help@ternstreet.example, which we answer within 1 business day, or call 555-0142 during shop hours to talk through the options."
+ },
+ {
+  "id": "kil9w",
+  "q": "I just got an email saying my bike is on its way, but I've decided I don't want it anymore. What happens now?",
+  "answer": "You can cancel free of charge only until the order ships, and once it ships it counts as a return. A bike returned within 30 days and not ridden outdoors costs $40 to return, unless it has a fault."
+ },
+ {
+  "id": "kpswa",
+  "q": "I sent you a message on Instagram about returning a lock I bought and never heard back. What should I do?",
+  "answer": "We do not answer questions on social media, so the Instagram message will not get a reply. Email help@ternstreet.example instead, and we reply within 1 business day, or phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6. For returns, accessories can be returned within 30 days of delivery if they are unused and in their packaging. Return shipping for accessories costs $8. Items marked Final Sale cannot be returned. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "k965u",
+  "q": "I work during the day, so I'd like my brother to pick up my order for me. How would that work?",
+  "answer": "The help page does not say whether someone else can collect an order, so email help@ternstreet.example before your brother goes to the shop. Orders are ready within 2 business days, and you get an email when yours is. Bring photo ID when collecting."
+ },
+ {
+  "id": "k74gx",
+  "q": "I'm having a new bike delivered from you and I'd like to trade in my old one as part of the deal. How would that work?",
+  "answer": "Trade-ins must be brought to the shop, because we do not take them by mail. You can get a quote there, which takes about 15 minutes and is good for 7 days, and the value is paid as store credit only. The page does not say whether that credit can be used toward a delivered order, so ask us before you agree to anything."
+ },
+ {
+  "id": "khx42",
+  "q": "You looked over my old bike and gave me a trade-in number a couple of weeks ago, and I'm finally ready to go ahead. What do I do now?",
+  "answer": "Trade-in quotes are good for 7 days. Since your quote is about two weeks old, it has expired, so you will need a new quote before you bring the bike in. Bring the used bike to our shop at 18 Tern Street, where a quote takes about 15 minutes. The trade-in value is paid as store credit only. We do not take trade-ins by mail, or bikes with cracked frames. Our shop is open Tuesday to Saturday, 10 to 6. You can also call 555-0142 during shop hours or email help@ternstreet.example, which we answer within 1 business day, to arrange a new quote."
+ },
+ {
+  "id": "kd4c2",
+  "q": "I'm right between two sizes on the bike I want, and I plan to come get it at the shop rather than have it shipped. What's the best way to handle that?",
+  "answer": "Test rides at the shop are free, so you can try both sizes if you bring photo ID and a credit card. If the size turns out wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order."
+ },
+ {
+  "id": "kmuz1",
+  "q": "I work all day and nobody is home when packages come. What happens when my bike shows up?",
+  "answer": "Someone must sign for the bike when it arrives, so if nobody is home, the delivery cannot be completed. You can change the delivery address by emailing help@ternstreet.example before the order ships. Alternatively, you can pick up the bike at the shop, which is free, by bringing photo ID."
+ },
+ {
+  "id": "kkpv9",
+  "q": "I picked up a set of lights on clearance and it turns out they don't fit my handlebar. What are my options?",
+  "answer": "Accessories can be returned within 30 days if unused and in their packaging, and return shipping costs $8. Items marked Final Sale cannot be returned, so check the label."
+ },
+ {
+  "id": "k6sgf",
+  "q": "I want to send a lock and a helmet to my brother in Canada as a gift, and he may need to send the helmet back if it doesn't fit. Will that work?",
+  "answer": "We ship within the United States only, so we cannot ship a lock or a helmet to Canada. Your brother could use a gift card instead. Gift cards are sent by email, in amounts from $25 to $500, and they do not expire. They can be used online and at the shop. The help page does not say whether a gift card can be used for an order that ships to a Canadian address, and we do not ship there. Email help@ternstreet.example, which replies within 1 business day, to ask about this before you buy. Gift cards cannot be exchanged for cash."
+ },
+ {
+  "id": "ke045",
+  "q": "I ordered two sizes of gloves to see which fit, and now I want to send the other pair back unopened. How does that work?",
+  "answer": "Accessories can be returned within 30 days if unused and in their packaging, so the unopened pair can be sent back. Return shipping for accessories costs $8."
+ },
+ {
+  "id": "knp65",
+  "q": "I'm buying a bike plus a helmet and a lock in one order and paying for it over time. If the helmet doesn't fit and I send it back, what happens?",
+  "answer": "Installments are available only for orders over $500. If your order is over $500, you can pay in 4 monthly installments with no interest, and your card is charged when the order ships. If you send the helmet back, it must be unworn and returned within 30 days of delivery. The return shipping for accessories costs $8, and refunds reach your card in 5 to 7 business days. Exchanges are only for bikes, not helmets. The help page does not say how a refund works on an installment order, so ask at help@ternstreet.example, which replies within 1 business day."
+ },
+ {
+  "id": "k0uqv",
+  "q": "I got one of your gift cards for my birthday and I want to put it toward an electric bike. Anything I should know before I order?",
+  "answer": "Gift cards can be used online and at the shop, but they cannot be exchanged for cash, so the gift card balance can go toward the bike. Electric bikes ship by ground only, so delivery takes 5 to 8 business days, and we cannot ship them to Alaska or Hawaii. Your card is charged when the order ships."
+ },
+ {
+  "id": "kpo5l",
+  "q": "Every time I try to check out, my payment fails and I can't tell why. What should I do?",
+  "answer": "Our help page does not cover payment failures. Email help@ternstreet.example, and we reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "k4i2v",
+  "q": "I ordered a custom wheelset from you a few days ago and I've changed my mind about it. What are my options?",
+  "answer": "You can change or cancel an order free of charge until it ships, but custom-built wheels cannot be cancelled once the build has started. Since your order was placed only a few days ago, email help@ternstreet.example right away to find out whether the build has begun. After it ships, cancelling counts as a return."
+ },
+ {
+  "id": "k0pnn",
+  "q": "I'm going to grab a helmet and a lock along with my bike. How does it work with accessories like that if I change my mind after buying?",
+  "answer": "Before the order ships you can change or cancel it free of charge. After it ships, the helmet can be returned within 30 days only if unworn, and the lock only if unused and in its packaging, with $8 return shipping."
+ },
+ {
+  "id": "kbyul",
+  "q": "I'm ordering a bike today and I need it for a charity ride a week from Saturday. What should I plan on?",
+  "answer": "Bikes ship within 2 business days of your order, and delivery takes 3 to 5 business days after that. So from the day you order, plan on roughly 5 to 7 business days before the bike arrives. Delivery costs $25 unless your order is over $800, and someone must sign for the bike when it arrives. The bike arrives mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box, so leave time for that before the ride. Assembly by us is not available for delivered bikes. If the bike is an electric bike, it ships by ground only and delivery takes 5 to 8 business days after shipping, so plan for a longer wait. Order today and check the timing against your charity ride."
+ },
+ {
+  "id": "kmkqc",
+  "q": "I have an old road bike I'd like to trade in toward a new one, but I live a few hours away. Who should I talk to, and how do I get started?",
+  "answer": "Trade-ins are not taken by mail, so bring the bike to the shop for a quote. The quote takes about 15 minutes and is good for 7 days, and the value is paid as store credit only."
+ },
+ {
+  "id": "kbiv5",
+  "q": "I'm thinking about buying my first electric bike from you. Is there anything different I should know compared to buying a regular bike?",
+  "answer": "Electric bikes ship by ground only, so delivery takes 5 to 8 business days, and we cannot ship them to Alaska or Hawaii. The battery is covered for 2 years or 500 charge cycles, whichever comes first, and cannot be returned once it has been charged."
+ },
+ {
+  "id": "kjdll",
+  "q": "I've only ridden my new bike on an indoor trainer and the brakes rub, so I'm deciding between having you look at it and just sending it back. What would each involve?",
+  "answer": "You have two options. The first is to have the shop look at it. Book a basic tune-up online, which costs $60 and takes 2 days, or, if you assembled the bike yourself, use the free safety check at the shop within 30 days, which is included. The help page does not say whether the brake rub would be treated as a fault. The second option is to return the bike. You can return it within 30 days of delivery, and it must not have been ridden outdoors. Riding it only on an indoor trainer keeps it eligible. Return shipping costs $40 unless the bike has a fault, in which case we pay it."
+ },
+ {
+  "id": "kpg1f",
+  "q": "I just placed an order and realized I gave my PO box as the shipping address. What should I do?",
+  "answer": "We do not ship to PO boxes, so the order cannot be delivered to that address. Email help@ternstreet.example before the order ships and give us a street address. To change a delivery address, you must email us before the order ships, and we reply within 1 business day. You can also cancel or change the order free of charge until it ships. Alternatively, you can pick the order up at the Tern Street shop for free, with photo ID, once it is ready within 2 business days. Someone must sign for a bike when it arrives, so use an address where someone can receive it."
+ },
+ {
+  "id": "kocco",
+  "q": "I'm having a new bike delivered from you and I'd like to trade in my old one as part of the deal. How would that work?",
+  "answer": "Trade-ins are done only at the shop. Bring the used bike to 18 Tern Street, which is open Tuesday to Saturday, 10 to 6, and get a quote, which takes about 15 minutes and is good for 7 days. We do not take trade-ins by mail, and we do not accept bikes with cracked frames. The trade-in value is paid as store credit only. The help page does not say whether store credit can be applied to a delivered order that has already been placed, so email help@ternstreet.example to ask. Call 555-0142 during shop hours to plan your visit."
+ },
+ {
+  "id": "kdwvg",
+  "q": "I ordered a bike from you yesterday and it hasn't gone out yet, and today I found it for less at another store. What should I do?",
+  "answer": "Because the order has not shipped yet, you can cancel or change it free of charge, and your card is not charged until the order ships. Price matching may also apply. We match a lower price from another US shop on the same bike, same model year, if it is in stock there. You need to ask before you buy or within 14 days after, and you are within that window. We do not match auction sites or used bikes. Email help@ternstreet.example, which replies within 1 business day, with the other shop's name, the price and the stock status, to ask for a match before you decide whether to cancel."
+ },
+ {
+  "id": "kucu3",
+  "q": "My bike arrived today and it isn't fully put together, and I don't own a single bike tool. What do you suggest?",
+  "answer": "The tools are in the box, and fitting the front wheel, pedals and handlebar takes about 20 minutes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included. Assembly is not available for delivered bikes, so the box is the only tool set you will get."
+ },
+ {
+  "id": "kplas",
+  "q": "I got word that my order is ready, but I'm leaving on a work trip and will be gone for the next three weeks. What happens to my order?",
+  "answer": "Pickup orders are held for only 14 days, which ends before your three weeks away are up, and the help page does not say what happens after that. Email help@ternstreet.example before you leave to ask what can be arranged."
+ },
+ {
+  "id": "kr0ul",
+  "q": "Someone is selling a lightly used one of the bikes you carry on an auction site for a lot less than your price. I'd rather buy from you, so where does that leave me?",
+  "answer": "We cannot match that price, because our price match does not cover auction sites or used bikes. You can still buy the bike new from us at our listed price, with the same return and warranty terms."
+ },
+ {
+  "id": "kv8d8",
+  "q": "My new bike from you arrived about a week ago, and now I see another store has put the same one on sale for less than I paid. Is there anything I can do?",
+  "answer": "You may be able to get the price matched. We match a lower price from another US shop on the same bike and the same model year, if it is in stock at that shop. You must ask before you buy, or within 14 days after you bought it. Your order arrived about a week ago, so you are still inside that window if you ask now. We do not match auction sites or used bikes. The other shop must also be selling the same bike, not a different model year. Email help@ternstreet.example with the other shop's listing, and we reply within 1 business day. Returns are a separate option: a bike can be returned within 30 days of delivery if it has not been ridden outdoors, but you would pay $40 return shipping unless the bike has a fault."
+ },
+ {
+  "id": "k36z8",
+  "q": "My bike was delivered today, and one of the pedals in the box has stripped threads so I can't finish setting it up. What happens now?",
+  "answer": "Please email help@ternstreet.example with your receipt, because parts are covered for 1 year for the first owner. The page does not say how a delivered part is replaced, so the shop will need to advise you. Assembly is not offered for delivered bikes, so the fix will come through us."
+ },
+ {
+  "id": "kgqzk",
+  "q": "My bike arrived today and it isn't fully put together, and I don't own a single bike tool. What do you suggest?",
+  "answer": "The tools are in the box, and fitting the front wheel, pedals and handlebar takes about 20 minutes. Full assembly is not available for delivered bikes, so the tools in the box are your route."
+ },
+ {
+  "id": "kwtv0",
+  "q": "I've never ordered a bike online before. How does delivery work?",
+  "answer": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, to US addresses other than PO boxes. Delivery costs $25 and is free on orders over $800, and someone must sign for the bike when it arrives."
+ },
+ {
+  "id": "kcgta",
+  "q": "The bike I ordered showed up yesterday, and just standing over it in my living room I can tell it's too big for me. What can I do?",
+  "answer": "Because the bike is too big, you can exchange it for another size. If the size is wrong, we exchange an unridden bike for another size within 30 days, and the exchange shipping is free once per order. The bike must be unridden, so do not take it outdoors. Sitting on it in your living room is fine. If you would rather return it instead, you have 30 days from delivery and the bike must not have been ridden outdoors. A return costs $40 in return shipping unless the bike has a fault, and refunds reach your card in 5 to 7 business days. Check the size chart on the bike's page to choose the right size. To start an exchange or return, email help@ternstreet.example (we reply within 1 business day) or call 555-0142 during shop hours."
+ },
+ {
+  "id": "ku6w1",
+  "q": "I used a gift card to buy a helmet from you and it turns out it's too tight. What can I do?",
+  "answer": "Helmets can be returned only if they are unworn, so check whether trying it on counts as wearing it. If it is still unworn and within 30 days, return shipping for accessories is $8. The help page does not say how a gift card purchase is refunded, and gift cards cannot be exchanged for cash, so email help@ternstreet.example to ask before you send it back."
+ },
+ {
+  "id": "kk09z",
+  "q": "I live in Vancouver, Canada, and I'd like to order a bike from you and then bring it by for tune-ups whenever I'm in town. Can I do that?",
+  "answer": "We cannot ship to Canada, since we ship within the United States only, so the bike cannot be delivered to Vancouver. You can order for pickup at the Tern Street shop, which is free, and collect it in person when you are in town. We service any bicycle, and a basic tune-up costs $60, takes 2 days and is booked online."
+ },
+ {
+  "id": "k2u87",
+  "q": "I'm having a bike delivered to my house and I'd really rather not build it myself. What can you do to help?",
+  "answer": "We cannot do assembly for delivered bikes. The bike arrives mostly assembled, and fitting the front wheel, pedals and handlebar takes about 20 minutes with the tools in the box."
+ },
+ {
+  "id": "kzaqq",
+  "q": "I ordered a bike four days ago and haven't heard anything about where it is. What should I expect?",
+  "answer": "Your bike ships within 2 business days of your order, and your card is charged when it ships. Once it has shipped, delivery takes 3 to 5 business days, or 5 to 8 business days if it is an electric bike. If it has been more than 2 business days since you ordered and you have not received a shipping notice, please contact us. The page does not say that we email tracking for delivery orders, only that we email you when a pickup order is ready. You can reach us by email at help@ternstreet.example, which we answer within 1 business day, or by phone at 555-0142 during shop hours (Tuesday to Saturday, 10 to 6). If the delivery address needs to change, email us before the order ships."
+ },
+ {
+  "id": "kkie7",
+  "q": "I placed an order earlier this week and I still don't see anything on my card statement. Is something wrong?",
+  "answer": "Nothing is necessarily wrong, because your card is charged when the order ships rather than when you order. If your bike has not shipped within 2 business days, email help@ternstreet.example and we reply within 1 business day."
+ }
+]

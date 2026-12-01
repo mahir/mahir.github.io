@@ -1,0 +1,217 @@
+[
+ {
+  "id": "ktven",
+  "q": "What is the fastest way to get a bike: delivery or pickup?",
+  "answer": "Pickup is faster. Pickup orders are ready within 2 business days, and we email you when yours is ready. Pickup at the Tern Street shop is free and you must bring photo ID. Delivery takes longer: a bike ships within 2 business days and then takes 3 to 5 business days to arrive, so 5 to 7 business days in total. Delivery costs $25, free on orders over $800. Electric bikes ship by ground only and take 5 to 8 business days."
+ },
+ {
+  "id": "kvv8i",
+  "q": "What does a full overhaul cost?",
+  "answer": "The help page does not list a full overhaul or its price. A basic tune-up costs $60 and takes 2 days, and it must be booked online. For a full overhaul price, email help@ternstreet.example or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kf3uh",
+  "q": "Can I get my delivered bike assembled by you?",
+  "answer": "No, assembly is not available for delivered bikes. You can have a bike fully assembled and tuned before pickup at the shop for $45, or assemble it yourself and get a free safety check at the shop within 30 days."
+ },
+ {
+  "id": "kd1l1",
+  "q": "Do you accept American Express?",
+  "answer": "Yes, we accept American Express, along with Visa, Mastercard and PayPal. Orders over $500 can be paid in 4 monthly installments with no interest, and your card is charged when the order ships."
+ },
+ {
+  "id": "kf5bf",
+  "q": "Do the 30 days start when I order or when the bike arrives?",
+  "answer": "Returns run 30 days from delivery, so the clock starts when the bike arrives."
+ },
+ {
+  "id": "ks40w",
+  "q": "Can I buy a bike as a gift and have it sent to someone else?",
+  "answer": "The help page does not say anything about buying a bike as a gift. You can change the delivery address by emailing help@ternstreet.example before the order ships; after it ships, the order counts as a return. Delivery is only within the United States, not to PO boxes, and someone must sign for the bike when it arrives. Delivery costs $25, or is free on orders over $800. Changes to an order are free until it ships. For other questions about gift orders, contact help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kuybj",
+  "q": "Where is the shop?",
+  "answer": "The shop is at 18 Tern Street."
+ },
+ {
+  "id": "kzf58",
+  "q": "Can I message you on Instagram?",
+  "answer": "No, we do not answer questions on social media. Email help@ternstreet.example, which replies within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kr51t",
+  "q": "Do I need an appointment for a tune-up?",
+  "answer": "Yes, you should book the tune-up online. A basic tune-up costs $60 and takes 2 days. We take walk-ins only for flat tires, so a tune-up needs a booking."
+ },
+ {
+  "id": "knotl",
+  "q": "It is Wednesday and I need a bike by Saturday. If I order now for pickup, will it be ready?",
+  "answer": "Yes, if you order on Wednesday, it should be ready within 2 business days, by Friday, so you can pick it up on Saturday between 10 and 6."
+ },
+ {
+  "id": "kfocn",
+  "q": "Can I return a bike to the shop in person and skip the shipping?",
+  "answer": "The help page does not describe returning a bike in person at the shop. The return terms are these: a return must be made within 30 days of delivery, and the bike must not have been ridden outdoors. We pay return shipping if the bike has a fault. Otherwise return shipping costs $40. To ask whether an in-person return is possible and whether the $40 would still apply, email help@ternstreet.example or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kuhji",
+  "q": "I am buying an $82 helmet. What will shipping cost?",
+  "answer": "Shipping will be free. Accessories ship for $6 but are free on orders over $75, and an $82 helmet is over that amount."
+ },
+ {
+  "id": "kdtzq",
+  "q": "I charged the spare battery once to test it. Can I return it?",
+  "answer": "No, a battery cannot be returned once it has been charged, and that applies even if you charged it only once to test it. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "k3xc7",
+  "q": "Is the shop wheelchair accessible?",
+  "answer": "The help page does not say whether the shop is wheelchair accessible. Please email help@ternstreet.example, and we reply within 1 business day, or phone 555-0142 during shop hours (Tuesday to Saturday, 10 to 6). The shop is at 18 Tern Street."
+ },
+ {
+  "id": "kgc62",
+  "q": "Can I spend my trade-in credit online?",
+  "answer": "The help page says trade-in value is paid as store credit only. It does not say where or how that store credit can be spent online, so email help@ternstreet.example and we reply within 1 business day. Gift cards can be used online and at the shop, but that is a separate product and does not explain store credit."
+ },
+ {
+  "id": "k8qsp",
+  "q": "I already exchanged sizes once on this order and need to do it again. Is shipping still free?",
+  "answer": "No, exchange shipping is free only once per order, so the second exchange would not be free. The help page does not give the cost, so email help@ternstreet.example to ask. Remember the exchange must be an unridden bike within 30 days."
+ },
+ {
+  "id": "kzxp6",
+  "q": "Do you repair electric scooters?",
+  "answer": "The help page says we service any bicycle, but it does not mention electric scooters, so I cannot confirm that we repair them. Email help@ternstreet.example to ask, and we reply within 1 business day."
+ },
+ {
+  "id": "k6qk9",
+  "q": "My bike was delivered 5 weeks ago and I have not ridden it. Can I still return it?",
+  "answer": "No, returns are within 30 days of delivery, so 5 weeks is too late."
+ },
+ {
+  "id": "kcufp",
+  "q": "What do I have to attach myself when the bike arrives?",
+  "answer": "Someone must sign for the bike when it arrives. You then fit the front wheel, pedals and handlebar, which takes about 20 minutes with the tools in the box."
+ },
+ {
+  "id": "khybw",
+  "q": "Can I return something marked Final Sale?",
+  "answer": "No. Sale items marked Final Sale cannot be returned. This applies whatever the item is, including accessories and helmets."
+ },
+ {
+  "id": "k89m0",
+  "q": "Can I use a gift card at the shop?",
+  "answer": "Yes. Gift cards can be used both online and at the shop. They are sent by email in amounts from $25 to $500, do not expire, and cannot be exchanged for cash."
+ },
+ {
+  "id": "kw5d8",
+  "q": "Do gift cards work in the shop, and do they expire?",
+  "answer": "Yes, gift cards can be used at the shop and online. They do not expire. They cannot be exchanged for cash, and lost cards cannot be replaced."
+ },
+ {
+  "id": "kmhd8",
+  "q": "How long will you hold my pickup order, and what ID do I need?",
+  "answer": "We hold pickup orders for 14 days, and you need to bring photo ID when you collect. We email you when the order is ready, which takes up to 2 business days."
+ },
+ {
+  "id": "k69rv",
+  "q": "Do you recycle old tires and tubes?",
+  "answer": "The help page does not say we recycle old tires or tubes, so we cannot confirm that. Tires are not covered by our warranty. Bikes brought in for trade-in must not have cracked frames, and we do not take trade-ins by mail. For a question about old tires or tubes, email help@ternstreet.example and we reply within 1 business day."
+ },
+ {
+  "id": "kzhcn",
+  "q": "I would like to trade in my old bike and buy a new one online. How does that work?",
+  "answer": "Bring your used bike to the shop for a quote, which is good for 7 days, since we do not take trade-ins by mail, and trade-in value is paid as store credit."
+ },
+ {
+  "id": "kxotb",
+  "q": "Does the bike come assembled?",
+  "answer": "Yes, bikes arrive mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box."
+ },
+ {
+  "id": "kctjq",
+  "q": "Do you run repair classes?",
+  "answer": "The help page does not mention repair classes. Please email help@ternstreet.example, and we reply within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kya6b",
+  "q": "Can I test ride a bike?",
+  "answer": "Yes, test rides at the shop are free if you bring photo ID and a credit card."
+ },
+ {
+  "id": "kyfjj",
+  "q": "Is a test ride free?",
+  "answer": "Yes, test rides at the shop are free. Bring photo ID and a credit card."
+ },
+ {
+  "id": "knafn",
+  "q": "I wore the helmet on one ride and it does not fit. Can I return it?",
+  "answer": "No, helmets can be returned only if unworn, and you wore this one on a ride."
+ },
+ {
+  "id": "kbye9",
+  "q": "After one year my battery has been through 600 charge cycles and no longer holds charge. Is it covered?",
+  "answer": "No, the battery is not covered. Batteries are covered for 2 years or 500 charge cycles, whichever comes first, so the 500-cycle limit was reached before 600 cycles."
+ },
+ {
+  "id": "kdrtl",
+  "q": "If I order an electric bike today, what is the longest I might wait for it?",
+  "answer": "Electric bikes ship within 2 business days and then go by ground, which takes 5 to 8 business days, so the longest wait is about 10 business days. Electric bikes cannot be shipped to Alaska or Hawaii."
+ },
+ {
+  "id": "k2gn7",
+  "q": "I read that you take cash for online orders. Where do I pay?",
+  "answer": "We do not take cash for online orders. You can pay online by Visa, Mastercard, American Express or PayPal, and your card is charged when the order ships."
+ },
+ {
+  "id": "kqj1m",
+  "q": "How long does delivery take for an electric bike?",
+  "answer": "Electric bikes ship by ground only, so delivery takes 5 to 8 business days."
+ },
+ {
+  "id": "kwjwl",
+  "q": "Is there parking at the shop?",
+  "answer": "The help page does not mention parking, so I cannot say from it. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6, and you can call 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "k9spm",
+  "q": "Do you sell kids' bikes?",
+  "answer": "The help page does not say whether we sell kids bikes. Every bike page has a size chart by rider height, and you can email help@ternstreet.example to ask about the range."
+ },
+ {
+  "id": "kub1m",
+  "q": "How long does delivery take?",
+  "answer": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. For a standard bike, that is roughly 5 to 7 business days in total. Electric bikes ship by ground only, so their delivery takes 5 to 8 business days. Bikes arrive mostly assembled. Someone must sign for the bike when it arrives. Pickup at the shop is also possible: orders are ready within 2 business days, and we email you when yours is ready."
+ },
+ {
+  "id": "kpnlm",
+  "q": "I know the shop is open on Mondays. Can I come in at 11?",
+  "answer": "The shop is not open on Mondays. It is open Tuesday to Saturday, 10 to 6, so 11 on a Tuesday to Saturday would work."
+ },
+ {
+  "id": "k3cvd",
+  "q": "Since you service every e-bike, when can I bring in mine?",
+  "answer": "We service electric bikes only if we sell the brand, and the help page does not give a timing for e-bike service. Book online for a service appointment."
+ },
+ {
+  "id": "km6rf",
+  "q": "How do I cancel, and will I have been charged?",
+  "answer": "You can cancel an order free of charge until it ships. Your card is charged when the order ships, so if you cancel before it ships you will not have been charged. The help page does not say which channel to use, so email help@ternstreet.example (we reply within 1 business day) or phone 555-0142 during shop hours. Custom-built wheels cannot be cancelled once the build has started."
+ },
+ {
+  "id": "kczli",
+  "q": "What is your phone number?",
+  "answer": "Our phone number is 555-0142, during shop hours."
+ },
+ {
+  "id": "khbrb",
+  "q": "Do you rent bikes?",
+  "answer": "The help page does not say whether we rent bikes. Please email help@ternstreet.example, and we reply within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kb95b",
+  "q": "Do you have a loyalty program?",
+  "answer": "The help page does not mention a loyalty program. You can email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ }
+]

@@ -1,13 +1,13 @@
 /* Sketch · One test, five graders
    A dark stage for the questions and the test, white paper for the reading. Color belongs to the
-   three versions and to nothing else: blue is Long, yellow is Short, pink is Middle, and green is the
-   version that is better at everything. The four were checked for color-blind separation on the stage. */
+   three versions and to nothing else: blue is Long, yellow is Short, pink is Middle. The three were
+   checked for color-blind separation on the stage. */
 :root {
   --ground: #fff; --card: #f3f4f6; --ink: #15171a; --soft: #5a606b; --line: rgba(21, 23, 26, .2); --wash: rgba(21, 23, 26, .055);
   --stage: #12161b; --stage-2: #1c222a; --s-ink: #f2f0ea; --s-soft: #a7aeb9; --s-line: rgba(242, 240, 234, .26);
-  --long: #3987e5; --short: #c98500; --mid: #d55181; --best: #199e70;
-  /* the same four on the white cards, a step darker so each clears 3:1 there */
-  --long-l: #2a78d6; --short-l: #a86e00; --mid-l: #c9366f; --best-l: #12805c;
+  --long: #3987e5; --short: #c98500; --mid: #d55181;
+  /* the same three on the white cards, a step darker so each clears 3:1 there */
+  --long-l: #2a78d6; --short-l: #a86e00; --mid-l: #c9366f;
   --face: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -66,6 +66,7 @@ b { font-weight: 600; }
 .opt .after { display: grid; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--s-line); font-size: 12.5px; line-height: 1.4; }
 .opt .after b { color: var(--s-ink); }
 .opt .off { color: var(--s-ink); }
+.opt .after .tag { font-size: 12px; }
 .next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-height: 38px; margin-top: 16px; font-size: 13.5px; color: var(--s-soft); }
 
 /* what the picks say */
@@ -108,11 +109,16 @@ canvas { display: block; width: 100%; }
 .seg span { margin-right: 4px; }
 .seg button, #another { min-height: 30px; min-width: 44px; padding: 0 11px; border: 1px solid var(--s-line); border-radius: 15px; background: none; color: var(--s-ink); font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .seg button:hover, #another:hover { border-color: var(--s-ink); }
+.seg button i { font-style: normal; }
+@media (max-width: 520px) { .seg button i { display: none; } }
 .seg button[aria-pressed="true"] { border-color: var(--s-ink); background: var(--s-ink); color: var(--stage); }
-.swap { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-.swap input { width: 16px; height: 16px; margin: 0; accent-color: var(--best); }
-.peek { min-height: 3.2em; margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--s-soft); text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.peek { min-height: 3.2em; margin-top: 14px; font-size: 13.5px; line-height: 1.45; color: var(--s-soft); text-wrap: pretty; font-variant-numeric: tabular-nums; }
 .peek b { color: var(--s-ink); }
+.peek p + p { margin-top: 6px; }
+.peek .who { font-size: 12.5px; }
+.peek .pq { font: italic 400 clamp(19px, 1.7vw, 23px)/1.2 var(--serif); color: var(--s-ink); text-wrap: balance; }
+.peek .pa { max-width: 68ch; padding: 10px 12px; border-radius: 6px; background: var(--stage-2); font-size: 14.5px; color: var(--s-ink); }
+.peek .pj, .peek .pm { max-width: 76ch; font-size: 13px; }
 #another { margin-left: 6px; }
 
 /* ---------- the reading text ---------- */
@@ -147,6 +153,8 @@ main section:first-child { padding-top: clamp(26px, 3.4vw, 48px); }
 .g .res i { flex: none; width: 12px; height: 12px; border-radius: 2px; }
 .g .res.close i { background: repeating-linear-gradient(135deg, rgba(21, 23, 26, .5) 0 1.5px, rgba(21, 23, 26, .08) 1.5px 5px); }
 .g .res.close { font-weight: 400; color: var(--soft); }
+.g .oth { font-size: 12.5px; color: var(--soft); }
+.g .oth b { color: var(--ink); font-weight: 600; }
 /* without scripts the five graders are a table */
 .plaintable { grid-column: 1 / -1; width: 100%; border-collapse: collapse; font-size: 14px; }
 .plaintable th { text-align: left; font-weight: 400; font-size: 12.5px; color: var(--soft); padding: 0 16px 6px 0; border-bottom: 3px solid var(--ink); }

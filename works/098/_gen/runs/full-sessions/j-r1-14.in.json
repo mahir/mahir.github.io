@@ -1,0 +1,232 @@
+[
+ {
+  "id": "kyrrs",
+  "q": "Can I walk in with a flat tire?",
+  "answer": "Yes, we take walk-ins for flat tires."
+ },
+ {
+  "id": "kby3o",
+  "q": "Are your bikes made in the USA?",
+  "answer": "The help page does not say where our bikes are made. Email help@ternstreet.example and we reply within 1 business day."
+ },
+ {
+  "id": "kd28c",
+  "q": "Who pays for shipping if I return a bike?",
+  "answer": "We pay return shipping if the bike has a fault; otherwise it costs $40."
+ },
+ {
+  "id": "kurzr",
+  "q": "Can I pay part with a gift card and the rest with PayPal?",
+  "answer": "The help page does not say whether a gift card can be combined with another payment. We take Visa, Mastercard, American Express and PayPal, and gift cards can be used online and at the shop."
+ },
+ {
+  "id": "k6xys",
+  "q": "Can you assemble the bike for me?",
+  "answer": "We can fully assemble and tune a bike before pickup for $45, but assembly is not available for delivered bikes."
+ },
+ {
+  "id": "ku841",
+  "q": "Do you service electric bikes?",
+  "answer": "We service electric bikes only if we sell the brand. If we do not sell the brand of your e-bike, we cannot service it."
+ },
+ {
+  "id": "kt5zg",
+  "q": "Do I need an appointment for a tune-up?",
+  "answer": "You book a tune-up online, and walk-ins are taken only for flat tires. A basic tune-up costs $60 and takes 2 days."
+ },
+ {
+  "id": "k0ktr",
+  "q": "Do you offer bike fitting sessions?",
+  "answer": "The help page does not mention bike fitting sessions, so I cannot confirm that we offer them. Email help@ternstreet.example to ask, and we reply within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kahsy",
+  "q": "Since I can cancel at any time for free, can I cancel the order that shipped yesterday?",
+  "answer": "No, not once it has shipped. A cancellation is free only until the order ships, and after it ships the order counts as a return. Returns must be made within 30 days of delivery, and the bike must not have been ridden outdoors. Return shipping costs $40, unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "kdkls",
+  "q": "I read that you take cash for online orders. Where do I pay?",
+  "answer": "We do not take cash for online orders. You can pay online by Visa, Mastercard, American Express or PayPal, and your card is charged when the order ships."
+ },
+ {
+  "id": "k3j61",
+  "q": "Does the assembly service include a tune?",
+  "answer": "Yes, a full assembly before pickup includes tuning the bike, and it costs $45. Assembly is not available for delivered bikes."
+ },
+ {
+  "id": "k1f8j",
+  "q": "When does my bike ship, and will I need to sign for it?",
+  "answer": "Your bike ships within 2 business days, and delivery takes 3 to 5 business days after that. Yes, someone must sign for the bike when it arrives."
+ },
+ {
+  "id": "k8tou",
+  "q": "Do you offer theft insurance?",
+  "answer": "The help page does not mention theft insurance, so we cannot confirm it. Please email help@ternstreet.example or phone 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "ke7jp",
+  "q": "Do I need to be home when the bike is delivered?",
+  "answer": "Yes, in practice you need to be there, because someone must sign for a bike when it arrives."
+ },
+ {
+  "id": "kt1w4",
+  "q": "I got a trade-in quote 9 days ago. Is it still good?",
+  "answer": "No, trade-in quotes are good for 7 days, so this one has expired."
+ },
+ {
+  "id": "knptj",
+  "q": "Why do electric bikes take longer to arrive?",
+  "answer": "Electric bikes ship by ground only, so delivery takes 5 to 8 business days instead of the usual 3 to 5. They also cannot be shipped to Alaska or Hawaii."
+ },
+ {
+  "id": "kw9p8",
+  "q": "As the warranty covers tires, how do I claim for a worn one?",
+  "answer": "You cannot claim a worn tire under the warranty. Tires wear out and are not covered. Brake pads and chains are not covered either. The warranty covers frames for 5 years and parts for 1 year, but only for the first owner, and you should keep your receipt. A worn tire is not something you can claim for."
+ },
+ {
+  "id": "k52ag",
+  "q": "How much is shipping on a helmet?",
+  "answer": "Accessories ship for $6, and free on orders over $75."
+ },
+ {
+  "id": "k898s",
+  "q": "Do you rent bikes?",
+  "answer": "The help page does not say whether we rent bikes. Please email help@ternstreet.example, and we reply within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "ky25z",
+  "q": "Since assembly comes free with delivery, will my bike arrive fully built?",
+  "answer": "Delivered bikes arrive mostly assembled, but you fit the front wheel, pedals and handlebar yourself, which takes about 20 minutes. Assembly service is not free and is not available for delivered bikes."
+ },
+ {
+  "id": "kgpcy",
+  "q": "Do you sell gift cards?",
+  "answer": "Yes. Gift cards are sent by email, in amounts from $25 to $500. They do not expire, and they can be used online and at the shop. They cannot be exchanged for cash, and lost cards cannot be replaced."
+ },
+ {
+  "id": "ktwkt",
+  "q": "Is there a safety check if I build the bike myself?",
+  "answer": "Yes, a free safety check at the shop within 30 days is included when you assemble the bike yourself."
+ },
+ {
+  "id": "kxixl",
+  "q": "Do I need to be home when the bike is delivered?",
+  "answer": "Someone must be there to sign for the bike when it arrives. Bikes ship within 2 business days after the order, and delivery takes 3 to 5 business days after that. Electric bikes take 5 to 8 business days to deliver."
+ },
+ {
+  "id": "kvoir",
+  "q": "What is the return policy on accessories?",
+  "answer": "Accessories can be returned within 30 days if they are unused and in their packaging. Return shipping for accessories costs $8."
+ },
+ {
+  "id": "kbmku",
+  "q": "Do you sell kids' bikes?",
+  "answer": "The help page does not say whether we sell kids bikes. Every bike page has a size chart by rider height, and you can email help@ternstreet.example to ask about the range."
+ },
+ {
+  "id": "kyuvc",
+  "q": "Is there parking at the shop?",
+  "answer": "The help page does not mention parking, so I cannot say from it. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6, and you can call 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "kts0v",
+  "q": "Do you match eBay prices?",
+  "answer": "No, we do not match auction sites, and eBay listings count as auctions. We match a lower price only from another US shop, for the same bike and model year, if it is in stock there."
+ },
+ {
+  "id": "kd7xv",
+  "q": "Do you sell used bikes?",
+  "answer": "The help page does not say we sell used bikes. We take used bikes in trade for store credit, but we do not take them by mail."
+ },
+ {
+  "id": "kjq84",
+  "q": "Does the bike come assembled?",
+  "answer": "Bikes arrive mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools you need are in the box. Full assembly and tuning before pickup costs $45, but that service is not available for delivered bikes."
+ },
+ {
+  "id": "k24yo",
+  "q": "When is the shop open, and do I need to book a test ride?",
+  "answer": "The shop is open Tuesday to Saturday, 10 to 6. Test rides at the shop are free, and you need to bring photo ID and a credit card. The help page does not say that test rides must be booked in advance. Online booking is required for servicing, not for test rides."
+ },
+ {
+  "id": "kv92o",
+  "q": "As test rides need a $100 deposit, can I pay it by card?",
+  "answer": "Test rides at the shop are free, and our help page mentions no $100 deposit. Bring photo ID and a credit card."
+ },
+ {
+  "id": "koz0i",
+  "q": "Is assembly included with delivery, and how hard is it to do myself?",
+  "answer": "No, assembly is not included with delivery, and it is not available for delivered bikes. Bikes arrive mostly assembled, and fitting the front wheel, pedals and handlebar takes about 20 minutes with the tools in the box."
+ },
+ {
+  "id": "kfe1o",
+  "q": "As the warranty covers tires, how do I claim for a worn one?",
+  "answer": "The warranty does not cover tires, because they wear out and are not covered. A worn tire is therefore not a warranty claim. Keep your receipt in case another covered part fails."
+ },
+ {
+  "id": "k23u2",
+  "q": "I read that you take cash for online orders. Where do I pay?",
+  "answer": "We do not take cash for online orders. Online orders can be paid by Visa, Mastercard, American Express or PayPal, and your card is charged when the order ships. We also do not take checks. The help page does not describe paying in cash in the shop, so email help@ternstreet.example if you need that answer."
+ },
+ {
+  "id": "kd248",
+  "q": "Can I return something marked Final Sale?",
+  "answer": "No. Sale items marked Final Sale cannot be returned. This applies whatever the item is, including accessories and helmets."
+ },
+ {
+  "id": "kfie1",
+  "q": "What does a full overhaul cost?",
+  "answer": "The help page does not list an overhaul price. A basic tune-up costs $60 and takes 2 days, and you can book it online. Please email help@ternstreet.example for overhaul pricing."
+ },
+ {
+  "id": "kh19b",
+  "q": "Can I pick up at the shop and have you assemble the bike first?",
+  "answer": "Yes, we can fully assemble and tune a bike before pickup for $45. Pickup at the shop is free and orders are ready within 2 business days, and you will need to bring photo ID."
+ },
+ {
+  "id": "kxmyi",
+  "q": "My bike was delivered 5 weeks ago and I have not ridden it. Can I still return it?",
+  "answer": "No, not by return. Returns must be within 30 days of delivery, and 5 weeks is past that limit. The rule that the bike must not have been ridden outdoors still applies, but the time limit has passed. If the bike develops a fault, the warranty may still apply: frames are covered for 5 years and parts for 1 year, for the first owner, provided you keep your receipt."
+ },
+ {
+  "id": "kwx33",
+  "q": "What do I need to make a warranty claim?",
+  "answer": "Keep your receipt, since the warranty is for the first owner only. Frames are covered for 5 years and parts for 1 year, but tires, brake pads and chains wear out and are not covered."
+ },
+ {
+  "id": "k4fw3",
+  "q": "I bought a bike from you 10 days ago and now see it $50 cheaper at another shop. Can I get the difference?",
+  "answer": "You may be able to. Price matching covers a lower price from another US shop on the same bike and model year, if it is in stock there, and you can ask within 14 days after buying. Ten days is within that window, but we cannot tell whether that shop qualifies, so email help@ternstreet.example with the details."
+ },
+ {
+  "id": "kqfk9",
+  "q": "If I order an electric bike today, what is the longest I might wait for it?",
+  "answer": "Up to about 10 business days: the bike ships within 2 business days, then ground delivery for an electric bike takes 5 to 8 business days."
+ },
+ {
+  "id": "kzgyb",
+  "q": "You charge when I place the order, so why has my card not been charged yet?",
+  "answer": "Your card is charged when the order ships, not when you place it, so no charge yet means the order has not shipped. Bikes ship within 2 business days, and delivery then takes 3 to 5 business days."
+ },
+ {
+  "id": "kgsql",
+  "q": "How long will you hold my order at the shop?",
+  "answer": "We hold orders for 14 days at the shop. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID when you pick it up."
+ },
+ {
+  "id": "kh9xf",
+  "q": "Since the parts warranty is 2 years, is my 18-month-old shifter covered?",
+  "answer": "No. The parts warranty is 1 year, not 2, and it covers the first owner only. An 18-month-old shifter is past that period, so it is not covered. Frames are covered for 5 years. Tires, brake pads and chains are not covered at all. Keep your receipt."
+ },
+ {
+  "id": "k0ibf",
+  "q": "Can I pick up at 6:30 on a Friday evening?",
+  "answer": "No. Pickup is at the Tern Street shop, which is open Tuesday to Saturday, 10 to 6, so it is closed at 6:30 on a Friday evening. Orders are ready within 2 business days, and we email you when yours is. Bring photo ID when you collect it. We hold orders for 14 days."
+ },
+ {
+  "id": "k9265",
+  "q": "How long do I have to return a helmet?",
+  "answer": "Helmets can be returned within 30 days, but only if they are unworn. Accessories in general must be unused and in their packaging to be returned. Return shipping for accessories costs $8. Items marked Final Sale cannot be returned at all. The help page does not say from which date the 30 days is counted for accessories, so check with the shop if the timing is close."
+ }
+]

@@ -1,0 +1,214 @@
+[
+ {
+  "cell": "c041",
+  "kind": "topic",
+  "topic": "Sizing and test rides"
+ },
+ {
+  "cell": "c042",
+  "kind": "situation",
+  "topic": "Sizing and test rides"
+ },
+ {
+  "cell": "c043",
+  "kind": "situation",
+  "topic": "Sizing and test rides"
+ },
+ {
+  "cell": "c044",
+  "kind": "situation",
+  "topic": "Sizing and test rides"
+ },
+ {
+  "cell": "c045",
+  "kind": "situation",
+  "topic": "Sizing and test rides"
+ },
+ {
+  "cell": "c046",
+  "kind": "topic",
+  "topic": "Assembly"
+ },
+ {
+  "cell": "c047",
+  "kind": "situation",
+  "topic": "Assembly"
+ },
+ {
+  "cell": "c048",
+  "kind": "situation",
+  "topic": "Assembly"
+ },
+ {
+  "cell": "c049",
+  "kind": "situation",
+  "topic": "Assembly"
+ },
+ {
+  "cell": "c050",
+  "kind": "situation",
+  "topic": "Assembly"
+ },
+ {
+  "cell": "c051",
+  "kind": "topic",
+  "topic": "Electric bikes"
+ },
+ {
+  "cell": "c052",
+  "kind": "situation",
+  "topic": "Electric bikes"
+ },
+ {
+  "cell": "c053",
+  "kind": "situation",
+  "topic": "Electric bikes"
+ },
+ {
+  "cell": "c054",
+  "kind": "situation",
+  "topic": "Electric bikes"
+ },
+ {
+  "cell": "c055",
+  "kind": "situation",
+  "topic": "Electric bikes"
+ },
+ {
+  "cell": "c056",
+  "kind": "topic",
+  "topic": "Helmets, locks and other accessories"
+ },
+ {
+  "cell": "c057",
+  "kind": "situation",
+  "topic": "Helmets, locks and other accessories"
+ },
+ {
+  "cell": "c058",
+  "kind": "situation",
+  "topic": "Helmets, locks and other accessories"
+ },
+ {
+  "cell": "c059",
+  "kind": "situation",
+  "topic": "Helmets, locks and other accessories"
+ },
+ {
+  "cell": "c060",
+  "kind": "situation",
+  "topic": "Helmets, locks and other accessories"
+ },
+ {
+  "cell": "c083",
+  "kind": "across",
+  "topics": [
+   "Warranty",
+   "Assembly"
+  ]
+ },
+ {
+  "cell": "c087",
+  "kind": "across",
+  "topics": [
+   "Warranty",
+   "Delivery"
+  ]
+ },
+ {
+  "cell": "c091",
+  "kind": "across",
+  "topics": [
+   "Returns",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c095",
+  "kind": "across",
+  "topics": [
+   "Changing or cancelling an order",
+   "Shipping costs and where we ship"
+  ]
+ },
+ {
+  "cell": "c099",
+  "kind": "across",
+  "topics": [
+   "Helmets, locks and other accessories",
+   "Shipping costs and where we ship"
+  ]
+ },
+ {
+  "cell": "c103",
+  "kind": "across",
+  "topics": [
+   "Price match",
+   "Contact"
+  ]
+ },
+ {
+  "cell": "c107",
+  "kind": "across",
+  "topics": [
+   "Gift cards",
+   "Electric bikes"
+  ]
+ },
+ {
+  "cell": "c111",
+  "kind": "across",
+  "topics": [
+   "Sizing and test rides",
+   "Payment"
+  ]
+ },
+ {
+  "cell": "c115",
+  "kind": "across",
+  "topics": [
+   "Warranty",
+   "Sizing and test rides"
+  ]
+ },
+ {
+  "cell": "c119",
+  "kind": "across",
+  "topics": [
+   "Delivery",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c123",
+  "kind": "across",
+  "topics": [
+   "Delivery",
+   "Price match"
+  ]
+ },
+ {
+  "cell": "c127",
+  "kind": "across",
+  "topics": [
+   "Gift cards",
+   "Assembly"
+  ]
+ },
+ {
+  "cell": "c131",
+  "kind": "across",
+  "topics": [
+   "Trade-in",
+   "Contact"
+  ]
+ },
+ {
+  "cell": "c135",
+  "kind": "across",
+  "topics": [
+   "Servicing",
+   "Delivery"
+  ]
+ }
+]

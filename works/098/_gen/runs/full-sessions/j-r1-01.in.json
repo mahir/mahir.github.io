@@ -1,0 +1,232 @@
+[
+ {
+  "id": "kln4c",
+  "q": "How long are parts covered?",
+  "answer": "Parts are covered for 1 year, and frames are covered for 5 years."
+ },
+ {
+  "id": "kl8ny",
+  "q": "How long do I have to exchange for a different size?",
+  "answer": "You have 30 days to exchange an unridden bike for a different size. Exchange shipping is free once per order, and each bike page has a size chart by rider height to help you choose."
+ },
+ {
+  "id": "kop5z",
+  "q": "Since returns are free, how do I send my bike back?",
+  "answer": "Returns are not free: return shipping costs $40, or nothing if the bike has a fault. The help page does not say how to send the bike back, so email help@ternstreet.example."
+ },
+ {
+  "id": "k48ez",
+  "q": "Is there interest on the installment plan?",
+  "answer": "There is no interest. Orders over $500 can be paid in 4 monthly installments with no interest. Your card is charged when the order ships."
+ },
+ {
+  "id": "kop31",
+  "q": "My bike was delivered 5 weeks ago and I have not ridden it. Can I still return it?",
+  "answer": "No, returns must be made within 30 days of delivery, and 5 weeks is 35 days, so the return window has passed. The page does not offer an exception, so email help@ternstreet.example if you have questions about your options."
+ },
+ {
+  "id": "kqz7b",
+  "q": "I bought my bike second-hand from a friend. Is it still under warranty?",
+  "answer": "No. The warranty is for the first owner only, so a bike bought second-hand from a friend is not covered. Frames are covered for 5 years and parts for 1 year, and tires, brake pads and chains are not covered. Keep your receipt for any warranty claim."
+ },
+ {
+  "id": "kz2o2",
+  "q": "As the frame warranty is for life, is my 8-year-old frame covered?",
+  "answer": "No, the frame warranty is 5 years, not for life, and it covers only the first owner. An 8-year-old frame is outside that period. Keep your receipt in case you need to make a claim."
+ },
+ {
+  "id": "kc434",
+  "q": "My order shipped this morning and I have changed my mind. What are my options?",
+  "answer": "Because the order has already shipped, it now counts as a return. You have 30 days from delivery to return it, the bike must not have been ridden outdoors, and return shipping costs $40 unless the bike has a fault."
+ },
+ {
+  "id": "kd5en",
+  "q": "My e-bike battery died after two and a half years. Is it covered?",
+  "answer": "No, the battery is not covered. Batteries are covered for 2 years or 500 charge cycles, whichever comes first, and at two and a half years the 2-year limit has passed."
+ },
+ {
+  "id": "ki1zp",
+  "q": "What is covered under warranty, and for how long?",
+  "answer": "Frames are covered for 5 years and parts for 1 year, and the warranty is for the first owner only. Tires, brake pads and chains wear out and are not covered. Keep your receipt."
+ },
+ {
+  "id": "kbwn6",
+  "q": "Can I cancel my order?",
+  "answer": "Yes, free of charge until it ships. After it ships it counts as a return, and custom-built wheels cannot be cancelled once the build has started."
+ },
+ {
+  "id": "keld1",
+  "q": "How long is the frame covered?",
+  "answer": "The frame is covered for 5 years. Parts are covered for 1 year. The warranty is for the first owner only, so keep your receipt."
+ },
+ {
+  "id": "k3hfg",
+  "q": "What do tune-ups cost and can I just walk in?",
+  "answer": "A basic tune-up costs $60 and takes 2 days. You cannot simply walk in for a tune-up. Book online first. Walk-ins are taken only for flat tires."
+ },
+ {
+  "id": "krcuj",
+  "q": "How much does shipping cost for a bike?",
+  "answer": "Bike delivery costs $25, and it is free on orders over $800. Accessories ship for $6, and are free on orders over $75."
+ },
+ {
+  "id": "kh7eu",
+  "q": "I want an e-bike delivered to Honolulu. How long would that take?",
+  "answer": "We cannot ship electric bikes to Hawaii."
+ },
+ {
+  "id": "kyq5j",
+  "q": "Since you service every e-bike, when can I bring in mine?",
+  "answer": "We do not service every e-bike. We service electric bikes only if we sell the brand, so check that first by emailing help@ternstreet.example. If we do sell your brand, you can book a tune-up online, which costs $60 and takes 2 days."
+ },
+ {
+  "id": "ks2l0",
+  "q": "If I order an electric bike today, what is the longest I might wait for it?",
+  "answer": "Electric bikes ship within 2 business days and then go by ground, which takes 5 to 8 business days, so the longest wait is about 10 business days. Electric bikes cannot be shipped to Alaska or Hawaii."
+ },
+ {
+  "id": "khgcd",
+  "q": "Your site says delivery is free on all bikes. Why was I charged $25?",
+  "answer": "Delivery is free only on orders over $800, and the help page does not say it is free on all bikes. Orders at or below $800 are charged $25 for bike delivery."
+ },
+ {
+  "id": "kftj6",
+  "q": "Can I buy a $600 gift card?",
+  "answer": "No, gift cards are sold in amounts from $25 to $500."
+ },
+ {
+  "id": "kd1ou",
+  "q": "Since installments are available on any order, can I split a $200 purchase?",
+  "answer": "No. Installments are available only on orders over $500, paid in 4 monthly installments with no interest. A $200 purchase does not qualify. The help page does not describe any way to split a purchase into installments."
+ },
+ {
+  "id": "kpz0g",
+  "q": "I bought a bike from you 10 days ago and now see it $50 cheaper at another shop. Can I get the difference?",
+  "answer": "You may be able to get the difference, but only if all of these apply. The other shop must be a US shop, selling the same bike of the same model year, with the bike in stock there. You must ask before you buy, or within 14 days after. Since you bought 10 days ago, you are still within the 14 days. We do not match auction sites or used bikes. Email help@ternstreet.example, and we reply within 1 business day, with the other shop's details."
+ },
+ {
+  "id": "krb0v",
+  "q": "The bike I want is $1,200. What would each installment be?",
+  "answer": "Four monthly installments of $300 each, with no interest, since orders over $500 qualify."
+ },
+ {
+  "id": "kcshg",
+  "q": "Is there a fee to cancel?",
+  "answer": "No. You can change or cancel an order free of charge until it ships."
+ },
+ {
+  "id": "kjh1n",
+  "q": "Can I test ride a bike?",
+  "answer": "Yes. Test rides at the Tern Street shop are free. Bring photo ID and a credit card. Test rides are done at the shop, not at home."
+ },
+ {
+  "id": "k59d5",
+  "q": "Do you ship e-bikes to Hawaii?",
+  "answer": "No. We cannot ship electric bikes to Alaska or Hawaii. Electric bikes ship by ground only, and delivery takes 5 to 8 business days within the United States, where we ship. We ship within the United States only, and not to PO boxes."
+ },
+ {
+  "id": "kot2b",
+  "q": "How many charge cycles does the battery warranty cover?",
+  "answer": "The battery warranty covers 500 charge cycles or 2 years, whichever comes first. It is covered for that length of time only if the battery has a fault. A battery cannot be returned once it has been charged."
+ },
+ {
+  "id": "k5pxu",
+  "q": "Can I return a bike I bought online?",
+  "answer": "Yes. You can return a bike you bought online, within 30 days of delivery, as long as it has not been ridden outdoors. If the bike has a fault, we pay the return shipping. Otherwise return shipping costs $40. The refund reaches your card in 5 to 7 business days."
+ },
+ {
+  "id": "kxu8r",
+  "q": "Can I track my order online?",
+  "answer": "The help page does not mention online order tracking, but we email you when a pickup order is ready."
+ },
+ {
+  "id": "kvlg2",
+  "q": "If I return a bike, how much does it cost and when do I get my money back?",
+  "answer": "Return shipping costs $40 unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "k1c2m",
+  "q": "Is the chain covered if it wears out?",
+  "answer": "No, chains are not covered. Tires, brake pads and chains wear out and are not covered by the warranty."
+ },
+ {
+  "id": "k9dvs",
+  "q": "How do I know what size bike to get?",
+  "answer": "Every bike page on our site has a size chart by rider height, so check the chart for your height before you order. If the size turns out to be wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order. You can also test ride a bike at the shop for free, with photo ID and a credit card."
+ },
+ {
+  "id": "kyz5h",
+  "q": "Do you take trade-ins?",
+  "answer": "Yes. Bring a used bike to the shop for a trade-in quote. Quotes take about 15 minutes and are good for 7 days. Trade-in value is paid as store credit only. We do not take trade-ins by mail, and we do not take bikes with cracked frames."
+ },
+ {
+  "id": "k85fg",
+  "q": "How long do I have to return a helmet?",
+  "answer": "You can return a helmet within 30 days of delivery, but only if it is unworn."
+ },
+ {
+  "id": "kru3i",
+  "q": "How long is a trade-in quote valid?",
+  "answer": "A trade-in quote is good for 7 days. Quotes take about 15 minutes at the shop."
+ },
+ {
+  "id": "kh3yo",
+  "q": "My frame cracked after 4 years. I bought the bike new from you. Am I covered?",
+  "answer": "Yes. Frames are covered for 5 years for the first owner, and you bought it new from us. Keep your receipt."
+ },
+ {
+  "id": "klel8",
+  "q": "Do you service electric bikes?",
+  "answer": "We service electric bikes only if we sell the brand."
+ },
+ {
+  "id": "kpje8",
+  "q": "I am the second owner but I have the original receipt. Does the frame warranty apply?",
+  "answer": "No, the frame warranty covers only the first owner, so as a second owner you are not covered even with the original receipt. Frames are covered for 5 years and parts for 1 year, but only for the first owner."
+ },
+ {
+  "id": "kyvwx",
+  "q": "Do you price match?",
+  "answer": "Yes, we match a lower price from another US shop on the same bike and model year, if it is in stock there. Ask before you buy, or within 14 days after."
+ },
+ {
+  "id": "k17z4",
+  "q": "What does it cost to return a bike I just do not like?",
+  "answer": "You pay $40 return shipping if you simply do not like the bike, since we cover return shipping only for faulty bikes. The bike must be returned within 30 days of delivery and must not have been ridden outdoors. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "kb9qf",
+  "q": "What happens if nobody is home to sign for the delivery?",
+  "answer": "Someone must sign for a bike when it arrives, so the delivery needs a person to sign. The help page does not say what happens if nobody is home to sign, so for that case please email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "kdibp",
+  "q": "As the frame warranty is for life, is my 8-year-old frame covered?",
+  "answer": "No. The frame warranty is not for life. Frames are covered for 5 years, and parts for 1 year. The warranty is for the first owner only, and you should keep your receipt. An 8-year-old frame is outside the 5-year frame warranty, so it is not covered."
+ },
+ {
+  "id": "k09b6",
+  "q": "I bought my bike 3 weeks ago and just found it cheaper. Can you match the price?",
+  "answer": "No, price matches must be asked for before you buy or within 14 days after. Three weeks is too late, and the match must also be a lower price from another US shop for the same bike in the same model year."
+ },
+ {
+  "id": "kr9y8",
+  "q": "I am buying an $82 helmet. What will shipping cost?",
+  "answer": "Shipping will be free. Accessories ship for $6 but are free on orders over $75, and an $82 helmet is over that amount."
+ },
+ {
+  "id": "k5rzh",
+  "q": "Can I use a gift card at the shop?",
+  "answer": "Yes, gift cards can be used at the shop as well as online. They are sent by email and do not expire."
+ },
+ {
+  "id": "kf4z8",
+  "q": "Can I get a price match and still pay in installments?",
+  "answer": "The help page lists both, but it does not say whether they can be combined. Installments are available on orders over $500, paid in 4 monthly installments with no interest. The price match applies to a lower price from another US shop on the same bike and model year, if it is in stock there, and you must ask before you buy or within 14 days after. The help page does not say whether a price-matched order still qualifies for installments, so please ask help@ternstreet.example."
+ },
+ {
+  "id": "k29no",
+  "q": "Can I cancel a custom wheel order?",
+  "answer": "Custom-built wheels cannot be cancelled once the build has started. Before the build starts, the order can be cancelled free of charge until it ships. After it ships, it counts as a return."
+ }
+]

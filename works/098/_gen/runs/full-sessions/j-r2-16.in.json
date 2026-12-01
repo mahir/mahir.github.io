@@ -1,0 +1,217 @@
+[
+ {
+  "id": "kx6kx",
+  "q": "How soon can I pick up after ordering?",
+  "answer": "Pickup orders are ready within 2 business days after ordering, and we email you when yours is. Bring photo ID when you collect it. The shop is open Tuesday to Saturday, 10 to 6. We hold orders for 14 days."
+ },
+ {
+  "id": "kh5b3",
+  "q": "My order comes to $780. Is delivery free?",
+  "answer": "No, not at $780. Delivery costs $25 on orders under $800, and it is free only on orders over $800. Your order would therefore be charged the $25 delivery fee."
+ },
+ {
+  "id": "k5qix",
+  "q": "Since you ship worldwide, how long does delivery to Germany take?",
+  "answer": "We do not ship worldwide. We ship within the United States only, and not to PO boxes, so we cannot deliver to Germany. Someone must also sign for a bike when it arrives."
+ },
+ {
+  "id": "kca1y",
+  "q": "How much does shipping cost for a bike?",
+  "answer": "Bike delivery costs $25, and is free on orders over $800."
+ },
+ {
+  "id": "ky4ar",
+  "q": "As trade-ins are paid in cash, when would I get the money?",
+  "answer": "You will not get cash. Trade-in value is paid as store credit only, and the help page does not say when that credit is applied, so ask at the shop or email help@ternstreet.example."
+ },
+ {
+  "id": "k7xt6",
+  "q": "How long will you hold my pickup order, and what ID do I need?",
+  "answer": "We hold orders for 14 days, and you need to bring photo ID."
+ },
+ {
+  "id": "k57jo",
+  "q": "My order comes to $780. Is delivery free?",
+  "answer": "Delivery is not free at $780. Bike delivery costs $25, and it is free only on orders over $800."
+ },
+ {
+  "id": "k8rma",
+  "q": "If my frame cracks in year three, am I covered, and what do I need?",
+  "answer": "Yes, frames are covered for 5 years, so a crack in year three is within coverage, but only if you are the first owner. Keep your receipt, since the warranty depends on it."
+ },
+ {
+  "id": "kmgyr",
+  "q": "Do you accept American Express?",
+  "answer": "Yes. We take Visa, Mastercard, American Express and PayPal. Your card is charged when the order ships. Orders over $500 can also be paid in 4 monthly installments with no interest. We do not take checks, or cash for online orders."
+ },
+ {
+  "id": "ktiru",
+  "q": "My bike arrived with a bent wheel. Do I have to pay to send it back?",
+  "answer": "We pay return shipping if the bike has a fault. If the bike does not count as having a fault, return shipping costs $40. The return must be made within 30 days of delivery, and the bike must not have been ridden outdoors. The help page does not say whether arrival damage counts as a fault, so please email help@ternstreet.example, and we reply within 1 business day, to confirm before you send it back."
+ },
+ {
+  "id": "kaszo",
+  "q": "When can I call?",
+  "answer": "You can call 555-0142 during shop hours, which are Tuesday to Saturday, 10 to 6. You can also email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "kkqpw",
+  "q": "Can I leave my bike with you for winter storage?",
+  "answer": "The help page does not mention winter storage. We service any bicycle: a basic tune-up costs $60 and takes 2 days, and you must book it online. We take walk-ins only for flat tires. For storage questions, please email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kdk9x",
+  "q": "Can I return a bike after I have ridden it?",
+  "answer": "No. A bike can be returned only within 30 days of delivery, and only if it has not been ridden outdoors. Return shipping costs $40 unless the bike has a fault, in which case we pay it."
+ },
+ {
+  "id": "kfv5c",
+  "q": "Do you send gift cards in the mail?",
+  "answer": "No, gift cards are sent by email, in amounts from $25 to $500. They do not expire and can be used online and at the shop, but lost cards cannot be replaced."
+ },
+ {
+  "id": "kcew5",
+  "q": "Can I return a bike I bought online?",
+  "answer": "Yes. You can return a bike you bought online, within 30 days of delivery, as long as it has not been ridden outdoors. If the bike has a fault, we pay the return shipping. Otherwise return shipping costs $40. The refund reaches your card in 5 to 7 business days."
+ },
+ {
+  "id": "khmq3",
+  "q": "Can I cancel a custom wheel order?",
+  "answer": "No, custom-built wheels cannot be cancelled once the build has started. Before the build starts, you can still cancel free of charge until the order ships."
+ },
+ {
+  "id": "k8rqb",
+  "q": "I lost my gift card. Can you replace it?",
+  "answer": "No. Lost gift cards cannot be replaced. Gift cards also cannot be exchanged for cash, and they do not expire."
+ },
+ {
+  "id": "kvllc",
+  "q": "Is the shop open on Sundays?",
+  "answer": "No, the shop is open Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kzwq5",
+  "q": "How much does it cost to return a helmet compared with a bike?",
+  "answer": "Returning a helmet costs $8, because accessories have a return shipping fee of $8. Returning a bike costs $40, unless the bike has a fault, in which case we pay the return shipping."
+ },
+ {
+  "id": "kij3m",
+  "q": "I opened the box of a bike light but never used it. Can I return it?",
+  "answer": "Yes, if the light is unused and still in its packaging, you can return it within 30 days. Return shipping for accessories costs $8."
+ },
+ {
+  "id": "k22fd",
+  "q": "When will my card be charged?",
+  "answer": "Your card is charged when the order ships."
+ },
+ {
+  "id": "keo0e",
+  "q": "Can I track my order online?",
+  "answer": "The help page does not mention online order tracking, but we email you when a pickup order is ready."
+ },
+ {
+  "id": "kch7w",
+  "q": "Do you have a military discount?",
+  "answer": "Our help page does not mention a military discount, so please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "ko62e",
+  "q": "Do you offer theft insurance?",
+  "answer": "The help page does not mention theft insurance. Please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "keemh",
+  "q": "What is the minimum for free shipping on accessories?",
+  "answer": "Accessories ship free on orders over $75. Below that, accessories ship for $6."
+ },
+ {
+  "id": "k3syc",
+  "q": "What do you charge to fix a flat tire?",
+  "answer": "The help page does not give a price for fixing a flat tire, so please email help@ternstreet.example or phone 555-0142 during shop hours to ask. You can walk in for a flat tire, which is the only service we take as a walk-in. All other servicing must be booked online. For reference, a basic tune-up costs $60 and takes 2 days."
+ },
+ {
+  "id": "k0o84",
+  "q": "Are brake pads and the e-bike battery covered by warranty?",
+  "answer": "Brake pads are not covered. Tires, brake pads and chains wear out and are not covered by the warranty. The e-bike battery is covered for 2 years or 500 charge cycles, whichever comes first. Frames are covered for 5 years and other parts for 1 year, and the warranty is for the first owner only. Keep your receipt."
+ },
+ {
+  "id": "kqxpq",
+  "q": "I emailed you on Friday evening. When should I expect a reply?",
+  "answer": "We reply to emails within 1 business day. Our help page does not say exactly which days count as business days, so for an email sent on Friday evening, expect a reply by the next business day after that. The address is help@ternstreet.example. If you need an answer sooner, phone 555-0142 during shop hours, which are Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "k0nz6",
+  "q": "What is the minimum order for paying in installments?",
+  "answer": "Installment payments are available only on orders over $500. The plan is 4 monthly installments with no interest. An order of $500 or less cannot be paid in installments."
+ },
+ {
+  "id": "kex4g",
+  "q": "Since you answer questions on social media, why have you not replied to my message?",
+  "answer": "We do not answer questions on social media, so we did not see your message there. Please email help@ternstreet.example, and we reply within 1 business day. You can also phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kaxlm",
+  "q": "Can I pay part with a gift card and the rest with PayPal?",
+  "answer": "The help page does not say whether a gift card can be combined with another payment. We take Visa, Mastercard, American Express and PayPal, and gift cards can be used online and at the shop."
+ },
+ {
+  "id": "kzqjs",
+  "q": "Your site says delivery is free on all bikes. Why was I charged $25?",
+  "answer": "Delivery is free only on orders over $800, and bike delivery otherwise costs $25. Your order was below that threshold, so the $25 charge applies. Email help@ternstreet.example if you think it was charged in error."
+ },
+ {
+  "id": "kbesw",
+  "q": "How much is delivery, and how long does it take?",
+  "answer": "Delivery costs $25, and is free on orders over $800. Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, so roughly 5 to 7 business days in total for a standard bike. Electric bikes ship by ground only, so their delivery takes 5 to 8 business days. Someone must sign for the bike when it arrives."
+ },
+ {
+  "id": "k6cv8",
+  "q": "Since returns are free, how do I send my bike back?",
+  "answer": "Returns are not always free. If the bike has a fault, we pay the return shipping. Otherwise return shipping costs $40. The bike must be returned within 30 days of delivery and must not have been ridden outdoors. The help page does not describe how to arrange the return itself, so email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "kxf0d",
+  "q": "I live in Toronto. Can I order a bike from you?",
+  "answer": "No, we ship within the United States only, so we cannot deliver a bike to Toronto. Pickup at the shop is free, but it is at 18 Tern Street."
+ },
+ {
+  "id": "kkgh3",
+  "q": "Can I get a price match and still pay in installments?",
+  "answer": "The help page does not say whether a price match can be combined with installments. Please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "k6h87",
+  "q": "Do you ship to Canada?",
+  "answer": "No. We ship within the United States only."
+ },
+ {
+  "id": "kak32",
+  "q": "Can I pick up my order at the shop?",
+  "answer": "Yes, pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID, and note that we hold orders for 14 days."
+ },
+ {
+  "id": "kge34",
+  "q": "What do you charge to fix a flat tire?",
+  "answer": "Walk-ins are accepted only for flat tires, so you can bring one in without booking. The help page does not list a price for flat repairs, so email help@ternstreet.example or call 555-0142 during shop hours to ask what it costs."
+ },
+ {
+  "id": "k1hyd",
+  "q": "Who pays shipping if I need to swap sizes?",
+  "answer": "If the size is wrong, we exchange an unridden bike for another size within 30 days of delivery, and exchange shipping is free once per order. The bike must be unridden for the exchange. The help page does not say anything about other costs for an exchange beyond that free exchange shipping."
+ },
+ {
+  "id": "kc8e2",
+  "q": "How long does it take to put the bike together when it arrives?",
+  "answer": "About 20 minutes, to fit the front wheel, pedals and handlebar, with the tools included in the box."
+ },
+ {
+  "id": "kap6a",
+  "q": "Where is the shop?",
+  "answer": "The shop is at 18 Tern Street. It is open Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "k73p7",
+  "q": "Can I test ride a bike?",
+  "answer": "Yes. Test rides at the Tern Street shop are free. Bring photo ID and a credit card. Test rides are done at the shop, not at home."
+ }
+]

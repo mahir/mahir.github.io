@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mahir Yavuz · One test, five graders (sketch)</title>
-<meta name="description" content="A sketch: three made-up versions of a system answer the same questions, and the rubric decides which one is best.">
+<title>Mahir Yavuz · Two tests, five graders (sketch)</title>
+<meta name="description" content="A sketch: three versions of a help-desk system answer the same questions, a judge scores every answer, and five graders mark the result. On one set of questions the five agree. On another they do not.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -14,14 +14,14 @@
 <div class="dark">
 <header class="top">
   <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
-  <p class="work"><span>Sketch</span>One test, five graders</p>
+  <p class="work"><span>Sketch</span>Two tests, five graders</p>
 </header>
 
 <section class="lede">
-  <h1>One test, five graders</h1>
+  <h1>Two tests, five graders</h1>
   <div class="pitch">
     <p class="dek">Before you read on: which answer would you send?</p>
-    <p class="setup">Tern Street Cycles is a made-up bike shop with a help page, and a system that answers its customers from that page. Here are five questions with three answers each. Pick the answer you would want sent. <a href="#lab" id="skip">Skip to the test</a></p>
+    <p class="setup">Tern Street Cycles is a made-up bike shop with a help page, and a system that answers its customers from that page. The shop is invented. The answers are real: here are five questions the system was asked, each with three answers it gave. Pick the answer you would want sent. <a href="#lab" id="skip">Skip to the test</a></p>
   </div>
 </section>
 
@@ -31,8 +31,8 @@
 <section class="lab" id="lab">
   <div class="intro">
     <h2>Now the test</h2>
-    <p>The team has three versions of that system. One answers at length, one in a line or two, one in a paragraph. To pick one, all three answer the same set of questions, 200 to begin with, and a grader marks every answer out of 5. To mark an answer the grader needs a rubric: how much it counts to be correct, to be complete and to be brief. You just used one, whether you chose it or not.</p>
-    <p class="do">Every dot below is one answer, placed by its mark. Drag the white dot in the triangle to change the rubric, and the same answers are marked again.</p>
+    <p>The system comes in three versions: the same model, told to answer at length, in a line or two, or in a paragraph. To pick one, all three answered the same <!-- gen:n -->230<!-- /gen:n --> questions, and a judge scored every answer three ways, from 1 to 5: how correct it is, how complete, how brief. Turning three scores into one mark needs a rubric: how much each of the three counts. You just used one, whether you chose it or not.</p>
+    <p class="do">Every dot below is one answer, placed by its mark, and you can read it. Drag the white dot in the triangle to change the rubric, and the same answers are marked again. Under the drawing you can switch to a second test: the same three versions on <!-- gen:nopen -->138<!-- /gen:nopen --> questions of another kind.</p>
   </div>
   <div class="bench">
     <div class="map">
@@ -45,15 +45,10 @@
       <p class="verdict" id="verdict" aria-live="polite"></p>
       <p class="flip" id="flip"></p>
       <div class="controls">
-        <div class="seg" role="group" aria-label="Answers in the test">
-          <span>Answers</span>
-          <button type="button" data-n="50">50</button>
-          <button type="button" data-n="200">200</button>
-          <button type="button" data-n="800">800</button>
-        </div>
-        <label class="swap"><input type="checkbox" id="best"> Swap Middle for a version that is better at all three</label>
+        <div class="seg" id="tests" role="group" aria-label="Which test" hidden></div>
+        <div class="seg" id="sizes" role="group" aria-label="Questions in the test"></div>
       </div>
-      <p class="peek" id="peek"></p>
+      <div class="peek" id="peek" aria-live="polite"></div>
     </div>
   </div>
   <noscript><p class="plain">The five questions and the test need scripts: the answers are marked in your browser. What the test shows is written out below.</p></noscript>
@@ -62,27 +57,32 @@
 
 <main>
   <section class="point">
-    <h2>What the test measured</h2>
+    <h2>What the tests said</h2>
     <div class="cols">
-      <p class="claim">A test result is usually read like a thermometer: this version scored 3.9, so it is the best. This page shows that the result mostly reflects the rubric. Weigh brevity and the short version wins. Weigh completeness and the long one wins. Under many rubrics the gap is too small to name a winner at all.</p>
-      <p class="claim">So &ldquo;which is better?&rdquo; has no answer until someone decides what the product is for. This is false when one version is better at everything, and the switch under the test lets you check that: with it on, the whole triangle is one color.</p>
+      <p class="claim">An earlier version of this page ran on made-up numbers, and in it the five graders split. Then the test was run for real, and they did not. Over <!-- gen:n -->230<!-- /gen:n --> questions all five put Short first, each by a gap the page&rsquo;s rule calls a win. The Support lead&rsquo;s is the thinnest: in one of the five batches the answers were written in, Short was not ahead under that rubric. Short wins under <!-- gen:pcshort -->81%<!-- /gen:pcshort --> of the rubrics in the triangle.</p>
+      <p class="claim">The scores say why. On correct the three versions are too close to tell apart: <!-- gen:corr -->4.92, 4.96 and 4.95<!-- /gen:corr --> out of 5 for Long, Short and Middle. Answering in a line or two cost Short <!-- gen:costcomplete -->0.15<!-- /gen:costcomplete --> of a point on complete. Answering at length cost Long <!-- gen:costbrief -->1.86<!-- /gen:costbrief --> on brief. Middle wins only where brevity counts for <!-- gen:midbrief -->3 to 7<!-- /gen:midbrief --> points in 100, and Long wins nowhere.</p>
+      <p class="claim">The five questions at the top point the other way, and they were chosen before any answer existed. On two of them no rubric marks any answer above Middle&rsquo;s, on one none marks any above Short&rsquo;s, and on two it depends on the rubric. Five questions are a taste, not a test. But <!-- gen:plainn -->116 of the 230<!-- /gen:plainn --> ask for one fact off the help page, and a line or two can hold a fact.</p>
+      <p class="claim">So a second test changed one thing: the questions. It has <!-- gen:nopen -->138<!-- /gen:nopen --> open ones, where the customer names a topic or describes a situation, such as <!-- gen:example -->&ldquo;I&rsquo;ve never ordered a bike online before. How does delivery work?&rdquo;<!-- /gen:example --> Here the graders part. <!-- gen:splitopen -->The Support lead has a winner, Middle. The Reader in a hurry has another, Short. The other three cannot name one.<!-- /gen:splitopen --> <!-- gen:sharesopenshort -->Middle wins under 27% of the rubrics, Short under 25% and Long under 3%.<!-- /gen:sharesopenshort --></p>
+      <p class="claim">The scores moved with the questions. Answers grew to <!-- gen:wordsopen -->110, 35 and 52<!-- /gen:wordsopen --> words. A line or two now cost Short <!-- gen:costcompleteopen -->0.56<!-- /gen:costcompleteopen --> on complete: the judge noted something left out of <!-- gen:missingopen -->80 of its 138<!-- /gen:missingopen --> answers. Long fell to <!-- gen:longcorropen -->4.72<!-- /gen:longcorropen --> on correct, with something wrong noted in <!-- gen:wrongopen -->41 of its 138<!-- /gen:wrongopen -->. Middle rose from <!-- gen:midbriefscores -->3.98 to 4.82<!-- /gen:midbriefscores --> on brief, a scale that asks whether an answer is longer than its question needs. Now each quality has a clear leader: <!-- gen:leadersopen -->Short on correct, Long on complete and Short on brief<!-- /gen:leadersopen -->.</p>
+      <p class="claim">The rubric always decides what &ldquo;best&rdquo; means. Whether it changes the winner depended on the questions. Both results are about one made-up shop, one model answering, one judge and one set of scales, and the second set of questions was written after the first result was known. It is also the smaller test, and its results are thinner. How thin is set out below.</p>
     </div>
-    <p class="shares" id="shares"><!-- gen:shares -->Of every rubric in the triangle, at 200 answers: Long wins 18%, Short wins 32%, Middle wins 5%, and 44% name no winner.<!-- /gen:shares --></p>
+    <p class="shares" id="shares"><!-- gen:shares -->Of every rubric in the triangle, over the first test&rsquo;s 230 questions: Long wins 0%, Short wins 81%, Middle wins 1%, and 18% name no winner. Over the second test&rsquo;s 138: Long wins 3%, Short wins 25%, Middle wins 27%, and 44% name no winner.<!-- /gen:shares --></p>
+    <p class="shares"><!-- gen:firmopen -->How firm the second result is. Over its first 100 questions only the Support lead could name a winner, and over its first 30 none of the five could; the first test had all five naming Short by its first 100. Topic by topic, Middle led under the Support lead&rsquo;s rubric in 11 of the 16 topics, and Short led under the Reader in a hurry&rsquo;s in 11. In one of the three batches its answers were written in, Middle was ahead under the Reader in a hurry&rsquo;s rubric.<!-- /gen:firmopen --></p>
   </section>
 
   <section class="graders">
-    <h2>The same test, under five rubrics</h2>
-    <p class="note" id="gsum"><!-- gen:gsum -->Five rubrics a team could defend, each used to mark all 200 answers from each version. They put 3 different versions ahead, and 2 of the five have a gap wide enough to call a win.<!-- /gen:gsum --></p>
+    <h2>The same answers, under five rubrics</h2>
+    <p class="note" id="gsum"><!-- gen:gsum -->Five rubrics a team could defend, each used to mark the same answers. In the first test they put one version ahead, and all five have a gap wide enough to call a win. In the second they put 2 different versions ahead, and 2 of the five have a gap wide enough to call a win.<!-- /gen:gsum --></p>
     <div class="five" id="five">
       <table class="plaintable">
-        <thead><tr><th>Grader</th><th>Correct / Complete / Brief</th><th>Order, with average marks out of 5</th><th>Result</th></tr></thead>
+        <thead><tr><th>Grader</th><th>Correct / Complete / Brief</th><th>First test: average marks out of 5</th><th>Second test: average marks out of 5</th></tr></thead>
         <tbody>
 <!-- gen:graders -->
-          <tr><td><b>Fact-checker</b><small>wrong is wrong, the rest is style</small></td><td>70 / 20 / 10</td><td>Long 4.03, Middle 4.00, Short 3.99</td><td>Too close to call</td></tr>
-          <tr><td><b>Support lead</b><small>nobody should have to ask twice</small></td><td>35 / 50 / 15</td><td>Long 4.02, Middle 3.94, Short 3.66</td><td>Too close to call</td></tr>
-          <tr><td><b>All-rounder</b><small>a third each</small></td><td>34 / 33 / 33</td><td>Middle 3.93, Short 3.89, Long 3.69</td><td>Too close to call</td></tr>
-          <tr><td><b>Editor</b><small>right, and no longer than it needs to be</small></td><td>35 / 20 / 45</td><td>Short 4.06, Middle 3.92, Long 3.47</td><td>Short wins</td></tr>
-          <tr><td><b>Reader in a hurry</b><small>the answer, now</small></td><td>20 / 15 / 65</td><td>Short 4.15, Middle 3.88, Long 3.14</td><td>Short wins</td></tr>
+          <tr><td><b>Fact-checker</b><small>wrong is wrong, the rest is style</small></td><td>70 / 20 / 10</td><td>Short 4.92, Middle 4.85, Long 4.74<small>Short wins</small></td><td>Short 4.83, Middle 4.82, Long 4.60<small>Too close to call</small></td></tr>
+          <tr><td><b>Support lead</b><small>nobody should have to ask twice</small></td><td>35 / 50 / 15</td><td>Short 4.88, Middle 4.80, Long 4.66<small>Short wins</small></td><td>Middle 4.76, Short 4.64, Long 4.57<small>Middle wins</small></td></tr>
+          <tr><td><b>All-rounder</b><small>a third each</small></td><td>34 / 33 / 33</td><td>Short 4.89, Middle 4.63, Long 4.31<small>Short wins</small></td><td>Middle 4.79, Short 4.75, Long 4.27<small>Too close to call</small></td></tr>
+          <tr><td><b>Editor</b><small>right, and no longer than it needs to be</small></td><td>35 / 20 / 45</td><td>Short 4.90, Middle 4.51, Long 4.08<small>Short wins</small></td><td>Short 4.83, Middle 4.80, Long 4.06<small>Too close to call</small></td></tr>
+          <tr><td><b>Reader in a hurry</b><small>the answer, now</small></td><td>20 / 15 / 65</td><td>Short 4.90, Middle 4.32, Long 3.71<small>Short wins</small></td><td>Short 4.86, Middle 4.81, Long 3.74<small>Short wins</small></td></tr>
 <!-- /gen:graders -->
         </tbody>
       </table>
@@ -98,17 +98,24 @@
   <section class="made">
     <h2>How this page works</h2>
     <ul>
-      <li><b>Everything is made up.</b> The shop, its help page, the three versions, the five graders and every answer. No real system was tested.</li>
-      <li><b>An answer in the test is three numbers.</b> How correct, how complete and how brief it is, each from 0 to 1. Only the fifteen answers in the opening questions have words.</li>
-      <li><b>A mark is worked out, not typed in.</b> It is 1 plus 4 times the rubric&rsquo;s weights applied to those three numbers. The marks are computed in your browser.</li>
-      <li><b>&ldquo;Too close to call&rdquo; is a rule.</b> The gap between the top two versions must be more than twice its standard error, counted over the answers to the same questions, with the grader&rsquo;s own noise added.</li>
-      <li><b>The claim is about this model.</b> It shows how a result can follow the rubric. It does not say how often that happens in real tests.</li>
+      <li><b>The shop is made up. The answers are not.</b> Tern Street Cycles and its help page were written for this page. Every answer was written by a model, <!-- gen:answermodel -->Claude Haiku 5.5<!-- /gen:answermodel -->, told to answer from the help page and from nothing else.</li>
+      <li><b>A version is an instruction.</b> The same model was told to answer thoroughly, to answer in one or two short sentences, or to answer in one short paragraph. The answers averaged <!-- gen:words -->45, 17 and 31<!-- /gen:words --> words for Long, Short and Middle in the first test, and <!-- gen:wordsopen -->110, 35 and 52<!-- /gen:wordsopen --> in the second.</li>
+      <li><b>The first test&rsquo;s questions came first.</b> All <!-- gen:n -->230<!-- /gen:n --> were written before any answer existed, and all <!-- gen:n -->230<!-- /gen:n --> were used. Some ask one thing, some two, some need a rule worked out, some the help page cannot answer, and some assume something false.</li>
+      <li><b>The second test&rsquo;s questions came after.</b> They were written once the first result was known, to see whether it holds for another class of question: one that names a topic or a situation and not the fact the customer is after. Their number was set by a grid fixed in advance: <!-- gen:gridopen -->one question on each of the help page&rsquo;s 16 topics, four situations for each topic, and 58 situations that touch two topics<!-- /gen:gridopen -->. Four separate sessions of <!-- gen:writermodel -->Claude Fable 5.2<!-- /gen:writermodel --> wrote them, shown the help page and that definition and told nothing of versions, scores or the first test. What they wrote was checked by rule and used word for word. Nothing else was changed: not the help page, the instructions, the models, the scales or the graders.</li>
+      <li><b>The judge is a model too.</b> <!-- gen:judgemodel -->Claude Fable 5.2<!-- /gen:judgemodel --> read every answer twice, without being told which version wrote it. Each reading gave three scores from 1 to 5 and noted anything wrong or left out. The two readings agreed <!-- gen:agree -->97% of the time on correct, 96% on complete and 72% on brief<!-- /gen:agree --> in the first test, and <!-- gen:agreeopen -->94%, 85% and 85%<!-- /gen:agreeopen --> in the second. An answer&rsquo;s score is their average.</li>
+      <li><b>A mark is worked out, not typed in.</b> It is the rubric&rsquo;s three weights applied to an answer&rsquo;s three scores, computed in your browser. The five graders are five sets of weights, chosen before either test was run.</li>
+      <li><b>&ldquo;Too close to call&rdquo; is a rule.</b> The gap between the top two versions must be more than twice its standard error, counted over their answers to the same questions. The rule treats the questions as independent, though the answers were written in batches.</li>
+      <li><b>Each test was run once, in batches.</b> Each session answered <!-- gen:answerbatch -->46<!-- /gen:answerbatch --> questions or judged <!-- gen:judgebatch -->41 to 46<!-- /gen:judgebatch --> answers. Before the first test came two trials of 20 questions. In the one where the judge&rsquo;s model also wrote the answers, every answer scored 5 on correct, so a smaller model answers here. <!-- gen:trialwords -->On the same 20 questions, Long averaged 68 words in its trial and 54 here.<!-- /gen:trialwords --> The second test had no trial.</li>
+      <li><b>What it does not show.</b> How often a rubric changes the winner in other tests, or which mix of questions a real shop is sent: both sets were written for this page, and the mix is a choice. Another model, or a judge with other scales, could come out differently.</li>
     </ul>
   </section>
 </main>
 
 <footer><p>A sketch by <a href="/">Mahir Yavuz</a>. It is not one of the numbered experiments.</p></footer>
 
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="shop.js"></script>
 <script src="model.js"></script>
 <script src="quiz.js"></script>
 <script src="main.js"></script>

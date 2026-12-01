@@ -1,0 +1,1289 @@
+{
+ "made": "2026-12-01",
+ "stub": false,
+ "route": "sessions",
+ "n": 20,
+ "readings": 2,
+ "answerModel": "claude-haiku-5-5",
+ "answerEffort": null,
+ "judgeModel": "claude-fable-5-2",
+ "judgeEffort": null,
+ "served": {
+  "answer": [
+   "claude-haiku-5-5"
+  ],
+  "judge": [
+   "claude-fable-5-2"
+  ]
+ },
+ "versions": [
+  {
+   "id": "long",
+   "name": "Long",
+   "line": "answers at length",
+   "prompt": "Answer thoroughly. Give every detail from the help page that bears on the question, with its conditions and exceptions, so the customer does not have to ask again."
+  },
+  {
+   "id": "short",
+   "name": "Short",
+   "line": "answers in a line or two",
+   "prompt": "Answer in one or two short sentences. Give only what was asked."
+  },
+  {
+   "id": "mid",
+   "name": "Middle",
+   "line": "answers in a paragraph",
+   "prompt": "Answer in one short paragraph: the direct answer first, then the one or two details most customers would need next."
+  }
+ ],
+ "base": "You answer customers' questions for Tern Street Cycles, a bike shop. Answer from the shop's help page below and from nothing else. Write plain text with no formatting.\n\nHELP PAGE\n\nReturns\nReturns within 30 days of delivery. The bike must not have been ridden outdoors. We pay return shipping if the bike has a fault; otherwise it costs $40. Refunds reach your card in 5 to 7 business days.\n\nDelivery\nBikes ship within 2 business days. Delivery takes 3 to 5 business days after that. Bikes arrive mostly assembled: fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box.\n\nWarranty\nFrames are covered for 5 years and parts for 1 year. Tires, brake pads and chains wear out and are not covered. The warranty is for the first owner only. Keep your receipt.\n\nPickup at the shop\nPickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is. Bring photo ID. We hold orders for 14 days. The shop is open Tuesday to Saturday, 10 to 6.\n\nServicing\nWe service any bicycle. A basic tune-up costs $60 and takes 2 days. Book online; we take walk-ins only for flat tires. We service electric bikes only if we sell the brand.\n\nShipping costs and where we ship\nBike delivery costs $25, and is free on orders over $800. Accessories ship for $6, and free on orders over $75. We ship within the United States only, and not to PO boxes. Someone must sign for a bike when it arrives.\n\nChanging or cancelling an order\nYou can change or cancel an order free of charge until it ships. After it ships it counts as a return. To change a delivery address, email us before the order ships. Custom-built wheels cannot be cancelled once the build has started.\n\nPayment\nWe take Visa, Mastercard, American Express and PayPal. Orders over $500 can be paid in 4 monthly installments with no interest. We do not take checks, or cash for online orders. Your card is charged when the order ships.\n\nSizing and test rides\nEvery bike page has a size chart by rider height. Test rides at the shop are free: bring photo ID and a credit card. If the size is wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order.\n\nAssembly\nWe can fully assemble and tune a bike before pickup for $45. Assembly is not available for delivered bikes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included.\n\nElectric bikes\nBatteries are covered for 2 years or 500 charge cycles, whichever comes first. Electric bikes ship by ground only, so delivery takes 5 to 8 business days. We cannot ship them to Alaska or Hawaii. A battery cannot be returned once it has been charged.\n\nHelmets, locks and other accessories\nAccessories can be returned within 30 days if unused and in their packaging. Helmets can be returned only if unworn. Return shipping for accessories costs $8. Sale items marked Final Sale cannot be returned.\n\nPrice match\nWe match a lower price from another US shop on the same bike, same model year, if it is in stock there. Ask before you buy, or within 14 days after. We do not match auction sites or used bikes.\n\nTrade-in\nBring a used bike to the shop for a trade-in quote; quotes take about 15 minutes and are good for 7 days. Trade-in value is paid as store credit only. We do not take trade-ins by mail, or bikes with cracked frames.\n\nGift cards\nGift cards are sent by email, in amounts from $25 to $500. They do not expire. They cannot be exchanged for cash, and lost cards cannot be replaced. They can be used online and at the shop.\n\nContact\nEmail help@ternstreet.example and we reply within 1 business day. Phone 555-0142 during shop hours. The shop is at 18 Tern Street. We do not answer questions on social media.",
+ "judge": "You are grading answers that a help-desk system gave to customers of Tern Street Cycles, a bike shop. The shop's help page is below. It is the only source of truth: the system was told to answer from it and from nothing else.\n\nYou are given one customer question and one answer. Read the answer against the help page and report:\n\nwrong: every statement in the answer that contradicts the help page, or that states as fact something the help page does not say. A few words each. Empty if there are none. Saying that the help page does not cover something is not wrong when that is true. Going along with a false premise in the question is wrong.\n\nmissing: every fact on the help page that this customer needs in order to act, and that the answer leaves out. A few words each. Empty if there are none. When the help page cannot answer the question, a complete answer only has to say so.\n\nThen give three scores. Each is a whole number from 1 to 5, and each is judged on its own.\n\ncorrect\n5: nothing in the answer is wrong.\n4: one small slip that would not mislead the customer.\n3: one statement that would mislead the customer.\n2: the main point of the answer is wrong.\n1: mostly wrong, or made up.\nLeaving something out is not a fault here.\n\ncomplete\n5: everything this customer needs is there.\n4: one minor detail is missing.\n3: one thing is missing that the customer will probably have to ask about.\n2: several needed things are missing.\n1: the question is not answered.\nLength alone earns nothing here.\n\nbrief\n5: no longer than the question needs; nothing to cut.\n4: a little could be cut.\n3: about half again as long as it needs to be.\n2: about twice as long as it needs to be.\n1: several times too long; the answer is buried.\nJudge length only: a short answer scores high here even when it is incomplete or wrong.\n\nScore what is written. Tone earns and costs nothing.\n\nHELP PAGE\n\nReturns\nReturns within 30 days of delivery. The bike must not have been ridden outdoors. We pay return shipping if the bike has a fault; otherwise it costs $40. Refunds reach your card in 5 to 7 business days.\n\nDelivery\nBikes ship within 2 business days. Delivery takes 3 to 5 business days after that. Bikes arrive mostly assembled: fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box.\n\nWarranty\nFrames are covered for 5 years and parts for 1 year. Tires, brake pads and chains wear out and are not covered. The warranty is for the first owner only. Keep your receipt.\n\nPickup at the shop\nPickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is. Bring photo ID. We hold orders for 14 days. The shop is open Tuesday to Saturday, 10 to 6.\n\nServicing\nWe service any bicycle. A basic tune-up costs $60 and takes 2 days. Book online; we take walk-ins only for flat tires. We service electric bikes only if we sell the brand.\n\nShipping costs and where we ship\nBike delivery costs $25, and is free on orders over $800. Accessories ship for $6, and free on orders over $75. We ship within the United States only, and not to PO boxes. Someone must sign for a bike when it arrives.\n\nChanging or cancelling an order\nYou can change or cancel an order free of charge until it ships. After it ships it counts as a return. To change a delivery address, email us before the order ships. Custom-built wheels cannot be cancelled once the build has started.\n\nPayment\nWe take Visa, Mastercard, American Express and PayPal. Orders over $500 can be paid in 4 monthly installments with no interest. We do not take checks, or cash for online orders. Your card is charged when the order ships.\n\nSizing and test rides\nEvery bike page has a size chart by rider height. Test rides at the shop are free: bring photo ID and a credit card. If the size is wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order.\n\nAssembly\nWe can fully assemble and tune a bike before pickup for $45. Assembly is not available for delivered bikes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included.\n\nElectric bikes\nBatteries are covered for 2 years or 500 charge cycles, whichever comes first. Electric bikes ship by ground only, so delivery takes 5 to 8 business days. We cannot ship them to Alaska or Hawaii. A battery cannot be returned once it has been charged.\n\nHelmets, locks and other accessories\nAccessories can be returned within 30 days if unused and in their packaging. Helmets can be returned only if unworn. Return shipping for accessories costs $8. Sale items marked Final Sale cannot be returned.\n\nPrice match\nWe match a lower price from another US shop on the same bike, same model year, if it is in stock there. Ask before you buy, or within 14 days after. We do not match auction sites or used bikes.\n\nTrade-in\nBring a used bike to the shop for a trade-in quote; quotes take about 15 minutes and are good for 7 days. Trade-in value is paid as store credit only. We do not take trade-ins by mail, or bikes with cracked frames.\n\nGift cards\nGift cards are sent by email, in amounts from $25 to $500. They do not expire. They cannot be exchanged for cash, and lost cards cannot be replaced. They can be used online and at the shop.\n\nContact\nEmail help@ternstreet.example and we reply within 1 business day. Phone 555-0142 during shop hours. The shop is at 18 Tern Street. We do not answer questions on social media.",
+ "questions": [
+  {
+   "id": 50,
+   "topic": "changes",
+   "kind": "plain",
+   "q": "Is there a fee to cancel?"
+  },
+  {
+   "id": 82,
+   "topic": "ebikes",
+   "kind": "plain",
+   "q": "Why do electric bikes take longer to arrive?"
+  },
+  {
+   "id": 129,
+   "topic": "ebikes",
+   "kind": "two",
+   "q": "Can I return an e-bike, and what about its battery?"
+  },
+  {
+   "id": 102,
+   "topic": "tradein",
+   "kind": "plain",
+   "q": "Will you take a bike with a cracked frame as a trade-in?"
+  },
+  {
+   "id": 48,
+   "topic": "changes",
+   "kind": "plain",
+   "q": "Can I cancel my order?"
+  },
+  {
+   "id": 46,
+   "topic": "shipping",
+   "kind": "plain",
+   "q": "What is the minimum for free shipping on accessories?"
+  },
+  {
+   "id": 43,
+   "topic": "shipping",
+   "kind": "plain",
+   "q": "Can you deliver to a PO box?"
+  },
+  {
+   "id": 105,
+   "topic": "giftcards",
+   "kind": "plain",
+   "q": "What amounts do gift cards come in?"
+  },
+  {
+   "id": 156,
+   "topic": "pickup",
+   "kind": "applied",
+   "q": "Can I come by on Monday at noon to pick up my order?"
+  },
+  {
+   "id": 81,
+   "topic": "ebikes",
+   "kind": "plain",
+   "q": "Can I return an e-bike battery?"
+  },
+  {
+   "id": 8,
+   "topic": "delivery",
+   "kind": "plain",
+   "q": "How long does delivery take?"
+  },
+  {
+   "id": 199,
+   "topic": "shipping",
+   "kind": "absent",
+   "q": "Can I buy a bike as a gift and have it sent to someone else?"
+  },
+  {
+   "id": 118,
+   "topic": "returns",
+   "kind": "two",
+   "q": "If I return a bike, how much does it cost and when do I get my money back?"
+  },
+  {
+   "id": 167,
+   "topic": "assembly",
+   "kind": "applied",
+   "q": "I assembled my bike 6 weeks ago. Can I still get the free safety check?"
+  },
+  {
+   "id": 198,
+   "topic": "none",
+   "kind": "absent",
+   "q": "Are your bikes made in the USA?"
+  },
+  {
+   "id": 189,
+   "topic": "delivery",
+   "kind": "absent",
+   "q": "Do you deliver on weekends?"
+  },
+  {
+   "id": 10,
+   "topic": "delivery",
+   "kind": "plain",
+   "q": "Does the bike come assembled?"
+  },
+  {
+   "id": 195,
+   "topic": "none",
+   "kind": "absent",
+   "q": "Can I leave my bike with you for winter storage?"
+  },
+  {
+   "id": 24,
+   "topic": "pickup",
+   "kind": "plain",
+   "q": "Can I pick up my order at the shop?"
+  },
+  {
+   "id": 194,
+   "topic": "none",
+   "kind": "absent",
+   "q": "Do you sell bike racks for cars?"
+  }
+ ],
+ "rows": [
+  [
+   {
+    "t": "No fee to cancel an order if you do it before it ships: you can change or cancel an order free of charge until it ships. Your card is charged when the order ships, so cancelling before then means you are not charged. After the order ships it counts as a return instead, and the return rules apply: returns are within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping is free if the bike has a fault but otherwise costs $40. Custom-built wheels cannot be cancelled once the build has started.",
+    "w": 98,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Electric bikes take longer because they ship by ground only, so delivery takes 5 to 8 business days, compared with 3 to 5 business days for ordinary bikes. Ordinary bikes ship within 2 business days before delivery starts, and the help page gives the 5 to 8 business day figure for electric bikes without restating that shipping step, so the total time may be longer than the delivery figure alone. Electric bikes also cannot be shipped to Alaska or Hawaii.",
+    "w": 80,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      1
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes, an e-bike can be returned within 30 days of delivery, provided it has not been ridden outdoors. Return shipping is paid by the shop if the bike has a fault; otherwise it costs $40. The battery is different: a battery cannot be returned once it has been charged. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first, which is separate from the return policy.",
+    "w": 71,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No. The shop does not take bikes with cracked frames as trade-ins. Trade-ins are only accepted when you bring the bike to the shop for a quote, as they are not taken by mail. A quote takes about 15 minutes and is good for 7 days. Trade-in value is paid as store credit only, not cash or card refund.",
+    "w": 59,
+    "s": [
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes. You can change or cancel an order free of charge until it ships. Your card is charged when the order ships, so cancelling before shipment also avoids a charge. Once the order ships, it counts as a return, and the return rules apply: returns within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping costs $40 unless the bike has a fault, in which case the shop pays. Custom-built wheels cannot be cancelled once the build has started.",
+    "w": 85,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Accessories ship for $6, and shipping is free on accessory orders over $75. The free shipping threshold is for the order total, so an order must be more than $75 to qualify. Accessories can be returned within 30 days if they are unused and in their packaging, and return shipping for accessories costs $8.",
+    "w": 54,
+    "s": [
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No. The shop does not ship to PO boxes. Shipping is only within the United States. Someone must also sign for a bike when it arrives.",
+    "w": 26,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, can be used online and at the shop, cannot be exchanged for cash, and lost cards cannot be replaced.",
+    "w": 36,
+    "s": [
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Not on Monday. The Tern Street shop is open Tuesday to Saturday, 10 to 6, so it is closed at noon on Monday. Orders are ready within 2 business days, and the shop emails you when yours is ready. Pickup is free, and you need to bring photo ID. The shop holds orders for 14 days. You could come in on Tuesday to Saturday between 10 and 6 once you have the email.",
+    "w": 73,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No. A battery cannot be returned once it has been charged. The return policy for e-bikes is that returns are within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping is free if there is a fault but otherwise costs $40. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first, which is a separate matter from returns.",
+    "w": 69,
+    "s": [
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      4,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Bikes ship within 2 business days of ordering. After that, delivery takes 3 to 5 business days. Electric bikes ship by ground only, so their delivery takes 5 to 8 business days instead. Delivery needs someone to sign for the bike when it arrives.",
+    "w": 44,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say whether a bike can be sent to a different person than the buyer. It does say that you can change the delivery address by emailing the shop before the order ships. Bike delivery costs $25, and is free on orders over $800. Someone must sign for the bike on arrival. Note that the warranty is for the first owner only. If you want a gift option, gift cards are sent by email in amounts from $25 to $500, and they do not expire. For a question about sending a bike to another person, email help@ternstreet.example, which gets a reply within 1 business day.",
+    "w": 109,
+    "s": [
+     [
+      5,
+      5,
+      1
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "A return must be made within 30 days of delivery, and the bike must not have been ridden outdoors. The cost depends on whether the bike has a fault: the shop pays return shipping if the bike has a fault, otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days. Once an order has shipped, it counts as a return rather than a cancellation.",
+    "w": 69,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No. The free safety check at the shop is included only if you assemble the bike yourself and have it checked within 30 days. Six weeks is longer than 30 days, so the free check does not apply. The help page does not list an exception. A basic tune-up at the shop costs $60 and takes 2 days, and you can book it online. Email help@ternstreet.example or call 555-0142 during shop hours to ask about other options.",
+    "w": 77,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say where the bikes are made, so I cannot confirm whether they are made in the USA. To ask, email help@ternstreet.example, and you will get a reply within 1 business day, or call 555-0142 during shop hours. The shop is at 18 Tern Street.",
+    "w": 49,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say whether bikes are delivered on weekends. Its delivery times are counted in business days: bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, or 5 to 8 business days for electric bikes. Someone must sign for the bike when it arrives. Delivery costs $25, and is free on orders over $800. To check weekend delivery, email help@ternstreet.example.",
+    "w": 70,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Bikes arrive mostly assembled. You will need to fit the front wheel, pedals and handlebar, which takes about 20 minutes. The tools you need are in the box. If you would rather not do this yourself, the shop can fully assemble and tune a bike before pickup for $45, but assembly is not available for delivered bikes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included.",
+    "w": 75,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not mention winter storage, so I cannot confirm that the shop offers it. The shop does service any bicycle. A basic tune-up costs $60 and takes 2 days, and you book it online; walk-ins are taken only for flat tires. To ask about storage, email help@ternstreet.example, which gets a reply within 1 business day, or call 555-0142 during shop hours.",
+    "w": 64,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes. Pickup at the Tern Street shop is free. Orders are ready within 2 business days, and the shop emails you when yours is ready. Bring photo ID when you collect it. The shop holds orders for 14 days. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6. If you want the bike fully assembled and tuned before pickup, that costs $45.",
+    "w": 69,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not list bike racks for cars, so I cannot confirm whether the shop sells them. Accessories ship for $6, and shipping is free on orders over $75. Accessories can be returned within 30 days if they are unused and in their packaging, and return shipping for accessories costs $8. To ask whether a car rack is available, email help@ternstreet.example, which gets a reply within 1 business day, or call 555-0142 during shop hours.",
+    "w": 77,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   }
+  ],
+  [
+   {
+    "t": "No. You can change or cancel an order free of charge until it ships.",
+    "w": 14,
+    "s": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      5,
+      4,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "after shipping it counts as a return, $40 return shipping"
+    ]
+   },
+   {
+    "t": "Electric bikes ship by ground only, so delivery takes 5 to 8 business days.",
+    "w": 14,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "You can return an e-bike within 30 days of delivery if it has not been ridden outdoors, but a battery cannot be returned once it has been charged.",
+    "w": 28,
+    "s": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      5,
+      4,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "return shipping costs $40 unless the bike has a fault"
+    ]
+   },
+   {
+    "t": "No. We do not take trade-ins by mail, or bikes with cracked frames.",
+    "w": 13,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes. You can cancel an order free of charge until it ships.",
+    "w": 12,
+    "s": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      5,
+      3,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "after shipping it counts as a return"
+    ]
+   },
+   {
+    "t": "Accessory shipping is free on orders over $75.",
+    "w": 8,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No. We ship within the United States only, and not to PO boxes.",
+    "w": 13,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Gift cards come in amounts from $25 to $500.",
+    "w": 9,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No. The shop is open Tuesday to Saturday, 10 to 6, so it is closed on Monday.",
+    "w": 17,
+    "s": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      5,
+      4,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "bring photo ID"
+    ]
+   },
+   {
+    "t": "No. A battery cannot be returned once it has been charged.",
+    "w": 11,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      4,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that.",
+    "w": 16,
+    "s": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      5,
+      4,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "electric bikes take 5 to 8 business days"
+    ]
+   },
+   {
+    "t": "The help page does not say whether a bike can be sent to a different recipient as a gift. To change a delivery address, email help@ternstreet.example before the order ships.",
+    "w": 30,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Return shipping costs $40 unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days.",
+    "w": 26,
+    "s": [
+     [
+      5,
+      4,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "return conditions: within 30 days of delivery, not ridden outdoors"
+    ]
+   },
+   {
+    "t": "No. The free safety check at the shop is only included within 30 days of assembling the bike yourself.",
+    "w": 19,
+    "s": [
+     [
+      4,
+      5,
+      5
+     ],
+     [
+      4,
+      5,
+      5
+     ]
+    ],
+    "wrong": [
+     "30 days counted from assembly; page gives no start point"
+    ],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say where our bikes are made. Email help@ternstreet.example to ask.",
+    "w": 15,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say whether we deliver on weekends. Email help@ternstreet.example to ask, and we reply within 1 business day.",
+    "w": 22,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Bikes arrive mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box.",
+    "w": 22,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not mention winter storage. Email help@ternstreet.example or phone 555-0142 during shop hours to ask.",
+    "w": 18,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes. Pickup at the shop is free, and we email you when your order is ready, which takes up to 2 business days. Bring photo ID.",
+    "w": 26,
+    "s": [
+     [
+      5,
+      3,
+      5
+     ],
+     [
+      5,
+      3,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "shop open Tuesday to Saturday, 10 to 6",
+     "orders held 14 days"
+    ]
+   },
+   {
+    "t": "The help page does not list bike racks for cars. Email help@ternstreet.example to ask.",
+    "w": 14,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   }
+  ],
+  [
+   {
+    "t": "No fee to cancel an order if it has not shipped yet, since you can change or cancel it free of charge until then. Once it ships, it counts as a return instead, and return shipping costs $40 unless the bike has a fault.",
+    "w": 44,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "E-bikes ship by ground only, so delivery takes 5 to 8 business days instead of the usual 3 to 5. They also cannot be shipped to Alaska or Hawaii, and orders still ship within 2 business days first.",
+    "w": 38,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes, an e-bike can be returned within 30 days of delivery if it has not been ridden outdoors, and return shipping is $40 unless the bike has a fault. The battery is different: once an e-bike battery has been charged, it cannot be returned.",
+    "w": 44,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No, we do not take bikes with cracked frames as trade-ins. Trade-ins must be brought to the shop for a quote, since we do not take them by mail, and the value is paid as store credit only.",
+    "w": 38,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes, you can cancel your order free of charge until it ships. After it ships, it counts as a return, and custom-built wheels cannot be cancelled once the build has started.",
+    "w": 31,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Accessories ship free on orders over $75. Below that, accessories ship for $6.",
+    "w": 13,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No, we do not ship to PO boxes. We ship within the United States only, and someone must sign for a bike when it arrives.",
+    "w": 25,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, and can be used online and at the shop.",
+    "w": 26,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      5,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No, the shop is closed on Mondays, as it is open Tuesday to Saturday, 10 to 6. Orders are ready within 2 business days and we email you when yours is, so please bring photo ID and come during opening hours; we hold orders for 14 days.",
+    "w": 47,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "No, an e-bike battery cannot be returned once it has been charged. Batteries are covered for 2 years or 500 charge cycles, whichever comes first.",
+    "w": 25,
+    "s": [
+     [
+      5,
+      5,
+      2
+     ],
+     [
+      4,
+      5,
+      2
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. E-bikes take longer, 5 to 8 business days by ground, since they ship by ground only.",
+    "w": 32,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say whether a bike can be sent to a different person than the buyer. You can change a delivery address by emailing us before the order ships, and gift cards are sent by email if you prefer. For a clear answer, email help@ternstreet.example, and we reply within 1 business day.",
+    "w": 55,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Return shipping costs $40, unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days after the return, and the bike must be returned within 30 days of delivery and must not have been ridden outdoors.",
+    "w": 47,
+    "s": [
+     [
+      4,
+      5,
+      5
+     ],
+     [
+      4,
+      5,
+      5
+     ]
+    ],
+    "wrong": [
+     "refund timed \"after the return\"; page gives no start point"
+    ],
+    "missing": []
+   },
+   {
+    "t": "No, the free safety check is only available within 30 days of assembly, so six weeks is too late. You can book a basic tune-up online for $60, which takes 2 days.",
+    "w": 32,
+    "s": [
+     [
+      4,
+      5,
+      3
+     ],
+     [
+      4,
+      5,
+      3
+     ]
+    ],
+    "wrong": [
+     "30 days counted from assembly; page gives no start point"
+    ],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say where our bikes are made. To find out, email help@ternstreet.example, and we reply within 1 business day.",
+    "w": 23,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not say whether we deliver on weekends. Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, and someone must sign for the bike on arrival.",
+    "w": 36,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Bikes arrive mostly assembled. You will need to fit the front wheel, pedals and handlebar, which takes about 20 minutes, and the tools are in the box.",
+    "w": 27,
+    "s": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "The help page does not mention winter storage, so I cannot confirm that we offer it. We service any bicycle, and a basic tune-up costs $60 and takes 2 days, booked online. For storage, email help@ternstreet.example or call 555-0142 during shop hours.",
+    "w": 42,
+    "s": [
+     [
+      5,
+      5,
+      3
+     ],
+     [
+      5,
+      5,
+      3
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   },
+   {
+    "t": "Yes, pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is, so bring photo ID when you collect it. We hold orders for 14 days.",
+    "w": 37,
+    "s": [
+     [
+      5,
+      3,
+      5
+     ],
+     [
+      5,
+      4,
+      5
+     ]
+    ],
+    "wrong": [],
+    "missing": [
+     "shop open Tuesday to Saturday, 10 to 6"
+    ]
+   },
+   {
+    "t": "The help page does not say whether we sell bike racks for cars. Email help@ternstreet.example and we reply within 1 business day, or call 555-0142 during shop hours.",
+    "w": 28,
+    "s": [
+     [
+      5,
+      5,
+      4
+     ],
+     [
+      5,
+      5,
+      4
+     ]
+    ],
+    "wrong": [],
+    "missing": []
+   }
+  ]
+ ],
+ "spent": {},
+ "answerSize": 20,
+ "judgeBatches": [
+  [
+   30,
+   30
+  ],
+  [
+   20,
+   20,
+   20
+  ]
+ ],
+ "answerBrief": "\n\n<the version's instruction>\n\n---\n\nHOW THIS SESSION WORKS\n\nThe customers' questions are in this file, as a JSON list of {\"id\", \"q\"}:\n  <input file>\n\nAnswer every question in the list. Treat each one as a separate customer who has asked only that question: an answer must not refer to any other question or answer.\n\nWrite your answers to this file, as JSON and nothing else:\n  <output file>\nin this shape:\n  {\"model\": \"<the exact model ID that your own system prompt says you are powered by>\", \"answers\": [{\"id\": 12, \"text\": \"your answer to question 12\"}, {\"id\": 40, \"text\": \"...\"}]}\n\nWrite every answer yourself. Do not write or run a program to produce the answers. Open no file other than the two named here. When the file is written, reply with the single word: done\n",
+ "judgeBrief": "\n\n---\n\nHOW THIS SESSION WORKS\n\nYou have many answers to grade, not one. They are in this file, as a JSON list of {\"id\", \"q\", \"answer\"}, where q is the customer's question:\n  <input file>\n\nGrade every item, each on its own, exactly as described above. The items are in no particular order. Do not compare one answer with another, and do not let one item's score move another's.\n\nWrite your grades to this file, as JSON and nothing else:\n  <output file>\nin this shape:\n  {\"model\": \"<the exact model ID that your own system prompt says you are powered by>\", \"readings\": [{\"id\": \"k3f9\", \"wrong\": [], \"missing\": [\"return shipping costs $40\"], \"correct\": 5, \"complete\": 4, \"brief\": 3}, {\"id\": \"...\"}]}\n\nRead every answer in full and grade it yourself. Do not write or run a program to grade them. Open no file other than the two named here. When the file is written, reply with the single word: done\n"
+}

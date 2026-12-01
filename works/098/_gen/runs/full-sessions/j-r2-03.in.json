@@ -1,0 +1,217 @@
+[
+ {
+  "id": "kkujo",
+  "q": "Who pays shipping if I need to swap sizes?",
+  "answer": "If the size is wrong, exchange shipping is free once per order, provided the bike is unridden and the exchange is made within 30 days."
+ },
+ {
+  "id": "kogri",
+  "q": "I bought my bike 14 months ago and the rear derailleur has failed. Is that covered?",
+  "answer": "Probably not. Parts are covered for 1 year, and the warranty is for the first owner only. Your bike is 14 months old, so the derailleur is past its 1-year parts coverage and is not covered. Frames are covered for 5 years, but a derailleur is a part. You can still book a basic tune-up for $60, which takes 2 days, and it must be booked online."
+ },
+ {
+  "id": "k6qxf",
+  "q": "If I return a bike, how much does it cost and when do I get my money back?",
+  "answer": "Returning a bike is accepted within 30 days of delivery, provided the bike has not been ridden outdoors. The return costs $40 for return shipping, unless the bike has a fault, in which case we pay for return shipping. Your refund reaches your card in 5 to 7 business days. The help page does not say when that period starts."
+ },
+ {
+  "id": "kzakg",
+  "q": "Do I need an appointment for a tune-up?",
+  "answer": "You book a tune-up online, and walk-ins are taken only for flat tires. A basic tune-up costs $60 and takes 2 days."
+ },
+ {
+  "id": "ky0nm",
+  "q": "I bought my bike 14 months ago and the rear derailleur has failed. Is that covered?",
+  "answer": "No, not under warranty. Parts are covered for 1 year, and the warranty is for the first owner only. A rear derailleur that failed 14 months after purchase is past that coverage."
+ },
+ {
+  "id": "kgk7d",
+  "q": "Delivery takes 2 days, so why is my bike not here yet?",
+  "answer": "Bikes ship within 2 business days, and delivery then takes 3 to 5 business days, so the 2 days only covers shipping."
+ },
+ {
+  "id": "kizo8",
+  "q": "Since assembly comes free with delivery, will my bike arrive fully built?",
+  "answer": "Delivered bikes arrive mostly assembled, but you fit the front wheel, pedals and handlebar yourself, which takes about 20 minutes. Assembly service is not free and is not available for delivered bikes."
+ },
+ {
+  "id": "kv4m4",
+  "q": "I got the email that my order was ready 3 weeks ago. Is it still at the shop?",
+  "answer": "Probably not. We hold orders for 14 days, so an order ready 3 weeks ago may no longer be held. Call 555-0142 during shop hours, Tuesday to Saturday, 10 to 6, or email help@ternstreet.example to check."
+ },
+ {
+  "id": "knscj",
+  "q": "What if the bike I ordered is the wrong size?",
+  "answer": "If the size is wrong, we exchange an unridden bike for another size within 30 days. Exchange shipping is free once per order."
+ },
+ {
+  "id": "k2el9",
+  "q": "Do you have a loyalty program?",
+  "answer": "The help page does not mention a loyalty program. Please email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "k5gud",
+  "q": "Do I need my own tools to put the bike together?",
+  "answer": "No, the tools are in the box. Fitting the front wheel, pedals and handlebar takes about 20 minutes."
+ },
+ {
+  "id": "kavzh",
+  "q": "Can I return a helmet?",
+  "answer": "Yes, but only if the helmet is unworn. Accessories can be returned within 30 days if they are unused and in their packaging. Return shipping for accessories costs $8. Items marked Final Sale cannot be returned."
+ },
+ {
+  "id": "kmluu",
+  "q": "After one year my battery has been through 600 charge cycles and no longer holds charge. Is it covered?",
+  "answer": "No, it is not covered. The battery is covered for 2 years or 500 charge cycles, whichever comes first. At 600 charge cycles you are past the 500-cycle limit, so the cover has ended even though the first year has not yet passed. A battery cannot be returned once it has been charged."
+ },
+ {
+  "id": "k559r",
+  "q": "Can I drop in without booking to get my gears adjusted?",
+  "answer": "Walk-ins are taken only for flat tires, so please book online for a gear adjustment. A basic tune-up costs $60 and takes 2 days, and the help page does not say whether a gear adjustment alone is covered by it."
+ },
+ {
+  "id": "kclo0",
+  "q": "As you hold pickup orders for a month, can I collect mine in three weeks?",
+  "answer": "No. The shop holds pickup orders for 14 days, not a month, so three weeks is too late. Orders are ready within 2 business days and we email you when yours is ready. Bring photo ID when you collect it. The help page does not say from which day the 14 days is counted, so ask the shop if you are close to the limit."
+ },
+ {
+  "id": "ku6c1",
+  "q": "What is covered under warranty, and for how long?",
+  "answer": "Frames are covered for 5 years and parts for 1 year, for the first owner only. Tires, brake pads and chains are not covered."
+ },
+ {
+  "id": "ki051",
+  "q": "How long will you hold my order at the shop?",
+  "answer": "We hold pickup orders for 14 days. Orders are ready within 2 business days, and we email you when yours is. Bring photo ID when you collect it."
+ },
+ {
+  "id": "k0du6",
+  "q": "How long does a trade-in quote take?",
+  "answer": "A trade-in quote takes about 15 minutes at the shop, and the quote is good for 7 days."
+ },
+ {
+  "id": "k2fph",
+  "q": "Since assembly comes free with delivery, will my bike arrive fully built?",
+  "answer": "No, assembly does not come free with delivery, and delivered bikes do not arrive fully built. They arrive mostly assembled, and fitting the front wheel, pedals and handlebar takes about 20 minutes with the tools in the box."
+ },
+ {
+  "id": "kserd",
+  "q": "How much does assembly cost?",
+  "answer": "Full assembly and tuning before pickup costs $45. Assembly is not available for delivered bikes. Delivered bikes arrive mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box. If you assemble the bike yourself, a free safety check at the shop within 30 days is included."
+ },
+ {
+  "id": "kminx",
+  "q": "I am the second owner but I have the original receipt. Does the frame warranty apply?",
+  "answer": "No, the frame warranty is for the first owner only, even with the original receipt."
+ },
+ {
+  "id": "knsdv",
+  "q": "Gift cards expire after a year, so when does mine run out?",
+  "answer": "Gift cards do not expire, so yours does not run out. They cannot be exchanged for cash, and lost cards cannot be replaced. They can be used online and at the shop."
+ },
+ {
+  "id": "kphyd",
+  "q": "As the frame warranty is for life, is my 8-year-old frame covered?",
+  "answer": "No, the frame warranty is 5 years, not for life, and it covers only the first owner. An 8-year-old frame is outside that period. Keep your receipt in case you need to make a claim."
+ },
+ {
+  "id": "kugai",
+  "q": "I found the same bike cheaper elsewhere. Will you match it?",
+  "answer": "We may. If the bike is from another US shop, the same model year, and in stock there, we will match a lower price if you ask before buying or within 14 days after."
+ },
+ {
+  "id": "kiifa",
+  "q": "Can I change my order after placing it?",
+  "answer": "Yes, you can change or cancel an order free of charge until it ships. After it ships, it counts as a return, and to change a delivery address you must email us before the order ships."
+ },
+ {
+  "id": "kapgw",
+  "q": "Can you assemble the bike for me?",
+  "answer": "Yes, for a bike you buy from us and pick up at the shop. Full assembly and tuning before pickup costs $45. Assembly is not available for delivered bikes."
+ },
+ {
+  "id": "k3fum",
+  "q": "Do you sell gift cards?",
+  "answer": "Yes, we sell gift cards. They are sent by email in amounts from $25 to $500, do not expire, and can be used online and at the shop."
+ },
+ {
+  "id": "kpu4h",
+  "q": "How long will you hold my order at the shop?",
+  "answer": "We hold orders for 14 days."
+ },
+ {
+  "id": "ka4lt",
+  "q": "What do I need to bring for a test ride?",
+  "answer": "Bring photo ID and a credit card. Test rides at the shop are free."
+ },
+ {
+  "id": "kh604",
+  "q": "I bought my bike 14 months ago and the rear derailleur has failed. Is that covered?",
+  "answer": "No. Parts are covered for 1 year, so a rear derailleur that fails at 14 months is not covered."
+ },
+ {
+  "id": "knlke",
+  "q": "What brands do you carry?",
+  "answer": "The help page does not list the brands we carry. Email help@ternstreet.example to ask, and we reply within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "ks1cb",
+  "q": "Do you have a loyalty program?",
+  "answer": "The help page does not mention a loyalty program. Email help@ternstreet.example and we reply within 1 business day."
+ },
+ {
+  "id": "kkjth",
+  "q": "Can I get a price match and still pay in installments?",
+  "answer": "The help page lists both, but it does not say whether they can be combined. Installments are available on orders over $500, paid in 4 monthly installments with no interest. The price match applies to a lower price from another US shop on the same bike and model year, if it is in stock there, and you must ask before you buy or within 14 days after. The help page does not say whether a price-matched order still qualifies for installments, so please ask help@ternstreet.example."
+ },
+ {
+  "id": "k7210",
+  "q": "Since refunds are instant, why can I not see mine on my card?",
+  "answer": "Refunds are not instant. The help page says refunds reach your card in 5 to 7 business days, so it can take that long before the refund appears on your card."
+ },
+ {
+  "id": "k34g1",
+  "q": "How long does a trade-in quote take?",
+  "answer": "A trade-in quote takes about 15 minutes and is good for 7 days."
+ },
+ {
+  "id": "k8srw",
+  "q": "Will you match another shop's price on last year's model of the bike I want?",
+  "answer": "We match a lower price from another US shop on the same bike and the same model year, if it is in stock there. So a match on last year's model is possible only if the other shop has that same model year in stock. Ask before you buy, or within 14 days after. We do not match auction sites or used bikes."
+ },
+ {
+  "id": "kwfli",
+  "q": "What is your return policy for bikes and for helmets?",
+  "answer": "Bikes can be returned within 30 days of delivery, as long as the bike has not been ridden outdoors. If the bike has a fault, we pay return shipping. Otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days. Helmets can be returned within 30 days only if they are unworn, and return shipping for accessories, including helmets, costs $8. Sale items marked Final Sale cannot be returned."
+ },
+ {
+  "id": "k1u4f",
+  "q": "Can I track my order online?",
+  "answer": "The help page does not say whether you can track orders online. Email help@ternstreet.example to ask, and we reply within 1 business day."
+ },
+ {
+  "id": "k3nur",
+  "q": "Since helmets can be returned after use, how do I send mine back?",
+  "answer": "You cannot send it back after use. Helmets can be returned only if they are unworn, and they must be returned within 30 days if unused and in their packaging. Return shipping for accessories costs $8. Sale items marked Final Sale cannot be returned."
+ },
+ {
+  "id": "kxnud",
+  "q": "Do you have a military discount?",
+  "answer": "The help page does not mention a military discount or any other discount. For prices or discounts, contact the shop at help@ternstreet.example, where we reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "keznd",
+  "q": "I wore the helmet on one ride and it does not fit. Can I return it?",
+  "answer": "No, helmets can be returned only if unworn."
+ },
+ {
+  "id": "k4a4b",
+  "q": "Do you match eBay prices?",
+  "answer": "No, we do not match eBay prices. We do not match auction sites or used bikes. Our price match covers a lower price from another US shop on the same bike and model year, if it is in stock there. You must ask before you buy, or within 14 days after."
+ },
+ {
+  "id": "kz0g3",
+  "q": "When can I call?",
+  "answer": "You can call 555-0142 during shop hours, which are Tuesday to Saturday, 10 to 6. The shop is at 18 Tern Street. We do not answer questions on social media. For email, write to help@ternstreet.example and we reply within 1 business day."
+ }
+]

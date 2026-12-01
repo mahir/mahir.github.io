@@ -1,0 +1,222 @@
+[
+ {
+  "id": "k8i1v",
+  "q": "How do I reach you on a Monday?",
+  "answer": "The shop is closed on Mondays because it is open Tuesday to Saturday. Email help@ternstreet.example, which replies within 1 business day, and phone 555-0142 on a day the shop is open."
+ },
+ {
+  "id": "kit3f",
+  "q": "Can I return something marked Final Sale?",
+  "answer": "No, sale items marked Final Sale cannot be returned. Other accessories can be returned within 30 days if they are unused and in their packaging."
+ },
+ {
+  "id": "kduut",
+  "q": "Can I get cash for my trade-in?",
+  "answer": "No, trade-in value is paid as store credit only."
+ },
+ {
+  "id": "ky2dr",
+  "q": "You charge when I place the order, so why has my card not been charged yet?",
+  "answer": "Payment is taken when the order ships, not when you place it. Your card is charged when your order ships, so you will not be charged until then. Until the order ships you can change or cancel it free of charge. Accepted payment methods are Visa, Mastercard, American Express and PayPal. Checks and cash for online orders are not accepted."
+ },
+ {
+  "id": "k5v2b",
+  "q": "Are brake pads and the e-bike battery covered by warranty?",
+  "answer": "No, brake pads are not covered, and batteries are covered for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "k8brh",
+  "q": "Is the shop wheelchair accessible?",
+  "answer": "Our help page does not say anything about wheelchair accessibility of the shop. Please email help@ternstreet.example (we reply within 1 business day) or phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6. The shop is at 18 Tern Street."
+ },
+ {
+  "id": "k9pdl",
+  "q": "How much is shipping on a helmet?",
+  "answer": "Shipping on a helmet is $6, which is the accessory shipping rate. It is free on orders over $75. Accessories ship for that rate, so if your whole order is over $75 the shipping on the helmet is free."
+ },
+ {
+  "id": "kba01",
+  "q": "My bike was delivered 5 weeks ago and I have not ridden it. Can I still return it?",
+  "answer": "No, not by return. Returns must be within 30 days of delivery, and 5 weeks is past that limit. The rule that the bike must not have been ridden outdoors still applies, but the time limit has passed. If the bike develops a fault, the warranty may still apply: frames are covered for 5 years and parts for 1 year, for the first owner, provided you keep your receipt."
+ },
+ {
+  "id": "k4bcj",
+  "q": "How long are parts covered?",
+  "answer": "Parts are covered for 1 year, and frames are covered for 5 years."
+ },
+ {
+  "id": "k8q8r",
+  "q": "I opened the box of a bike light but never used it. Can I return it?",
+  "answer": "Possibly, but only if the light is unused and still in its packaging. Accessories can be returned within 30 days if they are unused and in their packaging. Return shipping for accessories costs $8. Items marked Final Sale cannot be returned."
+ },
+ {
+  "id": "kf6yn",
+  "q": "How much does it cost to return a lock?",
+  "answer": "Return shipping for accessories, which includes locks, costs $8. A lock can be returned within 30 days if it is unused and in its packaging. Items marked Final Sale cannot be returned."
+ },
+ {
+  "id": "kc6cq",
+  "q": "Will you take a bike with a cracked frame as a trade-in?",
+  "answer": "No. We do not take bikes with cracked frames as trade-ins."
+ },
+ {
+  "id": "k7p43",
+  "q": "Since you price match used bikes, can you match this listing?",
+  "answer": "No. We do not match auction sites or used bikes. Any price match must be for the same bike and model year, in stock at another US shop, and you must ask before you buy or within 14 days after."
+ },
+ {
+  "id": "k6jxr",
+  "q": "It is Wednesday and I need a bike by Saturday. If I order now for pickup, will it be ready?",
+  "answer": "Probably yes. Orders are ready within 2 business days, so an order placed on Wednesday should be ready by Friday. We email you when it is ready. The shop is open Friday from 10 to 6 and Saturday from 10 to 6, so you can collect it before Saturday closes. Bring photo ID."
+ },
+ {
+  "id": "k7nd4",
+  "q": "What happens if nobody is home to sign for the delivery?",
+  "answer": "Someone must sign for a bike when it arrives, so a delivery needs a person there to accept it. Our help page does not say what happens if no one is home, so email help@ternstreet.example, which replies within 1 business day, to ask before your order ships."
+ },
+ {
+  "id": "ky971",
+  "q": "What are the shop's hours?",
+  "answer": "The shop is open Tuesday to Saturday, 10 to 6. It is closed on Mondays. You can phone 555-0142 during those hours, and the shop is at 18 Tern Street."
+ },
+ {
+  "id": "ky0ow",
+  "q": "How long are parts covered?",
+  "answer": "Frames are covered for 5 years and parts for 1 year. Tires, brake pads and chains are not covered. The warranty is for the first owner only, so keep your receipt."
+ },
+ {
+  "id": "kp00m",
+  "q": "Do you price match?",
+  "answer": "Yes, we match a lower price from another US shop on the same bike and model year, if it is in stock there. Ask before you buy or within 14 days after, and we do not match auction sites or used bikes."
+ },
+ {
+  "id": "k0q82",
+  "q": "Is shipping ever free?",
+  "answer": "Yes. Bike delivery is free on orders over $800, and accessories ship free on orders over $75."
+ },
+ {
+  "id": "kok6c",
+  "q": "I have an e-bike from a brand you do not sell. Can I bring it in for a tune-up?",
+  "answer": "No, not unless the brand is one we sell. We service electric bikes only if we sell the brand, so an e-bike from a brand we do not sell cannot be brought in for a tune-up. We do service any other bicycle. A basic tune-up costs $60 and takes 2 days, and bookings are made online."
+ },
+ {
+  "id": "k6gg6",
+  "q": "Can you assemble the bike for me?",
+  "answer": "Yes, we can fully assemble and tune a bike before pickup for $45. Assembly is not available for delivered bikes."
+ },
+ {
+  "id": "krslt",
+  "q": "Do you charge sales tax?",
+  "answer": "The help page does not say whether we charge sales tax. Please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kryix",
+  "q": "Can I get a price match and still pay in installments?",
+  "answer": "The help page does not say whether a price match can be combined with installments. Installments apply to orders over $500, with 4 monthly payments and no interest. Please check with us before you buy."
+ },
+ {
+  "id": "kmbl5",
+  "q": "How fast do you reply to emails?",
+  "answer": "We reply to emails within 1 business day. Email help@ternstreet.example. If you need a faster answer, phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kn36c",
+  "q": "What do I have to attach myself when the bike arrives?",
+  "answer": "You do not attach anything beyond the basic fitting. You fit the front wheel, pedals and handlebar, which takes about 20 minutes with the tools in the box, and someone must sign for the bike when it arrives."
+ },
+ {
+  "id": "k4w2u",
+  "q": "Can you assemble the bike for me?",
+  "answer": "We can fully assemble and tune a bike before pickup for $45, but assembly is not available for delivered bikes."
+ },
+ {
+  "id": "kuaur",
+  "q": "What payment methods do you accept?",
+  "answer": "We take Visa, Mastercard, American Express and PayPal. We do not take checks, or cash for online orders. Your card is charged when the order ships."
+ },
+ {
+  "id": "khj20",
+  "q": "Do you match eBay prices?",
+  "answer": "No. We do not match auction sites such as eBay."
+ },
+ {
+  "id": "k7rk4",
+  "q": "I got a trade-in quote 9 days ago. Is it still good?",
+  "answer": "No. A trade-in quote is good for 7 days, so a quote 9 days old has expired. You will need a new quote. Bring the used bike to the shop for a new quote, which takes about 15 minutes. Trade-in value is paid as store credit only, and bikes with cracked frames are not accepted."
+ },
+ {
+  "id": "k82fg",
+  "q": "What do I need to make a warranty claim?",
+  "answer": "Keep your receipt, and note that the warranty is for the first owner only. Frames are covered for 5 years and parts for 1 year."
+ },
+ {
+  "id": "kukee",
+  "q": "When can I call?",
+  "answer": "You can call 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kceoe",
+  "q": "How long are parts covered?",
+  "answer": "Parts are covered for 1 year."
+ },
+ {
+  "id": "k8l9h",
+  "q": "If my frame cracks in year three, am I covered, and what do I need?",
+  "answer": "A frame that cracks in year three is covered under the warranty, because frames are covered for 5 years, but only if you are the first owner. You need to keep your receipt. Tires, brake pads and chains are not covered, and the warranty does not cover wear. Contact the shop at help@ternstreet.example, where we reply within 1 business day, or call 555-0142 during shop hours to make a claim."
+ },
+ {
+  "id": "kfvyx",
+  "q": "Is there parking at the shop?",
+  "answer": "The help page does not say whether there is parking. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6. To ask about parking, call 555-0142 during shop hours or email help@ternstreet.example, where we reply within 1 business day."
+ },
+ {
+  "id": "kc9hy",
+  "q": "Do you service bikes bought somewhere else?",
+  "answer": "Yes. We service any bicycle, including bikes bought somewhere else. A basic tune-up costs $60 and takes 2 days, and you must book it online. We take walk-ins only for flat tires. Electric bikes are serviced only if we sell the brand."
+ },
+ {
+  "id": "kqdk9",
+  "q": "How long do I have to send a bike back?",
+  "answer": "You have 30 days from delivery to send a bike back. The bike must not have been ridden outdoors. If the bike has a fault, we pay the return shipping. Otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "ki37v",
+  "q": "What is the return policy on accessories?",
+  "answer": "Accessories can be returned within 30 days if they are unused and in their packaging. Return shipping for accessories costs $8. Helmets can be returned only if unworn. Sale items marked Final Sale cannot be returned at all."
+ },
+ {
+  "id": "kqess",
+  "q": "How do I get a size exchange and who pays for it?",
+  "answer": "Within 30 days, an unridden bike can be exchanged for another size, and we pay exchange shipping once per order."
+ },
+ {
+  "id": "kzrjq",
+  "q": "Do the 30 days start when I order or when the bike arrives?",
+  "answer": "For returns, the 30 days starts from delivery, not from when you order. A return must be within 30 days of delivery. The bike must also not have been ridden outdoors. The help page does not state a start date for the size exchange, which is also within 30 days, so contact the shop if you are close to the limit."
+ },
+ {
+  "id": "k9mqe",
+  "q": "Do you offer a student discount?",
+  "answer": "The help page does not mention a student discount, so I cannot confirm one. Our price match policy covers a lower price from another US shop on the same bike and model year, if it is in stock there. To ask about discounts, email help@ternstreet.example or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "k7cd5",
+  "q": "Your site says delivery is free on all bikes. Why was I charged $25?",
+  "answer": "Delivery is not free on all bikes. Bike delivery costs $25, and it is free only on orders over $800. So the $25 charge applies to any order of $800 or less. If you believe your order should qualify, email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "kmq60",
+  "q": "How do I book a service?",
+  "answer": "Book the service online. We service any bicycle, and a basic tune-up costs $60 and takes 2 days. We take walk-ins only for flat tires. Electric bikes are serviced only if we sell the brand. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kumub",
+  "q": "Gift cards expire after a year, so when does mine run out?",
+  "answer": "Gift cards do not expire."
+ },
+ {
+  "id": "kg3y6",
+  "q": "Do you take PayPal?",
+  "answer": "Yes, we take PayPal."
+ }
+]

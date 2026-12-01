@@ -1,0 +1,22 @@
+{"model": "claude-fable-5-2", "readings": [
+{"id": "ky0aw", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kkp5o", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "k1l35", "wrong": [], "missing": ["orders held for 14 days"], "correct": 5, "complete": 4, "brief": 5},
+{"id": "kbwrc", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "kw9kd", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "kajyn", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kagp6", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kuhwk", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "k02cd", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kbmqa", "wrong": [], "missing": ["custom-built wheels cannot be cancelled once build starts"], "correct": 5, "complete": 4, "brief": 5},
+{"id": "kf93c", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "kyj4h", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "k039l", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "kk751", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kqcov", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "kkj3s", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kzmwo", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "klum4", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "kuv49", "wrong": [], "missing": ["bring photo ID", "shop open Tuesday to Saturday, 10 to 6", "orders held for 14 days"], "correct": 5, "complete": 2, "brief": 5},
+{"id": "kowz3", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4}
+]}

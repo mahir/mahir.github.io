@@ -1,23 +1,24 @@
-// Sketch · One test, five graders. The model, with no DOM in it: it runs in the page and in node.
+// Sketch · One test, five graders. The test, with no DOM in it: it runs in the page and in node.
 //
-// Assumptions, all of them made up:
-// - A test is N questions. Every system answers every question.
-// - An answer has three qualities, each from 0 to 1: how correct, how complete, how brief.
-// - A system has a profile (its average on each quality). A hard question pulls every system down.
-// - A rubric is three weights that add to 1. A mark is 1 + 4 × (weights · qualities), plus the grader's
-//   own noise: the same grader reading the same answer twice does not give the same mark.
-// - The gap between two systems is "too close to call" when it is under twice its standard error,
+// Nothing here is generated. data.js holds a test that was run once: three versions of one system
+// answered the same questions, and a judge read every answer twice and gave it three scores from
+// 1 to 5 (correct, complete, brief). data2.js holds a second test, run once too: the same versions,
+// judge and scales, on a different class of question. This file only does arithmetic on those scores.
+// - An answer's score on a quality is the average of the judge's readings.
+// - A rubric is three weights that add to 1. A mark is the weights applied to the three scores, so it
+//   also runs from 1 to 5.
+// - A test of n questions is the first n, in the order they were asked.
+// - The gap between two versions is "too close to call" when it is under twice its standard error,
 //   counted over paired answers to the same questions.
 (function (root) {
+  const node = typeof module !== 'undefined' && module.exports;
+  const D = root.TestData || (node ? require('./data.js') : null);
+  if (!D) throw new Error('data.js must be loaded before model.js');
+  let D2 = root.TestData2 || null;
+  if (!D2 && node && require('fs').existsSync(require('path').join(__dirname, 'data2.js'))) D2 = require('./data2.js');
+  if (D2 && D2.versions.map((v) => v.id + v.prompt).join() !== D.versions.map((v) => v.id + v.prompt).join()) throw new Error('the two tests must be of the same three versions');
   const QUALITIES = ['Correct', 'Complete', 'Brief'];
-
-  const SYSTEMS = [
-    { id: 'long', name: 'Long', line: 'answers at length', profile: [0.78, 0.86, 0.40] },
-    { id: 'short', name: 'Short', line: 'answers in a line or two', profile: [0.80, 0.52, 0.90] },
-    { id: 'mid', name: 'Middle', line: 'answers in a paragraph', profile: [0.76, 0.72, 0.70] },
-  ];
-  // The case where the claim is false: a system that is better at every quality.
-  const BEST = { id: 'best', name: 'Better', line: 'better at all three', profile: [0.90, 0.90, 0.93] };
+  const SYSTEMS = D.versions.map((v) => ({ id: v.id, name: v.name, line: v.line }));
 
   const GRADERS = [
     { id: 'facts', name: 'Fact-checker', line: 'wrong is wrong, the rest is style', w: [0.70, 0.20, 0.10] },
@@ -27,35 +28,20 @@
     { id: 'hurry', name: 'Reader in a hurry', line: 'the answer, now', w: [0.20, 0.15, 0.65] },
   ];
 
-  const P = {
-    max: 800,         // answers generated per system; a test uses the first n
-    spread: 0.17,     // how much one answer's quality varies around the profile
-    hard: 0.10,       // how much a hard question pulls every system down
-    noise: 0.5,       // a grader's own noise, in marks
-    z: 2,             // a gap under z standard errors is too close to call
-  };
+  const P = { z: 2 };            // a gap under z standard errors is too close to call
+  // A test as the page uses it. answers[s][i]: version s on question i, its three scores averaged over
+  // the judge's readings. sizes: the sizes of test the page offers: a small one, a middling one, all of it.
+  const make = (D) => ({
+    systems: SYSTEMS, rows: D.answers, questions: D.questions, n: D.n, data: D,
+    answers: D.answers.map((rows) => rows.map((x) => [0, 1, 2].map((k) => x.s.reduce((t, s) => t + s[k], 0) / x.s.length))),
+    sizes: [30, 100, D.n].filter((n, i, a) => n <= D.n && a.indexOf(n) === i),
+  });
+  const TESTS = [D, D2].filter(Boolean).map(make);
+  const build = (t) => TESTS[t || 0];
+  const N = D.n, SIZES = TESTS[0].sizes;       // the first test's
 
-  function rng(seed) {
-    let a = seed >>> 0;
-    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  }
-  function normal(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
-  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-
-  // The answers: for each system, P.max rows of three qualities.
-  function build(seed, withBest) {
-    const systems = withBest ? [SYSTEMS[0], SYSTEMS[1], BEST] : SYSTEMS;
-    const rq = rng(seed * 7919 + 1);
-    const hard = Array.from({ length: P.max }, () => normal(rq) * P.hard);
-    const answers = systems.map((s, k) => {
-      const r = rng(seed * 104729 + 31 * (s.id.charCodeAt(0) + k) + 5);
-      return hard.map((h) => s.profile.map((m) => clamp(m - h + normal(r) * P.spread, 0, 1)));
-    });
-    return { seed, systems, answers, withBest: !!withBest };
-  }
-
-  // What a test of the first n answers knows: each system's mean on each quality, and for each pair
-  // of systems the covariance of their per-question differences, so any rubric's gap and its
+  // What a test of the first n questions knows: each version's mean on each quality, and for each
+  // pair of versions the covariance of their per-question differences, so any rubric's gap and its
   // standard error are a few multiplications.
   function summarize(W, n) {
     const S = W.systems.length;
@@ -79,16 +65,17 @@
   }
 
   // One rubric read against a test: marks, order, the gap at the top and whether it is a win.
+  // The judge's own wobble needs no term of its own: it is already in the differences.
   function verdict(T, w) {
-    const marks = T.mean.map((m) => 1 + 4 * (w[0] * m[0] + w[1] * m[1] + w[2] * m[2]));
+    const marks = T.mean.map((m) => w[0] * m[0] + w[1] * m[1] + w[2] * m[2]);
     const order = marks.map((_, i) => i).sort((i, j) => marks[j] - marks[i]);
     const [first, second] = order;
     const pair = T.pairs.find((p) => (p.a === first && p.b === second) || (p.a === second && p.b === first));
     let v = 0;
     for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) v += w[p] * pair.cov[p][q] * w[q];
-    const se = Math.sqrt((16 * v + 2 * P.noise * P.noise) / T.n);
+    const se = Math.sqrt(Math.max(0, v) / T.n);
     const gap = marks[first] - marks[second];
-    return { marks, order, first, second, gap, se, margin: P.z * se, clear: gap > P.z * se };
+    return { marks, order, first, second, gap, se, margin: P.z * se, clear: gap > 1e-9 && gap > P.z * se };
   }
 
   // Every rubric in steps of 1/res: who wins there, and whether the win is clear.
@@ -119,19 +106,6 @@
     return best && { points: Math.max(1, Math.round(best.d * 100)), w: best.w, first: best.first, clear: best.clear };
   }
 
-  // How far a clear win is from trouble, over every seventh clear win in the triangle: the median
-  // move that loses it, and the median move to a clear win for a different system.
-  function distances(cells) {
-    const med = (a) => a.length ? a.sort((x, y) => x - y)[Math.floor(a.length / 2)] : null;
-    const sample = cells.filter((c) => c.clear).filter((_, i) => i % 7 === 0);
-    const lose = [], other = [];
-    for (const c of sample) {
-      const l = nearest(cells, c.w, (o) => !o.clear); if (l) lose.push(l.points);
-      const o = nearest(cells, c.w, (x) => x.clear && x.first !== c.first); if (o) other.push(o.points);
-    }
-    return { lose: med(lose), other: other.length >= sample.length / 2 ? med(other) : null };
-  }
-
-  const api = { QUALITIES, SYSTEMS, BEST, GRADERS, P, build, summarize, verdict, field, shares, nearest, distances };
+  const api = { QUALITIES, SYSTEMS, GRADERS, P, N, SIZES, DATA: D, TESTS, build, summarize, verdict, field, shares, nearest };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Model = api;
 })(typeof window !== 'undefined' ? window : globalThis);

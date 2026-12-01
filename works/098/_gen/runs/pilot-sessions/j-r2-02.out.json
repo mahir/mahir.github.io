@@ -1,0 +1,22 @@
+{"model": "claude-fable-5-2", "readings": [
+{"id": "kfuju", "wrong": [], "missing": ["return shipping costs $40 once it has shipped"], "correct": 5, "complete": 4, "brief": 5},
+{"id": "k2z0h", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "k2aw6", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "kqwwq", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "k9c3a", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "ksx2i", "wrong": [], "missing": ["returns within 30 days of delivery"], "correct": 5, "complete": 4, "brief": 4},
+{"id": "kon7x", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "k63hl", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "kj1ix", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "ks8o9", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kvgup", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 1},
+{"id": "kuvfh", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "k6jgs", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kzs7c", "wrong": [], "missing": ["return shipping costs $40 unless the bike has a fault"], "correct": 5, "complete": 4, "brief": 5},
+{"id": "k3p8g", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 1},
+{"id": "kak27", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "k9e5x", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "ky2q7", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "k2y60", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "kjpk0", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2}
+]}

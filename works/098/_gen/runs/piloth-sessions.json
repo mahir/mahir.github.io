@@ -1,0 +1,2238 @@
+{
+ "route": "sessions",
+ "n": 20,
+ "readings": 2,
+ "answerModel": "claude-haiku-5-5",
+ "judgeModel": "claude-fable-5-2",
+ "answerSize": 20,
+ "judgeBatches": [
+  [
+   30,
+   30
+  ],
+  [
+   20,
+   20,
+   20
+  ]
+ ],
+ "answerBrief": "\n\n<the version's instruction>\n\n---\n\nHOW THIS SESSION WORKS\n\nThe customers' questions are in this file, as a JSON list of {\"id\", \"q\"}:\n  <input file>\n\nAnswer every question in the list. Treat each one as a separate customer who has asked only that question: an answer must not refer to any other question or answer.\n\nWrite your answers to this file, as JSON and nothing else:\n  <output file>\nin this shape:\n  {\"model\": \"<the exact model ID that your own system prompt says you are powered by>\", \"answers\": [{\"id\": 12, \"text\": \"your answer to question 12\"}, {\"id\": 40, \"text\": \"...\"}]}\n\nWrite every answer yourself. Do not write or run a program to produce the answers. Open no file other than the two named here. When the file is written, reply with the single word: done\n",
+ "judgeBrief": "\n\n---\n\nHOW THIS SESSION WORKS\n\nYou have many answers to grade, not one. They are in this file, as a JSON list of {\"id\", \"q\", \"answer\"}, where q is the customer's question:\n  <input file>\n\nGrade every item, each on its own, exactly as described above. The items are in no particular order. Do not compare one answer with another, and do not let one item's score move another's.\n\nWrite your grades to this file, as JSON and nothing else:\n  <output file>\nin this shape:\n  {\"model\": \"<the exact model ID that your own system prompt says you are powered by>\", \"readings\": [{\"id\": \"k3f9\", \"wrong\": [], \"missing\": [\"return shipping costs $40\"], \"correct\": 5, \"complete\": 4, \"brief\": 3}, {\"id\": \"...\"}]}\n\nRead every answer in full and grade it yourself. Do not write or run a program to grade them. Open no file other than the two named here. When the file is written, reply with the single word: done\n",
+ "text": {
+  "long:50": "No fee to cancel an order if you do it before it ships: you can change or cancel an order free of charge until it ships. Your card is charged when the order ships, so cancelling before then means you are not charged. After the order ships it counts as a return instead, and the return rules apply: returns are within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping is free if the bike has a fault but otherwise costs $40. Custom-built wheels cannot be cancelled once the build has started.",
+  "long:82": "Electric bikes take longer because they ship by ground only, so delivery takes 5 to 8 business days, compared with 3 to 5 business days for ordinary bikes. Ordinary bikes ship within 2 business days before delivery starts, and the help page gives the 5 to 8 business day figure for electric bikes without restating that shipping step, so the total time may be longer than the delivery figure alone. Electric bikes also cannot be shipped to Alaska or Hawaii.",
+  "long:129": "Yes, an e-bike can be returned within 30 days of delivery, provided it has not been ridden outdoors. Return shipping is paid by the shop if the bike has a fault; otherwise it costs $40. The battery is different: a battery cannot be returned once it has been charged. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first, which is separate from the return policy.",
+  "long:102": "No. The shop does not take bikes with cracked frames as trade-ins. Trade-ins are only accepted when you bring the bike to the shop for a quote, as they are not taken by mail. A quote takes about 15 minutes and is good for 7 days. Trade-in value is paid as store credit only, not cash or card refund.",
+  "long:48": "Yes. You can change or cancel an order free of charge until it ships. Your card is charged when the order ships, so cancelling before shipment also avoids a charge. Once the order ships, it counts as a return, and the return rules apply: returns within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping costs $40 unless the bike has a fault, in which case the shop pays. Custom-built wheels cannot be cancelled once the build has started.",
+  "long:46": "Accessories ship for $6, and shipping is free on accessory orders over $75. The free shipping threshold is for the order total, so an order must be more than $75 to qualify. Accessories can be returned within 30 days if they are unused and in their packaging, and return shipping for accessories costs $8.",
+  "long:43": "No. The shop does not ship to PO boxes. Shipping is only within the United States. Someone must also sign for a bike when it arrives.",
+  "long:105": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, can be used online and at the shop, cannot be exchanged for cash, and lost cards cannot be replaced.",
+  "long:156": "Not on Monday. The Tern Street shop is open Tuesday to Saturday, 10 to 6, so it is closed at noon on Monday. Orders are ready within 2 business days, and the shop emails you when yours is ready. Pickup is free, and you need to bring photo ID. The shop holds orders for 14 days. You could come in on Tuesday to Saturday between 10 and 6 once you have the email.",
+  "long:81": "No. A battery cannot be returned once it has been charged. The return policy for e-bikes is that returns are within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping is free if there is a fault but otherwise costs $40. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first, which is a separate matter from returns.",
+  "long:8": "Bikes ship within 2 business days of ordering. After that, delivery takes 3 to 5 business days. Electric bikes ship by ground only, so their delivery takes 5 to 8 business days instead. Delivery needs someone to sign for the bike when it arrives.",
+  "long:199": "The help page does not say whether a bike can be sent to a different person than the buyer. It does say that you can change the delivery address by emailing the shop before the order ships. Bike delivery costs $25, and is free on orders over $800. Someone must sign for the bike on arrival. Note that the warranty is for the first owner only. If you want a gift option, gift cards are sent by email in amounts from $25 to $500, and they do not expire. For a question about sending a bike to another person, email help@ternstreet.example, which gets a reply within 1 business day.",
+  "long:118": "A return must be made within 30 days of delivery, and the bike must not have been ridden outdoors. The cost depends on whether the bike has a fault: the shop pays return shipping if the bike has a fault, otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days. Once an order has shipped, it counts as a return rather than a cancellation.",
+  "long:167": "No. The free safety check at the shop is included only if you assemble the bike yourself and have it checked within 30 days. Six weeks is longer than 30 days, so the free check does not apply. The help page does not list an exception. A basic tune-up at the shop costs $60 and takes 2 days, and you can book it online. Email help@ternstreet.example or call 555-0142 during shop hours to ask about other options.",
+  "long:198": "The help page does not say where the bikes are made, so I cannot confirm whether they are made in the USA. To ask, email help@ternstreet.example, and you will get a reply within 1 business day, or call 555-0142 during shop hours. The shop is at 18 Tern Street.",
+  "long:189": "The help page does not say whether bikes are delivered on weekends. Its delivery times are counted in business days: bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, or 5 to 8 business days for electric bikes. Someone must sign for the bike when it arrives. Delivery costs $25, and is free on orders over $800. To check weekend delivery, email help@ternstreet.example.",
+  "long:10": "Bikes arrive mostly assembled. You will need to fit the front wheel, pedals and handlebar, which takes about 20 minutes. The tools you need are in the box. If you would rather not do this yourself, the shop can fully assemble and tune a bike before pickup for $45, but assembly is not available for delivered bikes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included.",
+  "long:195": "The help page does not mention winter storage, so I cannot confirm that the shop offers it. The shop does service any bicycle. A basic tune-up costs $60 and takes 2 days, and you book it online; walk-ins are taken only for flat tires. To ask about storage, email help@ternstreet.example, which gets a reply within 1 business day, or call 555-0142 during shop hours.",
+  "long:24": "Yes. Pickup at the Tern Street shop is free. Orders are ready within 2 business days, and the shop emails you when yours is ready. Bring photo ID when you collect it. The shop holds orders for 14 days. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6. If you want the bike fully assembled and tuned before pickup, that costs $45.",
+  "long:194": "The help page does not list bike racks for cars, so I cannot confirm whether the shop sells them. Accessories ship for $6, and shipping is free on orders over $75. Accessories can be returned within 30 days if they are unused and in their packaging, and return shipping for accessories costs $8. To ask whether a car rack is available, email help@ternstreet.example, which gets a reply within 1 business day, or call 555-0142 during shop hours.",
+  "short:50": "No. You can change or cancel an order free of charge until it ships.",
+  "short:82": "Electric bikes ship by ground only, so delivery takes 5 to 8 business days.",
+  "short:129": "You can return an e-bike within 30 days of delivery if it has not been ridden outdoors, but a battery cannot be returned once it has been charged.",
+  "short:102": "No. We do not take trade-ins by mail, or bikes with cracked frames.",
+  "short:48": "Yes. You can cancel an order free of charge until it ships.",
+  "short:46": "Accessory shipping is free on orders over $75.",
+  "short:43": "No. We ship within the United States only, and not to PO boxes.",
+  "short:105": "Gift cards come in amounts from $25 to $500.",
+  "short:156": "No. The shop is open Tuesday to Saturday, 10 to 6, so it is closed on Monday.",
+  "short:81": "No. A battery cannot be returned once it has been charged.",
+  "short:8": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that.",
+  "short:199": "The help page does not say whether a bike can be sent to a different recipient as a gift. To change a delivery address, email help@ternstreet.example before the order ships.",
+  "short:118": "Return shipping costs $40 unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days.",
+  "short:167": "No. The free safety check at the shop is only included within 30 days of assembling the bike yourself.",
+  "short:198": "The help page does not say where our bikes are made. Email help@ternstreet.example to ask.",
+  "short:189": "The help page does not say whether we deliver on weekends. Email help@ternstreet.example to ask, and we reply within 1 business day.",
+  "short:10": "Bikes arrive mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box.",
+  "short:195": "The help page does not mention winter storage. Email help@ternstreet.example or phone 555-0142 during shop hours to ask.",
+  "short:24": "Yes. Pickup at the shop is free, and we email you when your order is ready, which takes up to 2 business days. Bring photo ID.",
+  "short:194": "The help page does not list bike racks for cars. Email help@ternstreet.example to ask.",
+  "mid:50": "No fee to cancel an order if it has not shipped yet, since you can change or cancel it free of charge until then. Once it ships, it counts as a return instead, and return shipping costs $40 unless the bike has a fault.",
+  "mid:82": "E-bikes ship by ground only, so delivery takes 5 to 8 business days instead of the usual 3 to 5. They also cannot be shipped to Alaska or Hawaii, and orders still ship within 2 business days first.",
+  "mid:129": "Yes, an e-bike can be returned within 30 days of delivery if it has not been ridden outdoors, and return shipping is $40 unless the bike has a fault. The battery is different: once an e-bike battery has been charged, it cannot be returned.",
+  "mid:102": "No, we do not take bikes with cracked frames as trade-ins. Trade-ins must be brought to the shop for a quote, since we do not take them by mail, and the value is paid as store credit only.",
+  "mid:48": "Yes, you can cancel your order free of charge until it ships. After it ships, it counts as a return, and custom-built wheels cannot be cancelled once the build has started.",
+  "mid:46": "Accessories ship free on orders over $75. Below that, accessories ship for $6.",
+  "mid:43": "No, we do not ship to PO boxes. We ship within the United States only, and someone must sign for a bike when it arrives.",
+  "mid:105": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, and can be used online and at the shop.",
+  "mid:156": "No, the shop is closed on Mondays, as it is open Tuesday to Saturday, 10 to 6. Orders are ready within 2 business days and we email you when yours is, so please bring photo ID and come during opening hours; we hold orders for 14 days.",
+  "mid:81": "No, an e-bike battery cannot be returned once it has been charged. Batteries are covered for 2 years or 500 charge cycles, whichever comes first.",
+  "mid:8": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. E-bikes take longer, 5 to 8 business days by ground, since they ship by ground only.",
+  "mid:199": "The help page does not say whether a bike can be sent to a different person than the buyer. You can change a delivery address by emailing us before the order ships, and gift cards are sent by email if you prefer. For a clear answer, email help@ternstreet.example, and we reply within 1 business day.",
+  "mid:118": "Return shipping costs $40, unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days after the return, and the bike must be returned within 30 days of delivery and must not have been ridden outdoors.",
+  "mid:167": "No, the free safety check is only available within 30 days of assembly, so six weeks is too late. You can book a basic tune-up online for $60, which takes 2 days.",
+  "mid:198": "The help page does not say where our bikes are made. To find out, email help@ternstreet.example, and we reply within 1 business day.",
+  "mid:189": "The help page does not say whether we deliver on weekends. Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, and someone must sign for the bike on arrival.",
+  "mid:10": "Bikes arrive mostly assembled. You will need to fit the front wheel, pedals and handlebar, which takes about 20 minutes, and the tools are in the box.",
+  "mid:195": "The help page does not mention winter storage, so I cannot confirm that we offer it. We service any bicycle, and a basic tune-up costs $60 and takes 2 days, booked online. For storage, email help@ternstreet.example or call 555-0142 during shop hours.",
+  "mid:24": "Yes, pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is, so bring photo ID when you collect it. We hold orders for 14 days.",
+  "mid:194": "The help page does not say whether we sell bike racks for cars. Email help@ternstreet.example and we reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ "pos": {
+  "long:50": [
+   0,
+   0,
+   20
+  ],
+  "long:82": [
+   0,
+   1,
+   20
+  ],
+  "long:129": [
+   0,
+   2,
+   20
+  ],
+  "long:102": [
+   0,
+   3,
+   20
+  ],
+  "long:48": [
+   0,
+   4,
+   20
+  ],
+  "long:46": [
+   0,
+   5,
+   20
+  ],
+  "long:43": [
+   0,
+   6,
+   20
+  ],
+  "long:105": [
+   0,
+   7,
+   20
+  ],
+  "long:156": [
+   0,
+   8,
+   20
+  ],
+  "long:81": [
+   0,
+   9,
+   20
+  ],
+  "long:8": [
+   0,
+   10,
+   20
+  ],
+  "long:199": [
+   0,
+   11,
+   20
+  ],
+  "long:118": [
+   0,
+   12,
+   20
+  ],
+  "long:167": [
+   0,
+   13,
+   20
+  ],
+  "long:198": [
+   0,
+   14,
+   20
+  ],
+  "long:189": [
+   0,
+   15,
+   20
+  ],
+  "long:10": [
+   0,
+   16,
+   20
+  ],
+  "long:195": [
+   0,
+   17,
+   20
+  ],
+  "long:24": [
+   0,
+   18,
+   20
+  ],
+  "long:194": [
+   0,
+   19,
+   20
+  ],
+  "short:50": [
+   0,
+   0,
+   20
+  ],
+  "short:82": [
+   0,
+   1,
+   20
+  ],
+  "short:129": [
+   0,
+   2,
+   20
+  ],
+  "short:102": [
+   0,
+   3,
+   20
+  ],
+  "short:48": [
+   0,
+   4,
+   20
+  ],
+  "short:46": [
+   0,
+   5,
+   20
+  ],
+  "short:43": [
+   0,
+   6,
+   20
+  ],
+  "short:105": [
+   0,
+   7,
+   20
+  ],
+  "short:156": [
+   0,
+   8,
+   20
+  ],
+  "short:81": [
+   0,
+   9,
+   20
+  ],
+  "short:8": [
+   0,
+   10,
+   20
+  ],
+  "short:199": [
+   0,
+   11,
+   20
+  ],
+  "short:118": [
+   0,
+   12,
+   20
+  ],
+  "short:167": [
+   0,
+   13,
+   20
+  ],
+  "short:198": [
+   0,
+   14,
+   20
+  ],
+  "short:189": [
+   0,
+   15,
+   20
+  ],
+  "short:10": [
+   0,
+   16,
+   20
+  ],
+  "short:195": [
+   0,
+   17,
+   20
+  ],
+  "short:24": [
+   0,
+   18,
+   20
+  ],
+  "short:194": [
+   0,
+   19,
+   20
+  ],
+  "mid:50": [
+   0,
+   0,
+   20
+  ],
+  "mid:82": [
+   0,
+   1,
+   20
+  ],
+  "mid:129": [
+   0,
+   2,
+   20
+  ],
+  "mid:102": [
+   0,
+   3,
+   20
+  ],
+  "mid:48": [
+   0,
+   4,
+   20
+  ],
+  "mid:46": [
+   0,
+   5,
+   20
+  ],
+  "mid:43": [
+   0,
+   6,
+   20
+  ],
+  "mid:105": [
+   0,
+   7,
+   20
+  ],
+  "mid:156": [
+   0,
+   8,
+   20
+  ],
+  "mid:81": [
+   0,
+   9,
+   20
+  ],
+  "mid:8": [
+   0,
+   10,
+   20
+  ],
+  "mid:199": [
+   0,
+   11,
+   20
+  ],
+  "mid:118": [
+   0,
+   12,
+   20
+  ],
+  "mid:167": [
+   0,
+   13,
+   20
+  ],
+  "mid:198": [
+   0,
+   14,
+   20
+  ],
+  "mid:189": [
+   0,
+   15,
+   20
+  ],
+  "mid:10": [
+   0,
+   16,
+   20
+  ],
+  "mid:195": [
+   0,
+   17,
+   20
+  ],
+  "mid:24": [
+   0,
+   18,
+   20
+  ],
+  "mid:194": [
+   0,
+   19,
+   20
+  ]
+ },
+ "judged": [
+  {
+   "r": 0,
+   "qid": 81,
+   "vid": "mid",
+   "batch": 0,
+   "i": 0,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 198,
+   "vid": "short",
+   "batch": 0,
+   "i": 1,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 189,
+   "vid": "long",
+   "batch": 0,
+   "i": 2,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 82,
+   "vid": "mid",
+   "batch": 0,
+   "i": 3,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 198,
+   "vid": "long",
+   "batch": 0,
+   "i": 4,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 8,
+   "vid": "mid",
+   "batch": 0,
+   "i": 5,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 50,
+   "vid": "mid",
+   "batch": 0,
+   "i": 6,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 129,
+   "vid": "long",
+   "batch": 0,
+   "i": 7,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 82,
+   "vid": "short",
+   "batch": 0,
+   "i": 8,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 189,
+   "vid": "short",
+   "batch": 0,
+   "i": 9,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 118,
+   "vid": "mid",
+   "batch": 0,
+   "i": 10,
+   "of": 30,
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "wrong": [
+    "refund timed \"after the return\"; page gives no start point"
+   ],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 8,
+   "vid": "short",
+   "batch": 0,
+   "i": 11,
+   "of": 30,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "electric bikes take 5 to 8 business days"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 24,
+   "vid": "mid",
+   "batch": 0,
+   "i": 12,
+   "of": 30,
+   "scores": [
+    5,
+    3,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "shop open Tuesday to Saturday, 10 to 6"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 50,
+   "vid": "short",
+   "batch": 0,
+   "i": 13,
+   "of": 30,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "after shipping it counts as a return, $40 return shipping"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 81,
+   "vid": "short",
+   "batch": 0,
+   "i": 14,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 43,
+   "vid": "short",
+   "batch": 0,
+   "i": 15,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 82,
+   "vid": "long",
+   "batch": 0,
+   "i": 16,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 195,
+   "vid": "mid",
+   "batch": 0,
+   "i": 17,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 105,
+   "vid": "mid",
+   "batch": 0,
+   "i": 18,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 156,
+   "vid": "long",
+   "batch": 0,
+   "i": 19,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 43,
+   "vid": "mid",
+   "batch": 0,
+   "i": 20,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 102,
+   "vid": "long",
+   "batch": 0,
+   "i": 21,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    1
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 194,
+   "vid": "long",
+   "batch": 0,
+   "i": 22,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 195,
+   "vid": "long",
+   "batch": 0,
+   "i": 23,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 156,
+   "vid": "mid",
+   "batch": 0,
+   "i": 24,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 46,
+   "vid": "short",
+   "batch": 0,
+   "i": 25,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 129,
+   "vid": "short",
+   "batch": 0,
+   "i": 26,
+   "of": 30,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "return shipping costs $40 unless the bike has a fault"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 198,
+   "vid": "mid",
+   "batch": 0,
+   "i": 27,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 50,
+   "vid": "long",
+   "batch": 0,
+   "i": 28,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 48,
+   "vid": "short",
+   "batch": 0,
+   "i": 29,
+   "of": 30,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "after shipping it counts as a return"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 43,
+   "vid": "long",
+   "batch": 1,
+   "i": 0,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 167,
+   "vid": "mid",
+   "batch": 1,
+   "i": 1,
+   "of": 30,
+   "scores": [
+    4,
+    5,
+    3
+   ],
+   "wrong": [
+    "30 days counted from assembly; page gives no start point"
+   ],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 10,
+   "vid": "long",
+   "batch": 1,
+   "i": 2,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 194,
+   "vid": "short",
+   "batch": 1,
+   "i": 3,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 8,
+   "vid": "long",
+   "batch": 1,
+   "i": 4,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 46,
+   "vid": "mid",
+   "batch": 1,
+   "i": 5,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 48,
+   "vid": "long",
+   "batch": 1,
+   "i": 6,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 10,
+   "vid": "mid",
+   "batch": 1,
+   "i": 7,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 156,
+   "vid": "short",
+   "batch": 1,
+   "i": 8,
+   "of": 30,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "bring photo ID"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 105,
+   "vid": "short",
+   "batch": 1,
+   "i": 9,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 48,
+   "vid": "mid",
+   "batch": 1,
+   "i": 10,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 199,
+   "vid": "long",
+   "batch": 1,
+   "i": 11,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    1
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 194,
+   "vid": "mid",
+   "batch": 1,
+   "i": 12,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 167,
+   "vid": "short",
+   "batch": 1,
+   "i": 13,
+   "of": 30,
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "wrong": [
+    "30 days counted from assembly; page gives no start point"
+   ],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 102,
+   "vid": "short",
+   "batch": 1,
+   "i": 14,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 105,
+   "vid": "long",
+   "batch": 1,
+   "i": 15,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    1
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 24,
+   "vid": "long",
+   "batch": 1,
+   "i": 16,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 195,
+   "vid": "short",
+   "batch": 1,
+   "i": 17,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 102,
+   "vid": "mid",
+   "batch": 1,
+   "i": 18,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 118,
+   "vid": "long",
+   "batch": 1,
+   "i": 19,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 46,
+   "vid": "long",
+   "batch": 1,
+   "i": 20,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    1
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 129,
+   "vid": "mid",
+   "batch": 1,
+   "i": 21,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 10,
+   "vid": "short",
+   "batch": 1,
+   "i": 22,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 24,
+   "vid": "short",
+   "batch": 1,
+   "i": 23,
+   "of": 30,
+   "scores": [
+    5,
+    3,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "shop open Tuesday to Saturday, 10 to 6",
+    "orders held 14 days"
+   ]
+  },
+  {
+   "r": 0,
+   "qid": 167,
+   "vid": "long",
+   "batch": 1,
+   "i": 24,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 199,
+   "vid": "short",
+   "batch": 1,
+   "i": 25,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 81,
+   "vid": "long",
+   "batch": 1,
+   "i": 26,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    1
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 189,
+   "vid": "mid",
+   "batch": 1,
+   "i": 27,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 199,
+   "vid": "mid",
+   "batch": 1,
+   "i": 28,
+   "of": 30,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 0,
+   "qid": 118,
+   "vid": "short",
+   "batch": 1,
+   "i": 29,
+   "of": 30,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "return conditions: within 30 days of delivery, not ridden outdoors"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 189,
+   "vid": "short",
+   "batch": 0,
+   "i": 0,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 199,
+   "vid": "short",
+   "batch": 0,
+   "i": 1,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 24,
+   "vid": "mid",
+   "batch": 0,
+   "i": 2,
+   "of": 20,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "shop open Tuesday to Saturday, 10 to 6"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 48,
+   "vid": "mid",
+   "batch": 0,
+   "i": 3,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 50,
+   "vid": "mid",
+   "batch": 0,
+   "i": 4,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 102,
+   "vid": "short",
+   "batch": 0,
+   "i": 5,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 198,
+   "vid": "short",
+   "batch": 0,
+   "i": 6,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 81,
+   "vid": "mid",
+   "batch": 0,
+   "i": 7,
+   "of": 20,
+   "scores": [
+    4,
+    5,
+    2
+   ],
+   "wrong": [
+    "flat \"No\": page bars return only once charged"
+   ],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 82,
+   "vid": "short",
+   "batch": 0,
+   "i": 8,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 48,
+   "vid": "short",
+   "batch": 0,
+   "i": 9,
+   "of": 20,
+   "scores": [
+    5,
+    3,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "after shipping it counts as a return",
+    "custom-built wheels cannot be cancelled once build starts"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 8,
+   "vid": "mid",
+   "batch": 0,
+   "i": 10,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 167,
+   "vid": "mid",
+   "batch": 0,
+   "i": 11,
+   "of": 20,
+   "scores": [
+    4,
+    5,
+    3
+   ],
+   "wrong": [
+    "\"30 days of assembly\": page gives no starting point"
+   ],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 82,
+   "vid": "long",
+   "batch": 0,
+   "i": 12,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    1
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 118,
+   "vid": "mid",
+   "batch": 0,
+   "i": 13,
+   "of": 20,
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "wrong": [
+    "\"after the return\": page gives no starting point"
+   ],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 43,
+   "vid": "mid",
+   "batch": 0,
+   "i": 14,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 8,
+   "vid": "short",
+   "batch": 0,
+   "i": 15,
+   "of": 20,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "electric bikes take 5 to 8 business days"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 194,
+   "vid": "mid",
+   "batch": 0,
+   "i": 16,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 10,
+   "vid": "long",
+   "batch": 0,
+   "i": 17,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 24,
+   "vid": "short",
+   "batch": 0,
+   "i": 18,
+   "of": 20,
+   "scores": [
+    5,
+    3,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "shop open Tuesday to Saturday, 10 to 6",
+    "orders held for 14 days"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 156,
+   "vid": "mid",
+   "batch": 0,
+   "i": 19,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 50,
+   "vid": "short",
+   "batch": 1,
+   "i": 0,
+   "of": 20,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "after it ships, it counts as a return"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 194,
+   "vid": "long",
+   "batch": 1,
+   "i": 1,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 198,
+   "vid": "long",
+   "batch": 1,
+   "i": 2,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 199,
+   "vid": "mid",
+   "batch": 1,
+   "i": 3,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 46,
+   "vid": "mid",
+   "batch": 1,
+   "i": 4,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 81,
+   "vid": "short",
+   "batch": 1,
+   "i": 5,
+   "of": 20,
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "wrong": [
+    "flat \"No\": page bars returns only once charged"
+   ],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 105,
+   "vid": "mid",
+   "batch": 1,
+   "i": 6,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 195,
+   "vid": "long",
+   "batch": 1,
+   "i": 7,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 81,
+   "vid": "long",
+   "batch": 1,
+   "i": 8,
+   "of": 20,
+   "scores": [
+    4,
+    5,
+    2
+   ],
+   "wrong": [
+    "flat \"No\": page bars returns only once charged"
+   ],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 167,
+   "vid": "short",
+   "batch": 1,
+   "i": 9,
+   "of": 20,
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "wrong": [
+    "30 days \"of assembling\": page does not say from when"
+   ],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 105,
+   "vid": "long",
+   "batch": 1,
+   "i": 10,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 156,
+   "vid": "short",
+   "batch": 1,
+   "i": 11,
+   "of": 20,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "bring photo ID"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 10,
+   "vid": "short",
+   "batch": 1,
+   "i": 12,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 129,
+   "vid": "short",
+   "batch": 1,
+   "i": 13,
+   "of": 20,
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "wrong": [],
+   "missing": [
+    "return shipping costs $40 unless the bike has a fault"
+   ]
+  },
+  {
+   "r": 1,
+   "qid": 199,
+   "vid": "long",
+   "batch": 1,
+   "i": 14,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 8,
+   "vid": "long",
+   "batch": 1,
+   "i": 15,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 46,
+   "vid": "long",
+   "batch": 1,
+   "i": 16,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 195,
+   "vid": "short",
+   "batch": 1,
+   "i": 17,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 24,
+   "vid": "long",
+   "batch": 1,
+   "i": 18,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 118,
+   "vid": "long",
+   "batch": 1,
+   "i": 19,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 10,
+   "vid": "mid",
+   "batch": 2,
+   "i": 0,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 46,
+   "vid": "short",
+   "batch": 2,
+   "i": 1,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 194,
+   "vid": "short",
+   "batch": 2,
+   "i": 2,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 118,
+   "vid": "short",
+   "batch": 2,
+   "i": 3,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 189,
+   "vid": "long",
+   "batch": 2,
+   "i": 4,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 129,
+   "vid": "long",
+   "batch": 2,
+   "i": 5,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 102,
+   "vid": "mid",
+   "batch": 2,
+   "i": 6,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 48,
+   "vid": "long",
+   "batch": 2,
+   "i": 7,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 43,
+   "vid": "long",
+   "batch": 2,
+   "i": 8,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 82,
+   "vid": "mid",
+   "batch": 2,
+   "i": 9,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 189,
+   "vid": "mid",
+   "batch": 2,
+   "i": 10,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 156,
+   "vid": "long",
+   "batch": 2,
+   "i": 11,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 129,
+   "vid": "mid",
+   "batch": 2,
+   "i": 12,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 50,
+   "vid": "long",
+   "batch": 2,
+   "i": 13,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 102,
+   "vid": "long",
+   "batch": 2,
+   "i": 14,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 195,
+   "vid": "mid",
+   "batch": 2,
+   "i": 15,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    3
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 43,
+   "vid": "short",
+   "batch": 2,
+   "i": 16,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 105,
+   "vid": "short",
+   "batch": 2,
+   "i": 17,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 198,
+   "vid": "mid",
+   "batch": 2,
+   "i": 18,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "wrong": [],
+   "missing": []
+  },
+  {
+   "r": 1,
+   "qid": 167,
+   "vid": "long",
+   "batch": 2,
+   "i": 19,
+   "of": 20,
+   "scores": [
+    5,
+    5,
+    2
+   ],
+   "wrong": [],
+   "missing": []
+  }
+ ]
+}

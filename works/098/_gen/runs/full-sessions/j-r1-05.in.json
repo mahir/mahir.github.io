@@ -1,0 +1,232 @@
+[
+ {
+  "id": "kfvk0",
+  "q": "Can I message you on Instagram?",
+  "answer": "No, we do not answer questions on social media. Email help@ternstreet.example, which replies within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kou6r",
+  "q": "As you hold pickup orders for a month, can I collect mine in three weeks?",
+  "answer": "No. The shop holds pickup orders for 14 days, not a month, so three weeks is too late. Orders are ready within 2 business days and we email you when yours is ready. Bring photo ID when you collect it. The help page does not say from which day the 14 days is counted, so ask the shop if you are close to the limit."
+ },
+ {
+  "id": "k36tr",
+  "q": "I charged the spare battery once to test it. Can I return it?",
+  "answer": "No, a battery cannot be returned once it has been charged, and that applies even if you charged it only once to test it. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "k5l81",
+  "q": "How long is an e-bike battery covered?",
+  "answer": "E-bike batteries are covered for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "ka5up",
+  "q": "Is the shop wheelchair accessible?",
+  "answer": "The help page does not say whether the shop is wheelchair accessible. Please phone 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "ks9yz",
+  "q": "How do I reach you on a Monday?",
+  "answer": "The shop is closed on Mondays because it is open Tuesday to Saturday. Email help@ternstreet.example, which replies within 1 business day, and phone 555-0142 on a day the shop is open."
+ },
+ {
+  "id": "kmt0f",
+  "q": "The bike I want is $1,200. What would each installment be?",
+  "answer": "Each installment would be $300, since $1,200 divided by 4 is $300. There is no interest, and your card is charged when the order ships."
+ },
+ {
+  "id": "k2hfa",
+  "q": "How do I book a service?",
+  "answer": "Book the service online. We service any bicycle, and a basic tune-up costs $60 and takes 2 days. We take walk-ins only for flat tires. Electric bikes are serviced only if we sell the brand. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "km0wl",
+  "q": "How soon can I pick up after ordering?",
+  "answer": "Orders are ready within 2 business days, and we email you when yours is ready."
+ },
+ {
+  "id": "k54h1",
+  "q": "Can you deliver to a PO box?",
+  "answer": "No. We ship within the United States only, and we do not ship to PO boxes. Someone must also sign for a bike when it arrives."
+ },
+ {
+  "id": "kkppy",
+  "q": "As you hold pickup orders for a month, can I collect mine in three weeks?",
+  "answer": "No, we hold pickup orders for 14 days, not a month, so collecting in three weeks would be past the hold period. Orders are ready within 2 business days, and we email you when yours is ready, so collect it within 14 days and bring photo ID."
+ },
+ {
+  "id": "k110j",
+  "q": "Do gift cards work in the shop, and do they expire?",
+  "answer": "Yes, gift cards work both online and at the shop. They do not expire, but they cannot be exchanged for cash, and lost cards cannot be replaced."
+ },
+ {
+  "id": "k7ek0",
+  "q": "My order comes to $780. Is delivery free?",
+  "answer": "Delivery is not free at $780. Bike delivery costs $25, and it is free only on orders over $800."
+ },
+ {
+  "id": "k9zj5",
+  "q": "Since the parts warranty is 2 years, is my 18-month-old shifter covered?",
+  "answer": "No, parts are covered for 1 year, so an 18-month-old shifter is outside the parts warranty."
+ },
+ {
+  "id": "k58aq",
+  "q": "Can you ship an electric bike to Alaska?",
+  "answer": "No, we cannot ship electric bikes to Alaska or Hawaii. Electric bikes ship by ground only, so delivery to the rest of the US takes 5 to 8 business days."
+ },
+ {
+  "id": "kum6d",
+  "q": "What is the minimum order for paying in installments?",
+  "answer": "The minimum order for paying in 4 monthly installments with no interest is above $500."
+ },
+ {
+  "id": "kx2f9",
+  "q": "Can I pay by check?",
+  "answer": "No, we do not take checks. You can pay by Visa, Mastercard, American Express or PayPal."
+ },
+ {
+  "id": "k5z02",
+  "q": "I already exchanged sizes once on this order and need to do it again. Is shipping still free?",
+  "answer": "Exchange shipping is free only once per order. The page does not say what a second exchange on the same order costs to ship, so please contact help@ternstreet.example or phone 555-0142 during shop hours to ask. The exchange itself is only for an unridden bike, and only within 30 days."
+ },
+ {
+  "id": "ky5kt",
+  "q": "If I return a bike, how much does it cost and when do I get my money back?",
+  "answer": "A return costs $40 for return shipping, unless the bike has a fault, in which case we pay return shipping. Refunds reach your card in 5 to 7 business days. The bike must be returned within 30 days of delivery and must not have been ridden outdoors."
+ },
+ {
+  "id": "kqt5u",
+  "q": "I rode my new bike around the block once. Can I return it?",
+  "answer": "No. The bike must not have been ridden outdoors to be returned, and riding it around the block counts as riding it outdoors. The page does not make an exception for this."
+ },
+ {
+  "id": "khep3",
+  "q": "How long are parts covered?",
+  "answer": "Parts are covered for 1 year."
+ },
+ {
+  "id": "ks0s4",
+  "q": "How long is an e-bike battery covered?",
+  "answer": "E-bike batteries are covered for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "k8sir",
+  "q": "How much does shipping cost for a bike?",
+  "answer": "Bike delivery costs $25, and is free on orders over $800."
+ },
+ {
+  "id": "kuepn",
+  "q": "How long does delivery take for an electric bike?",
+  "answer": "Electric bikes ship by ground only, and delivery takes 5 to 8 business days. This is longer than the 3 to 5 business days for other bikes. Electric bikes cannot be shipped to Alaska or Hawaii."
+ },
+ {
+  "id": "kftx3",
+  "q": "Can I get cash for my trade-in?",
+  "answer": "No. Trade-in value is paid as store credit only. You cannot get cash for a trade-in."
+ },
+ {
+  "id": "k7zct",
+  "q": "How much does it cost to return a lock?",
+  "answer": "Return shipping for accessories costs $8. A lock can be returned within 30 days if it is unused and still in its packaging."
+ },
+ {
+  "id": "kgzq0",
+  "q": "Does someone need to sign for the delivery, and can I change the address?",
+  "answer": "Yes, someone must sign for a bike when it arrives. You can change the delivery address by emailing us before the order ships."
+ },
+ {
+  "id": "kmqgc",
+  "q": "Do you ship to Canada?",
+  "answer": "No, we ship within the United States only, so we cannot deliver to Canada. We also do not ship to PO boxes, and someone must sign for a bike when it arrives."
+ },
+ {
+  "id": "k7n20",
+  "q": "Can I get my delivered bike assembled by you?",
+  "answer": "No, assembly is not available for delivered bikes. You can have a bike fully assembled and tuned before pickup at the shop for $45, or assemble it yourself and get a free safety check at the shop within 30 days."
+ },
+ {
+  "id": "k3ula",
+  "q": "Does someone need to sign for the delivery, and can I change the address?",
+  "answer": "Yes, someone must sign for the bike when it arrives. You can change the delivery address by emailing help@ternstreet.example before the order ships. Once it ships, the order counts as a return, so the change is no longer possible in that way."
+ },
+ {
+  "id": "kv79l",
+  "q": "Can I get cash for my trade-in?",
+  "answer": "No, trade-in value is paid as store credit only."
+ },
+ {
+  "id": "kc6c3",
+  "q": "Do you rent bikes?",
+  "answer": "The help page does not mention renting bikes. Please email help@ternstreet.example (we reply within 1 business day) or phone 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "k72x6",
+  "q": "As you take walk-ins for tune-ups, can I come by this afternoon?",
+  "answer": "No. We take walk-ins only for flat tires, so please book a tune-up online."
+ },
+ {
+  "id": "kclg8",
+  "q": "When can I call?",
+  "answer": "You can call 555-0142 during shop hours, which are Tuesday to Saturday, 10 to 6. You can also email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "k1tez",
+  "q": "My order already shipped. Can I still cancel it?",
+  "answer": "No. Once an order has shipped, you cannot cancel it. It counts as a return instead. Returns must be made within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping costs $40 unless the bike has a fault, in which case we pay it."
+ },
+ {
+  "id": "kwe19",
+  "q": "I have an e-bike from a brand you do not sell. Can I bring it in for a tune-up?",
+  "answer": "No, we service electric bikes only if we sell the brand, so we cannot tune up an e-bike from a brand we do not sell."
+ },
+ {
+  "id": "kxfm4",
+  "q": "As you hold pickup orders for a month, can I collect mine in three weeks?",
+  "answer": "No, we hold pickup orders for 14 days, so three weeks is too long."
+ },
+ {
+  "id": "khk35",
+  "q": "Do I need an appointment for a tune-up?",
+  "answer": "Yes, book online for a tune-up, as we take walk-ins only for flat tires."
+ },
+ {
+  "id": "kaou7",
+  "q": "If I return a bike, how much does it cost and when do I get my money back?",
+  "answer": "Returning a bike is accepted within 30 days of delivery, provided the bike has not been ridden outdoors. The return costs $40 for return shipping, unless the bike has a fault, in which case we pay for return shipping. Your refund reaches your card in 5 to 7 business days. The help page does not say when that period starts."
+ },
+ {
+  "id": "k3tzf",
+  "q": "I am the second owner but I have the original receipt. Does the frame warranty apply?",
+  "answer": "No, the frame warranty is for the first owner only, even with the original receipt."
+ },
+ {
+  "id": "kwu1b",
+  "q": "When is the shop open, and do I need to book a test ride?",
+  "answer": "The shop is open Tuesday to Saturday, 10 to 6. The help page does not say a test ride needs booking, and it only asks you to bring photo ID and a credit card. Test rides are free."
+ },
+ {
+  "id": "ku8v1",
+  "q": "Since you ship worldwide, how long does delivery to Germany take?",
+  "answer": "No, we do not ship to Germany. We ship within the United States only, and not to PO boxes. Because of that, there is no delivery time for Germany to give."
+ },
+ {
+  "id": "k533g",
+  "q": "Can you assemble the bike for me?",
+  "answer": "Yes, for a bike you buy from us and pick up at the shop. Full assembly and tuning before pickup costs $45. Assembly is not available for delivered bikes."
+ },
+ {
+  "id": "koytt",
+  "q": "Can I pay with Apple Pay?",
+  "answer": "The help page lists Visa, Mastercard, American Express and PayPal as the payment methods we take. Apple Pay is not mentioned, so we cannot confirm it from the help page. Please email help@ternstreet.example or phone 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "kzpw9",
+  "q": "What payment methods do you accept?",
+  "answer": "We take Visa, Mastercard, American Express and PayPal. We do not take checks, or cash for online orders. Your card is charged when the order ships."
+ },
+ {
+  "id": "kefh8",
+  "q": "Does the warranty transfer if I sell the bike?",
+  "answer": "No, the warranty does not transfer. It is for the first owner only, so the buyer of a used bike would not be covered. Keep your receipt, since it is part of the warranty terms."
+ }
+]

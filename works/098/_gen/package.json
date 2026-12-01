@@ -1,0 +1,10 @@
+{
+  "name": "one-test-five-graders-gen",
+  "private": true,
+  "description": "Runs the test behind works/098. Not published: Jekyll skips folders that start with an underscore.",
+  "type": "commonjs",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "zod": "^4.6.7"
+  }
+}

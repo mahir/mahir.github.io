@@ -1,0 +1,217 @@
+[
+ {
+  "id": "kjky3",
+  "q": "Does someone need to sign for the delivery, and can I change the address?",
+  "answer": "Yes, someone must sign for a bike when it arrives. You can change a delivery address by emailing us before the order ships."
+ },
+ {
+  "id": "kjtsl",
+  "q": "Is there a safety check if I build the bike myself?",
+  "answer": "Yes, a free safety check at the shop within 30 days is included when you assemble the bike yourself."
+ },
+ {
+  "id": "kw6r4",
+  "q": "Can I get a price match after I have already bought the bike?",
+  "answer": "Yes, if you ask before you buy or within 14 days after. The lower price must be from another US shop, for the same bike and model year, and in stock there."
+ },
+ {
+  "id": "kzegi",
+  "q": "As you take walk-ins for tune-ups, can I come by this afternoon?",
+  "answer": "No. We take walk-ins only for flat tires, so please book a tune-up online."
+ },
+ {
+  "id": "khnof",
+  "q": "I ordered the wrong color. Can I switch it?",
+  "answer": "Yes, you can change an order free of charge until it ships. After it ships, the order counts as a return, so act before shipping. To change a delivery address, email help@ternstreet.example before the order ships."
+ },
+ {
+  "id": "kbzf1",
+  "q": "As the warranty covers tires, how do I claim for a worn one?",
+  "answer": "You cannot claim it. Tires wear out and are not covered by the warranty."
+ },
+ {
+  "id": "k49ba",
+  "q": "Can I come by on Monday at noon to pick up my order?",
+  "answer": "Pickup is free, but the shop is open Tuesday to Saturday, 10 to 6, so it is closed on Monday. We email you when your order is ready."
+ },
+ {
+  "id": "kkhy2",
+  "q": "Can I change my order after placing it?",
+  "answer": "Yes. You can change or cancel an order free of charge until it ships. After it ships, it counts as a return instead. To change a delivery address, email us before the order ships. Custom-built wheels cannot be cancelled once the build has started."
+ },
+ {
+  "id": "klsgo",
+  "q": "Do you deliver on weekends?",
+  "answer": "The help page does not say whether deliveries are made on weekends. Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. For weekend delivery times, please email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kkvq5",
+  "q": "Are tires covered by the warranty?",
+  "answer": "No. Tires are not covered by the warranty, because tires wear out. Brake pads and chains are also not covered for the same reason."
+ },
+ {
+  "id": "k2x76",
+  "q": "I want an e-bike delivered to Honolulu. How long would that take?",
+  "answer": "We cannot ship an electric bike to Hawaii, so delivery to Honolulu is not possible. Electric bikes ship by ground only and cannot be sent to Alaska or Hawaii. The shop pickup option is free, but the help page does not say whether you can collect from the shop from elsewhere."
+ },
+ {
+  "id": "k8rt6",
+  "q": "Since I can cancel at any time for free, can I cancel the order that shipped yesterday?",
+  "answer": "No, not once it has shipped. A cancellation is free only until the order ships, and after it ships the order counts as a return. Returns must be made within 30 days of delivery, and the bike must not have been ridden outdoors. Return shipping costs $40, unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "k583f",
+  "q": "I rode my new bike around the block once. Can I return it?",
+  "answer": "No, a bike that has been ridden outdoors cannot be returned."
+ },
+ {
+  "id": "k8fxl",
+  "q": "Is there interest on the installment plan?",
+  "answer": "There is no interest. Orders over $500 can be paid in 4 monthly installments with no interest. Your card is charged when the order ships."
+ },
+ {
+  "id": "kxwwh",
+  "q": "I already exchanged sizes once on this order and need to do it again. Is shipping still free?",
+  "answer": "No, exchange shipping is free only once per order, so this second exchange does not qualify."
+ },
+ {
+  "id": "kky23",
+  "q": "Do I need to be home when the bike is delivered?",
+  "answer": "Yes, someone must sign for a bike when it arrives."
+ },
+ {
+  "id": "kzsn2",
+  "q": "Can I get my delivered bike assembled by you?",
+  "answer": "No, assembly is not available for delivered bikes. You can have the bike fully assembled before pickup at the shop for $45."
+ },
+ {
+  "id": "kg9vn",
+  "q": "Can I get a price match after I have already bought the bike?",
+  "answer": "Yes, but you must ask before you buy, or within 14 days after. We match a lower price from another US shop on the same bike and model year, if it is in stock there. We do not match auction sites or used bikes."
+ },
+ {
+  "id": "ki422",
+  "q": "What is your phone number?",
+  "answer": "Our phone number is 555-0142. Call during shop hours, Tuesday to Saturday, 10 to 6. The shop is at 18 Tern Street."
+ },
+ {
+  "id": "knket",
+  "q": "Your site says delivery is free on all bikes. Why was I charged $25?",
+  "answer": "Delivery is free only on orders over $800, and the help page does not say it is free on all bikes. Orders at or below $800 are charged $25 for bike delivery."
+ },
+ {
+  "id": "kpbez",
+  "q": "What is the minimum for free shipping on accessories?",
+  "answer": "Accessories ship free on orders over $75."
+ },
+ {
+  "id": "kmuwd",
+  "q": "Is there a fee to cancel?",
+  "answer": "No. You can change or cancel an order free of charge until it ships."
+ },
+ {
+  "id": "k38rm",
+  "q": "I have only ridden my new bike on an indoor trainer. Can I return it?",
+  "answer": "Probably yes. Bikes can be returned within 30 days of delivery as long as they have not been ridden outdoors, and indoor trainer use is not outdoors. Return shipping costs $40 unless the bike has a fault."
+ },
+ {
+  "id": "k6rh2",
+  "q": "How long after buying can I get the free safety check?",
+  "answer": "The free safety check is available within 30 days, if you assemble the bike yourself."
+ },
+ {
+  "id": "kkqzp",
+  "q": "Which cards do you take, and when is the money taken?",
+  "answer": "We take Visa, Mastercard, American Express and PayPal. Your card is charged when the order ships, not when you place it. We do not take checks, or cash for online orders."
+ },
+ {
+  "id": "kuapt",
+  "q": "You replace lost gift cards, so how do I get a new one?",
+  "answer": "You cannot get a replacement, because lost gift cards cannot be replaced. Gift cards also cannot be exchanged for cash."
+ },
+ {
+  "id": "k3xc0",
+  "q": "Since installments are available on any order, can I split a $200 purchase?",
+  "answer": "No. Installments are only available on orders over $500, so a $200 purchase cannot be paid in installments."
+ },
+ {
+  "id": "kid1x",
+  "q": "What happens if nobody is home to sign for the delivery?",
+  "answer": "Someone must sign for a bike when it arrives, so the delivery needs a person to sign. The help page does not say what happens if nobody is home to sign, so for that case please email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "k3c4z",
+  "q": "My order already shipped. Can I still cancel it?",
+  "answer": "No, once an order has shipped you cannot cancel it. It counts as a return instead. Returns must be made within 30 days of delivery, and the bike must not have been ridden outdoors."
+ },
+ {
+  "id": "k508s",
+  "q": "Do you sell used bikes?",
+  "answer": "The help page does not say that we sell used bikes. We do not match prices on used bikes. We do take used bikes in trade-in: bring one to the shop for a trade-in quote, which takes about 15 minutes and is good for 7 days. Trade-in value is paid as store credit only. We do not take trade-ins by mail, or bikes with cracked frames."
+ },
+ {
+  "id": "k95bp",
+  "q": "I lost my gift card. Can you replace it?",
+  "answer": "No, lost gift cards cannot be replaced."
+ },
+ {
+  "id": "km8iv",
+  "q": "Can I pay by check?",
+  "answer": "No, we do not take checks."
+ },
+ {
+  "id": "kka1z",
+  "q": "What do I need to bring for a test ride?",
+  "answer": "Bring photo ID and a credit card. Test rides at the shop are free."
+ },
+ {
+  "id": "kyjw2",
+  "q": "What if the bike I ordered is the wrong size?",
+  "answer": "If the size is wrong, we exchange an unridden bike for another size within 30 days. Exchange shipping is free once per order."
+ },
+ {
+  "id": "kw659",
+  "q": "What brands do you carry?",
+  "answer": "The help page does not say which brands we carry."
+ },
+ {
+  "id": "kl0xp",
+  "q": "Do you ship to Canada?",
+  "answer": "No, we ship within the United States only, so we cannot deliver to Canada. We also do not ship to PO boxes, and someone must sign for a bike when it arrives."
+ },
+ {
+  "id": "kisx7",
+  "q": "Where do I find the size chart?",
+  "answer": "Every bike page has a size chart by rider height. If you are unsure, you can come in for a free test ride at the shop; bring photo ID and a credit card. If the size turns out to be wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order."
+ },
+ {
+  "id": "kaugo",
+  "q": "How do I book a service?",
+  "answer": "Book your service online, as we take walk-ins only for flat tires."
+ },
+ {
+  "id": "knwlv",
+  "q": "Does someone need to sign for the delivery, and can I change the address?",
+  "answer": "Yes, someone must sign for the bike when it arrives. You can change the delivery address by emailing help@ternstreet.example before the order ships. Once it ships, the order counts as a return, so the change is no longer possible in that way."
+ },
+ {
+  "id": "ky15a",
+  "q": "Is there interest on the installment plan?",
+  "answer": "There is no interest on the installment plan. Orders over $500 can be paid in 4 monthly installments with no interest."
+ },
+ {
+  "id": "k59nr",
+  "q": "Since helmets can be returned after use, how do I send mine back?",
+  "answer": "Helmets cannot be returned after use. They can be returned only if unworn, so a helmet you have worn is not eligible. Accessories can be returned within 30 days if unused and in their packaging, and return shipping for accessories costs $8."
+ },
+ {
+  "id": "kgpe9",
+  "q": "I bought my bike 3 weeks ago and just found it cheaper. Can you match the price?",
+  "answer": "No, price matches must be asked for before you buy or within 14 days after. Three weeks is too late, and the match must also be a lower price from another US shop for the same bike in the same model year."
+ },
+ {
+  "id": "kwa7k",
+  "q": "Can I return a bike after I have ridden it?",
+  "answer": "No. The bike must not have been ridden outdoors to be returned."
+ }
+]

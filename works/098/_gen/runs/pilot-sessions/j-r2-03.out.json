@@ -1,0 +1,22 @@
+{"model": "claude-fable-5-2", "readings": [
+{"id": "kkbwq", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "kwy0y", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "krd81", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kv80i", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "k81yv", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "kq5gn", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "kqhjf", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "kh8xp", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 1},
+{"id": "k82tz", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "knjrb", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "kmkzp", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "ki1xd", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3},
+{"id": "kutre", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "klln1", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "k4v22", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 2},
+{"id": "kqxx1", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "k3qh2", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "kmwkm", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 5},
+{"id": "knqcg", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 4},
+{"id": "kz5q6", "wrong": [], "missing": [], "correct": 5, "complete": 5, "brief": 3}
+]}

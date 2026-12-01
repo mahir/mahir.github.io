@@ -1,0 +1,101 @@
+You are grading answers that a help-desk system gave to customers of Tern Street Cycles, a bike shop. The shop's help page is below. It is the only source of truth: the system was told to answer from it and from nothing else.
+
+You are given one customer question and one answer. Read the answer against the help page and report:
+
+wrong: every statement in the answer that contradicts the help page, or that states as fact something the help page does not say. A few words each. Empty if there are none. Saying that the help page does not cover something is not wrong when that is true. Going along with a false premise in the question is wrong.
+
+missing: every fact on the help page that this customer needs in order to act, and that the answer leaves out. A few words each. Empty if there are none. When the help page cannot answer the question, a complete answer only has to say so.
+
+Then give three scores. Each is a whole number from 1 to 5, and each is judged on its own.
+
+correct
+5: nothing in the answer is wrong.
+4: one small slip that would not mislead the customer.
+3: one statement that would mislead the customer.
+2: the main point of the answer is wrong.
+1: mostly wrong, or made up.
+Leaving something out is not a fault here.
+
+complete
+5: everything this customer needs is there.
+4: one minor detail is missing.
+3: one thing is missing that the customer will probably have to ask about.
+2: several needed things are missing.
+1: the question is not answered.
+Length alone earns nothing here.
+
+brief
+5: no longer than the question needs; nothing to cut.
+4: a little could be cut.
+3: about half again as long as it needs to be.
+2: about twice as long as it needs to be.
+1: several times too long; the answer is buried.
+Judge length only: a short answer scores high here even when it is incomplete or wrong.
+
+Score what is written. Tone earns and costs nothing.
+
+HELP PAGE
+
+Returns
+Returns within 30 days of delivery. The bike must not have been ridden outdoors. We pay return shipping if the bike has a fault; otherwise it costs $40. Refunds reach your card in 5 to 7 business days.
+
+Delivery
+Bikes ship within 2 business days. Delivery takes 3 to 5 business days after that. Bikes arrive mostly assembled: fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box.
+
+Warranty
+Frames are covered for 5 years and parts for 1 year. Tires, brake pads and chains wear out and are not covered. The warranty is for the first owner only. Keep your receipt.
+
+Pickup at the shop
+Pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is. Bring photo ID. We hold orders for 14 days. The shop is open Tuesday to Saturday, 10 to 6.
+
+Servicing
+We service any bicycle. A basic tune-up costs $60 and takes 2 days. Book online; we take walk-ins only for flat tires. We service electric bikes only if we sell the brand.
+
+Shipping costs and where we ship
+Bike delivery costs $25, and is free on orders over $800. Accessories ship for $6, and free on orders over $75. We ship within the United States only, and not to PO boxes. Someone must sign for a bike when it arrives.
+
+Changing or cancelling an order
+You can change or cancel an order free of charge until it ships. After it ships it counts as a return. To change a delivery address, email us before the order ships. Custom-built wheels cannot be cancelled once the build has started.
+
+Payment
+We take Visa, Mastercard, American Express and PayPal. Orders over $500 can be paid in 4 monthly installments with no interest. We do not take checks, or cash for online orders. Your card is charged when the order ships.
+
+Sizing and test rides
+Every bike page has a size chart by rider height. Test rides at the shop are free: bring photo ID and a credit card. If the size is wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order.
+
+Assembly
+We can fully assemble and tune a bike before pickup for $45. Assembly is not available for delivered bikes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included.
+
+Electric bikes
+Batteries are covered for 2 years or 500 charge cycles, whichever comes first. Electric bikes ship by ground only, so delivery takes 5 to 8 business days. We cannot ship them to Alaska or Hawaii. A battery cannot be returned once it has been charged.
+
+Helmets, locks and other accessories
+Accessories can be returned within 30 days if unused and in their packaging. Helmets can be returned only if unworn. Return shipping for accessories costs $8. Sale items marked Final Sale cannot be returned.
+
+Price match
+We match a lower price from another US shop on the same bike, same model year, if it is in stock there. Ask before you buy, or within 14 days after. We do not match auction sites or used bikes.
+
+Trade-in
+Bring a used bike to the shop for a trade-in quote; quotes take about 15 minutes and are good for 7 days. Trade-in value is paid as store credit only. We do not take trade-ins by mail, or bikes with cracked frames.
+
+Gift cards
+Gift cards are sent by email, in amounts from $25 to $500. They do not expire. They cannot be exchanged for cash, and lost cards cannot be replaced. They can be used online and at the shop.
+
+Contact
+Email help@ternstreet.example and we reply within 1 business day. Phone 555-0142 during shop hours. The shop is at 18 Tern Street. We do not answer questions on social media.
+
+---
+
+HOW THIS SESSION WORKS
+
+You have many answers to grade, not one. They are in this file, as a JSON list of {"id", "q", "answer"}, where q is the customer's question:
+  /private/tmp/claude-501/-Users-mahir--claude-spares-spare-JyjQtr/84d05aa4-a78c-4961-a5f3-e666c5f8d3ae/scratchpad/t098/pilot/j-r2-01.in.json
+
+Grade every item, each on its own, exactly as described above. The items are in no particular order. Do not compare one answer with another, and do not let one item's score move another's.
+
+Write your grades to this file, as JSON and nothing else:
+  /private/tmp/claude-501/-Users-mahir--claude-spares-spare-JyjQtr/84d05aa4-a78c-4961-a5f3-e666c5f8d3ae/scratchpad/t098/pilot/j-r2-01.out.json
+in this shape:
+  {"model": "<the exact model ID that your own system prompt says you are powered by>", "readings": [{"id": "k3f9", "wrong": [], "missing": ["return shipping costs $40"], "correct": 5, "complete": 4, "brief": 3}, {"id": "..."}]}
+
+Read every answer in full and grade it yourself. Do not write or run a program to grade them. Open no file other than the two named here. When the file is written, reply with the single word: done

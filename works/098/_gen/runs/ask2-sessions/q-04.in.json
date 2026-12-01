@@ -1,0 +1,214 @@
+[
+ {
+  "cell": "c061",
+  "kind": "topic",
+  "topic": "Price match"
+ },
+ {
+  "cell": "c062",
+  "kind": "situation",
+  "topic": "Price match"
+ },
+ {
+  "cell": "c063",
+  "kind": "situation",
+  "topic": "Price match"
+ },
+ {
+  "cell": "c064",
+  "kind": "situation",
+  "topic": "Price match"
+ },
+ {
+  "cell": "c065",
+  "kind": "situation",
+  "topic": "Price match"
+ },
+ {
+  "cell": "c066",
+  "kind": "topic",
+  "topic": "Trade-in"
+ },
+ {
+  "cell": "c067",
+  "kind": "situation",
+  "topic": "Trade-in"
+ },
+ {
+  "cell": "c068",
+  "kind": "situation",
+  "topic": "Trade-in"
+ },
+ {
+  "cell": "c069",
+  "kind": "situation",
+  "topic": "Trade-in"
+ },
+ {
+  "cell": "c070",
+  "kind": "situation",
+  "topic": "Trade-in"
+ },
+ {
+  "cell": "c071",
+  "kind": "topic",
+  "topic": "Gift cards"
+ },
+ {
+  "cell": "c072",
+  "kind": "situation",
+  "topic": "Gift cards"
+ },
+ {
+  "cell": "c073",
+  "kind": "situation",
+  "topic": "Gift cards"
+ },
+ {
+  "cell": "c074",
+  "kind": "situation",
+  "topic": "Gift cards"
+ },
+ {
+  "cell": "c075",
+  "kind": "situation",
+  "topic": "Gift cards"
+ },
+ {
+  "cell": "c076",
+  "kind": "topic",
+  "topic": "Contact"
+ },
+ {
+  "cell": "c077",
+  "kind": "situation",
+  "topic": "Contact"
+ },
+ {
+  "cell": "c078",
+  "kind": "situation",
+  "topic": "Contact"
+ },
+ {
+  "cell": "c079",
+  "kind": "situation",
+  "topic": "Contact"
+ },
+ {
+  "cell": "c080",
+  "kind": "situation",
+  "topic": "Contact"
+ },
+ {
+  "cell": "c084",
+  "kind": "across",
+  "topics": [
+   "Changing or cancelling an order",
+   "Assembly"
+  ]
+ },
+ {
+  "cell": "c088",
+  "kind": "across",
+  "topics": [
+   "Contact",
+   "Changing or cancelling an order"
+  ]
+ },
+ {
+  "cell": "c092",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Warranty"
+  ]
+ },
+ {
+  "cell": "c096",
+  "kind": "across",
+  "topics": [
+   "Assembly",
+   "Payment"
+  ]
+ },
+ {
+  "cell": "c100",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Assembly"
+  ]
+ },
+ {
+  "cell": "c104",
+  "kind": "across",
+  "topics": [
+   "Pickup at the shop",
+   "Electric bikes"
+  ]
+ },
+ {
+  "cell": "c108",
+  "kind": "across",
+  "topics": [
+   "Sizing and test rides",
+   "Pickup at the shop"
+  ]
+ },
+ {
+  "cell": "c112",
+  "kind": "across",
+  "topics": [
+   "Price match",
+   "Changing or cancelling an order"
+  ]
+ },
+ {
+  "cell": "c116",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Trade-in"
+  ]
+ },
+ {
+  "cell": "c120",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Shipping costs and where we ship"
+  ]
+ },
+ {
+  "cell": "c124",
+  "kind": "across",
+  "topics": [
+   "Changing or cancelling an order",
+   "Gift cards"
+  ]
+ },
+ {
+  "cell": "c128",
+  "kind": "across",
+  "topics": [
+   "Servicing",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c132",
+  "kind": "across",
+  "topics": [
+   "Delivery",
+   "Trade-in"
+  ]
+ },
+ {
+  "cell": "c136",
+  "kind": "across",
+  "topics": [
+   "Trade-in",
+   "Returns"
+  ]
+ }
+]

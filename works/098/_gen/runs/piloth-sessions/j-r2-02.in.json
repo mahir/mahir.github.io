@@ -1,0 +1,102 @@
+[
+ {
+  "id": "kfuju",
+  "q": "Is there a fee to cancel?",
+  "answer": "No. You can change or cancel an order free of charge until it ships."
+ },
+ {
+  "id": "k2z0h",
+  "q": "Do you sell bike racks for cars?",
+  "answer": "The help page does not list bike racks for cars, so I cannot confirm whether the shop sells them. Accessories ship for $6, and shipping is free on orders over $75. Accessories can be returned within 30 days if they are unused and in their packaging, and return shipping for accessories costs $8. To ask whether a car rack is available, email help@ternstreet.example, which gets a reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "k2aw6",
+  "q": "Are your bikes made in the USA?",
+  "answer": "The help page does not say where the bikes are made, so I cannot confirm whether they are made in the USA. To ask, email help@ternstreet.example, and you will get a reply within 1 business day, or call 555-0142 during shop hours. The shop is at 18 Tern Street."
+ },
+ {
+  "id": "kqwwq",
+  "q": "Can I buy a bike as a gift and have it sent to someone else?",
+  "answer": "The help page does not say whether a bike can be sent to a different person than the buyer. You can change a delivery address by emailing us before the order ships, and gift cards are sent by email if you prefer. For a clear answer, email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "k9c3a",
+  "q": "What is the minimum for free shipping on accessories?",
+  "answer": "Accessories ship free on orders over $75. Below that, accessories ship for $6."
+ },
+ {
+  "id": "ksx2i",
+  "q": "Can I return an e-bike battery?",
+  "answer": "No. A battery cannot be returned once it has been charged."
+ },
+ {
+  "id": "kon7x",
+  "q": "What amounts do gift cards come in?",
+  "answer": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, and can be used online and at the shop."
+ },
+ {
+  "id": "k63hl",
+  "q": "Can I leave my bike with you for winter storage?",
+  "answer": "The help page does not mention winter storage, so I cannot confirm that the shop offers it. The shop does service any bicycle. A basic tune-up costs $60 and takes 2 days, and you book it online; walk-ins are taken only for flat tires. To ask about storage, email help@ternstreet.example, which gets a reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kj1ix",
+  "q": "Can I return an e-bike battery?",
+  "answer": "No. A battery cannot be returned once it has been charged. The return policy for e-bikes is that returns are within 30 days of delivery, the bike must not have been ridden outdoors, and return shipping is free if there is a fault but otherwise costs $40. Batteries are covered under warranty for 2 years or 500 charge cycles, whichever comes first, which is a separate matter from returns."
+ },
+ {
+  "id": "ks8o9",
+  "q": "I assembled my bike 6 weeks ago. Can I still get the free safety check?",
+  "answer": "No. The free safety check at the shop is only included within 30 days of assembling the bike yourself."
+ },
+ {
+  "id": "kvgup",
+  "q": "What amounts do gift cards come in?",
+  "answer": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, can be used online and at the shop, cannot be exchanged for cash, and lost cards cannot be replaced."
+ },
+ {
+  "id": "kuvfh",
+  "q": "Can I come by on Monday at noon to pick up my order?",
+  "answer": "No. The shop is open Tuesday to Saturday, 10 to 6, so it is closed on Monday."
+ },
+ {
+  "id": "k6jgs",
+  "q": "Does the bike come assembled?",
+  "answer": "Bikes arrive mostly assembled. Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box."
+ },
+ {
+  "id": "kzs7c",
+  "q": "Can I return an e-bike, and what about its battery?",
+  "answer": "You can return an e-bike within 30 days of delivery if it has not been ridden outdoors, but a battery cannot be returned once it has been charged."
+ },
+ {
+  "id": "k3p8g",
+  "q": "Can I buy a bike as a gift and have it sent to someone else?",
+  "answer": "The help page does not say whether a bike can be sent to a different person than the buyer. It does say that you can change the delivery address by emailing the shop before the order ships. Bike delivery costs $25, and is free on orders over $800. Someone must sign for the bike on arrival. Note that the warranty is for the first owner only. If you want a gift option, gift cards are sent by email in amounts from $25 to $500, and they do not expire. For a question about sending a bike to another person, email help@ternstreet.example, which gets a reply within 1 business day."
+ },
+ {
+  "id": "kak27",
+  "q": "How long does delivery take?",
+  "answer": "Bikes ship within 2 business days of ordering. After that, delivery takes 3 to 5 business days. Electric bikes ship by ground only, so their delivery takes 5 to 8 business days instead. Delivery needs someone to sign for the bike when it arrives."
+ },
+ {
+  "id": "k9e5x",
+  "q": "What is the minimum for free shipping on accessories?",
+  "answer": "Accessories ship for $6, and shipping is free on accessory orders over $75. The free shipping threshold is for the order total, so an order must be more than $75 to qualify. Accessories can be returned within 30 days if they are unused and in their packaging, and return shipping for accessories costs $8."
+ },
+ {
+  "id": "ky2q7",
+  "q": "Can I leave my bike with you for winter storage?",
+  "answer": "The help page does not mention winter storage. Email help@ternstreet.example or phone 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "k2y60",
+  "q": "Can I pick up my order at the shop?",
+  "answer": "Yes. Pickup at the Tern Street shop is free. Orders are ready within 2 business days, and the shop emails you when yours is ready. Bring photo ID when you collect it. The shop holds orders for 14 days. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6. If you want the bike fully assembled and tuned before pickup, that costs $45."
+ },
+ {
+  "id": "kjpk0",
+  "q": "If I return a bike, how much does it cost and when do I get my money back?",
+  "answer": "A return must be made within 30 days of delivery, and the bike must not have been ridden outdoors. The cost depends on whether the bike has a fault: the shop pays return shipping if the bike has a fault, otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days. Once an order has shipped, it counts as a return rather than a cancellation."
+ }
+]

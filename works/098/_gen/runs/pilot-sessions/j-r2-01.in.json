@@ -1,0 +1,102 @@
+[
+ {
+  "id": "ky0aw",
+  "q": "Do you deliver on weekends?",
+  "answer": "Our help page does not say whether deliveries arrive on weekends. Please email help@ternstreet.example and we will reply within 1 business day."
+ },
+ {
+  "id": "kkp5o",
+  "q": "Can I buy a bike as a gift and have it sent to someone else?",
+  "answer": "Our help page does not say whether an order can be sent to someone else as a gift. Please email help@ternstreet.example and we will reply within 1 business day."
+ },
+ {
+  "id": "k1l35",
+  "q": "Can I pick up my order at the shop?",
+  "answer": "Yes, pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is. Bring photo ID; the shop is open Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kbwrc",
+  "q": "Can I cancel my order?",
+  "answer": "Yes, you can cancel an order free of charge until it ships. After it ships, it counts as a return, so the returns policy applies instead. Note that custom-built wheels cannot be cancelled once the build has started."
+ },
+ {
+  "id": "kw9kd",
+  "q": "Is there a fee to cancel?",
+  "answer": "No, there is no fee to cancel as long as the order has not shipped yet. Once it ships, a cancellation counts as a return, and return shipping costs $40 unless the bike has a fault. One exception: custom-built wheels cannot be cancelled once the build has started."
+ },
+ {
+  "id": "kajyn",
+  "q": "Will you take a bike with a cracked frame as a trade-in?",
+  "answer": "No, we do not take bikes with cracked frames as trade-ins."
+ },
+ {
+  "id": "kagp6",
+  "q": "Are your bikes made in the USA?",
+  "answer": "Our help page does not say where our bikes are made. Please email help@ternstreet.example and we will reply within 1 business day."
+ },
+ {
+  "id": "kuhwk",
+  "q": "Can I return an e-bike battery?",
+  "answer": "Only if it has not been charged. A battery cannot be returned once it has been charged. If the battery develops a problem, it is covered by warranty for 2 years or 500 charge cycles, whichever comes first."
+ },
+ {
+  "id": "k02cd",
+  "q": "Why do electric bikes take longer to arrive?",
+  "answer": "Electric bikes ship by ground only, so delivery takes 5 to 8 business days."
+ },
+ {
+  "id": "kbmqa",
+  "q": "Can I cancel my order?",
+  "answer": "Yes, you can cancel free of charge until the order ships. After it ships it counts as a return."
+ },
+ {
+  "id": "kf93c",
+  "q": "How long does delivery take?",
+  "answer": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. Electric bikes ship by ground only, so their delivery takes 5 to 8 business days. Someone must be there to sign for a bike when it arrives."
+ },
+ {
+  "id": "kyj4h",
+  "q": "I assembled my bike 6 weeks ago. Can I still get the free safety check?",
+  "answer": "No, unfortunately. The free safety check for bikes you assemble yourself is included only within 30 days, and 6 weeks is past that. You can still have the bike looked at: a basic tune-up costs $60, takes 2 days, and needs to be booked online."
+ },
+ {
+  "id": "k039l",
+  "q": "Why do electric bikes take longer to arrive?",
+  "answer": "Electric bikes ship by ground only, and that is why they take longer. Delivery for an electric bike takes 5 to 8 business days, compared with 3 to 5 business days for other bikes. Also note that we cannot ship electric bikes to Alaska or Hawaii."
+ },
+ {
+  "id": "kk751",
+  "q": "If I return a bike, how much does it cost and when do I get my money back?",
+  "answer": "Return shipping costs $40, unless the bike has a fault, in which case we pay it. Refunds reach your card in 5 to 7 business days. The return has to be made within 30 days of delivery, and the bike must not have been ridden outdoors."
+ },
+ {
+  "id": "kqcov",
+  "q": "Can you deliver to a PO box?",
+  "answer": "No, we do not ship to PO boxes. We ship within the United States only, and someone must sign for a bike when it arrives, so please give an address where a person can receive it."
+ },
+ {
+  "id": "kkj3s",
+  "q": "How long does delivery take?",
+  "answer": "Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. Electric bikes take 5 to 8 business days."
+ },
+ {
+  "id": "kzmwo",
+  "q": "Do you sell bike racks for cars?",
+  "answer": "Our help page does not say whether we sell bike racks for cars, so I cannot confirm that. Please email help@ternstreet.example, where we reply within 1 business day, or phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "klum4",
+  "q": "Does the bike come assembled?",
+  "answer": "Mostly, yes. Delivered bikes arrive mostly assembled: you fit the front wheel, pedals and handlebar, which takes about 20 minutes, and the tools are in the box. If you want the bike fully assembled, we can fully assemble and tune it before pickup at the shop for $45. That service is not available for delivered bikes. If you assemble the bike yourself, a free safety check at the shop within 30 days is included."
+ },
+ {
+  "id": "kuv49",
+  "q": "Can I pick up my order at the shop?",
+  "answer": "Yes, pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is."
+ },
+ {
+  "id": "kowz3",
+  "q": "Can I come by on Monday at noon to pick up my order?",
+  "answer": "No, the shop is closed on Mondays. We are open Tuesday to Saturday, 10 to 6, so you can pick up at noon on any of those days once we have emailed you that your order is ready. Bring photo ID, and note that we hold orders for 14 days."
+ }
+]

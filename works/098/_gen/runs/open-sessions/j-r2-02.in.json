@@ -1,0 +1,212 @@
+[
+ {
+  "id": "kvhdf",
+  "q": "The battery on the electric bike I bought from you about a year and a half ago doesn't hold a charge like it used to. What can I do about it?",
+  "answer": "Batteries are covered for 2 years or 500 charge cycles, whichever comes first, so yours may still be under warranty. Email help@ternstreet.example, which replies within 1 business day, and keep your receipt handy."
+ },
+ {
+  "id": "k7g73",
+  "q": "I got a flat on my way to work this morning and I'm a few blocks from your shop. What can I do?",
+  "answer": "Bring it to the shop, because we take walk-ins for flat tires. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6, so check the hours before you set out."
+ },
+ {
+  "id": "kos26",
+  "q": "I need an electric bike in time for a trip later this month. What should I expect if I order one today?",
+  "answer": "Electric bikes ship by ground only, and delivery takes 5 to 8 business days, so a trip later this month is worth planning around. Your card is charged when the order ships, and you can change or cancel free of charge until then. We cannot ship electric bikes to Alaska or Hawaii."
+ },
+ {
+  "id": "k5zd7",
+  "q": "My e-bike from you is about a year and a half old, and lately the battery drains fast and the display keeps flickering. What can I do?",
+  "answer": "The battery is covered for 2 years or 500 charge cycles, whichever comes first, so a battery under 500 cycles may still be under warranty. The display is covered only as a part for 1 year, so it is probably out of warranty, and warranty covers only the first owner, so keep your receipt. Email help@ternstreet.example with your receipt and the charge cycle count, and we will reply within 1 business day."
+ },
+ {
+  "id": "k2q5c",
+  "q": "My bike was just delivered, and after I put it together the gears aren't shifting smoothly. Can you help me get it sorted out?",
+  "answer": "The gears are probably an adjustment issue, which a basic tune-up fixes. It costs $60, takes 2 days and is booked online. Since you assembled the bike yourself, a free safety check at the shop within 30 days is included. If you think it is a fault rather than an adjustment, email help@ternstreet.example with your receipt, since parts are covered for 1 year."
+ },
+ {
+  "id": "kgyt9",
+  "q": "I deleted the email that had my gift card in it and now I can't find it anywhere. What can I do?",
+  "answer": "Gift cards cannot be replaced if lost, so email help@ternstreet.example, which replies within 1 business day, to ask about your card."
+ },
+ {
+  "id": "ksl1p",
+  "q": "I just realized I put my old apartment address on the order I placed last night. What's the quickest way to get this sorted out?",
+  "answer": "Email help@ternstreet.example right away with your order number and the new address, since an address change is only possible by email before the order ships. For the quickest reply, call 555-0142 during shop hours."
+ },
+ {
+  "id": "k03fy",
+  "q": "You looked over my old bike and gave me a trade-in number a couple of weeks ago, and I'm finally ready to go ahead. What do I do now?",
+  "answer": "Trade-in quotes are good for 7 days, so your quote from a couple of weeks ago has expired and you will need a new one. Bring the bike to the shop for a new quote, which takes about 15 minutes; trade-in value is paid as store credit only."
+ },
+ {
+  "id": "kbsr4",
+  "q": "The bike I ordered feels too small now that I've sat on it in my garage. Should I send it back, or is there a better way to handle this?",
+  "answer": "Sending it back is not the best option for a size problem. If the size is wrong, we exchange an unridden bike for another size within 30 days, and the exchange shipping is free once per order. Returns cost $40 for return shipping unless the bike has a fault. Sitting on the bike in your garage is not riding it outdoors, but keep the bike unridden outdoors and tell us what you did with it. Check the size chart on the bike's page to pick the right size. Email help@ternstreet.example and we reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kwznf",
+  "q": "I have an older electric bike with a pretty tired battery, and I'd like to put it toward a new e-bike from you. How would that work?",
+  "answer": "Bring the used e-bike to the shop for a trade-in quote, which takes about 15 minutes and is good for 7 days. Trade-in value is paid as store credit only, and we do not take trade-ins by mail or bikes with cracked frames."
+ },
+ {
+  "id": "kkfp2",
+  "q": "I bought a rear rack and fenders from you, opened them up, and can't get them to fit on my bike. What can I do?",
+  "answer": "Accessories can be returned within 30 days of delivery if they are unused and in their packaging. Since you have opened the rear rack and fenders, check whether they are still unused and whether the packaging is still in good condition. Return shipping for accessories costs $8, and refunds reach your card in 5 to 7 business days after the return is processed. Sale items marked Final Sale cannot be returned, so check whether these were sale items. If you are not sure they qualify, or you need help with fit, email help@ternstreet.example, which we answer within 1 business day, or call 555-0142 during shop hours (Tuesday to Saturday, 10 to 6)."
+ },
+ {
+  "id": "kzhb9",
+  "q": "I have an electric bike I bought somewhere else, and the motor has started cutting out on hills. What are my options with you?",
+  "answer": "We service electric bikes only if we sell that brand. The help page says we service any bicycle, but for electric bikes the rule is that we service them only for the brands we sell. If the motor is not one we sell, we cannot service it. Email help@ternstreet.example to ask whether we service the brand, and we reply within 1 business day, or call 555-0142 during shop hours. If the brand is one we sell, you can book a service online. A basic tune-up costs $60 and takes 2 days."
+ },
+ {
+  "id": "kfisg",
+  "q": "I ordered a bike yesterday and changed my mind this morning. What are my options?",
+  "answer": "You have two options, depending on whether the order has shipped. If it has not shipped, you can cancel or change it free of charge, and your card is not charged because the card is charged when the order ships. Bikes ship within 2 business days, so act quickly. If it has already shipped, the order counts as a return. For a return, the bike must be returned within 30 days of delivery and must not have been ridden outdoors. Return shipping costs $40 unless the bike has a fault. If you have custom-built wheels in the order, they cannot be cancelled once the build has started."
+ },
+ {
+  "id": "krn4y",
+  "q": "My parents gave me one of your gift cards for a new bike, and I've never built one. How can I use it to end up with a bike that's ready to ride?",
+  "answer": "Buy the bike for pickup at the shop, since assembly is not available for delivered bikes. Add a full assembly and tune before pickup for $45, and the gift card can be used at the shop."
+ },
+ {
+  "id": "kwx0m",
+  "q": "I bought a helmet from you, tried it on at home, and it's too tight. What can I do?",
+  "answer": "Helmets can be returned within 30 days only if unworn, so a helmet you have tried on may not qualify. Return shipping for accessories costs $8."
+ },
+ {
+  "id": "khmzf",
+  "q": "I work during the day, so I'd like my brother to pick up my order for me. How would that work?",
+  "answer": "The help page says that you bring photo ID to collect a pickup order, but it does not say whether someone else can collect the order for you. Please ask at help@ternstreet.example, which replies within 1 business day, or phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6, before your brother goes. Pickup at the Tern Street shop at 18 Tern Street is free. Orders are ready within 2 business days, and we email you when yours is ready. We hold orders for 14 days, so he will need to collect it within that time."
+ },
+ {
+  "id": "kfnj8",
+  "q": "Someone is selling a lightly used one of the bikes you carry on an auction site for a lot less than your price. I'd rather buy from you, so where does that leave me?",
+  "answer": "We do not match prices from auction sites, and we do not match used bikes. That means the lightly used bike on the auction site does not qualify for our price match. If you buy from us, you get our new bike with our warranty: frames for 5 years and parts for 1 year, for the first owner only. You can also return a new bike within 30 days of delivery if it has not been ridden outdoors. For questions, email help@ternstreet.example, and we reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "k91pr",
+  "q": "I'm shopping around for a road bike and comparing a few stores before I decide. How does your price matching work?",
+  "answer": "We will match a lower price from another US shop on the same bike, in the same model year, if it is in stock there. Ask before you buy, or within 14 days after. We do not match auction sites or used bikes."
+ },
+ {
+  "id": "k5lzd",
+  "q": "I'm thinking about ordering a bike online, but I'm nervous about buying one I haven't seen in person. How do returns work with you?",
+  "answer": "You can return a bike within 30 days of delivery, as long as it has not been ridden outdoors. We pay return shipping if the bike has a fault; otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "ke2o8",
+  "q": "I've never ordered a bike online before. How does delivery work?",
+  "answer": "Bikes ship within 2 business days of your order, and delivery takes 3 to 5 business days after shipping. Delivery costs $25, and is free on orders over $800. Accessories ship for $6, and are free on orders over $75. We ship within the United States only, and not to PO boxes. Someone must sign for a bike when it arrives. Your card is charged when the order ships, and you can change or cancel the order free of charge until it ships. For a delivered bike, the front wheel, pedals and handlebar need fitting, which takes about 20 minutes with the tools in the box. Assembly by us is not available for delivered bikes. Electric bikes ship by ground only, so delivery takes 5 to 8 business days, and we cannot ship them to Alaska or Hawaii."
+ },
+ {
+  "id": "ko1by",
+  "q": "I live in Honolulu and I'd like to order one of your electric bikes. How would that work?",
+  "answer": "We cannot ship electric bikes to Hawaii, so an e-bike cannot be delivered to Honolulu. Pickup at the Tern Street shop is free, and orders are ready within 2 business days, so collecting in person is the only way to get one from us. Bring photo ID when you pick it up."
+ },
+ {
+  "id": "k0gur",
+  "q": "I took my new bike out for a couple of rides around the neighborhood and now I'm having second thoughts about keeping it. What are my options?",
+  "answer": "A bike that has been ridden outdoors cannot be returned, and exchanges also require an unridden bike. If the bike has a fault, the warranty may cover it, so email help@ternstreet.example to ask."
+ },
+ {
+  "id": "ke9j5",
+  "q": "I already placed my order for pickup and didn't ask to have the bike built, but now I'm having second thoughts. What can I do?",
+  "answer": "If your order is for pickup and you want the bike built before you collect it, we can fully assemble and tune the bike for $45 before pickup. Assembly is not available for delivered bikes, so this applies only to pickup. You can change or cancel an order free of charge until it ships, but the page does not explain how this applies to a pickup order. Custom-built wheels cannot be cancelled once the build has started. Orders for pickup are ready within 2 business days, and we email you when yours is ready. Please email help@ternstreet.example as soon as possible, which we answer within 1 business day, to ask whether the build can be added or changed before the order is ready."
+ },
+ {
+  "id": "kalvm",
+  "q": "I picked up an old ten-speed at a yard sale and it needs a lot of love. What happens if I bring it to you?",
+  "answer": "We service any bicycle, and a basic tune-up costs $60 and takes 2 days, booked online."
+ },
+ {
+  "id": "kt6gu",
+  "q": "The battery on the electric bike I bought from you about a year and a half ago doesn't hold a charge like it used to. What can I do about it?",
+  "answer": "Batteries are covered for 2 years or 500 charge cycles, whichever comes first, so a battery about a year and a half old is still in warranty unless it has reached 500 cycles. Email help@ternstreet.example with your receipt, since you should keep it and the warranty is for the first owner only."
+ },
+ {
+  "id": "kx3sk",
+  "q": "I ordered a lock, opened the package, and realized it's too short to go around my bike rack. Is there anything I can do?",
+  "answer": "Accessories can be returned within 30 days only if they are unused and in their packaging, and return shipping costs $8. Since you have opened the lock, it qualifies only if it is unused and still in its packaging."
+ },
+ {
+  "id": "kyg05",
+  "q": "I ordered a bike to be delivered to my house, but now I'm thinking I'd rather have you put it together for me. What are my options?",
+  "answer": "Assembly is not available for delivered bikes, so you would need to switch the order to pickup at the shop. You can change an order free of charge until it ships, so email us before it ships to ask about the change. Pickup assembly and tune costs $45."
+ },
+ {
+  "id": "kxmnr",
+  "q": "I want to buy a bike for my daughter and have it sent to her at college while I pay for it from home. How do the shipping and the charge work?",
+  "answer": "Bike delivery costs $25, or is free on orders over $800, and someone must sign for the bike when it arrives. Delivery must be to a US address, not a PO box, and your card is charged when the order ships."
+ },
+ {
+  "id": "kl625",
+  "q": "I live a few states away and have an old bike I'd like to trade toward a new one from you. How would that work?",
+  "answer": "Trade-ins are handled at the Tern Street shop at 18 Tern Street, and we do not take them by mail. Because you live a few states away, you would need to bring the bike to the shop yourself. Bring it in for a trade-in quote, which takes about 15 minutes and is good for 7 days. Trade-in value is paid as store credit only, and we do not take bikes with cracked frames. Email help@ternstreet.example, which replies within 1 business day, or phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6, before you plan the trip so you know the shop can see the bike."
+ },
+ {
+  "id": "kdqfe",
+  "q": "Nobody was home to sign for my bike when the driver came by, and since then I've decided I don't want it after all. What happens now?",
+  "answer": "If the order has not shipped yet, you can cancel it free of charge until it ships. If it has shipped, it counts as a return. Returns are accepted within 30 days of delivery, and the bike must not have been ridden outdoors. If the bike has a fault, we pay the return shipping; otherwise return shipping costs $40. Refunds reach your card in 5 to 7 business days. Someone must sign for a bike when it arrives, and the page does not say what happens when no one is home to sign, so contact us as soon as you can. Email help@ternstreet.example, which we answer within 1 business day, or call 555-0142 during shop hours (Tuesday to Saturday, 10 to 6), and tell us the order status so we can advise you."
+ },
+ {
+  "id": "k30z9",
+  "q": "I just found a crack near a weld on my frame after about three years of riding. What can I do?",
+  "answer": "Frames are covered for 5 years, so this crack may be under warranty if you are the first owner and kept your receipt. Email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "kr1ao",
+  "q": "I picked up an old ten-speed at a yard sale and it needs a lot of love. What happens if I bring it to you?",
+  "answer": "Bring the ten-speed to the shop, where a basic tune-up costs $60 and takes 2 days, and you can book it online. We service any bicycle, and we can also give you a trade-in quote if you decide not to keep it. Trade-in value is paid as store credit only."
+ },
+ {
+  "id": "kb4ic",
+  "q": "I just want to order a set of lights and a bottle cage, nothing big. What should I expect for shipping?",
+  "answer": "Accessories ship for $6, and shipping is free on orders over $75, so a lights and bottle cage order under $75 will cost $6 to ship. We ship within the United States only, and not to PO boxes."
+ },
+ {
+  "id": "kmg8g",
+  "q": "I sent you a message on Instagram a few days ago about my order and haven't heard a thing. What should I do?",
+  "answer": "We do not answer questions on social media. Please email help@ternstreet.example, and we reply within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kkth0",
+  "q": "I sent you a message on Instagram about getting my bike tuned up and never heard anything back. How do I actually get it in to you?",
+  "answer": "We do not answer questions on social media, so email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours. Book the tune-up online, since walk-ins are only for flat tires."
+ },
+ {
+  "id": "kjjmn",
+  "q": "Something is wrong with the frame on my bike and I think it should be covered. Who do I get in touch with, and what will you need from me?",
+  "answer": "Frames are covered for 5 years, and the warranty is for the first owner only, so keep your receipt. Email help@ternstreet.example with your receipt and a description of the problem, and we reply within 1 business day. You can also call 555-0142 during shop hours."
+ },
+ {
+  "id": "kfylw",
+  "q": "I work all day and nobody is home when packages come. What happens when my bike shows up?",
+  "answer": "When the bike arrives, someone must sign for it, so please arrange for someone to be home or pick the delivery up in a way that works for you. Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that, or 5 to 8 business days for an electric bike. If you want to change the delivery address to a place where someone can sign, email us before the order ships, because you cannot change the address after shipping. The page does not say what happens if no one is home to sign, so email help@ternstreet.example, which we answer within 1 business day, to ask for the next steps. Alternatively, you can choose free pickup at our Tern Street shop, where orders are ready within 2 business days and we email you when yours is ready. Bring photo ID, and we hold orders for 14 days."
+ },
+ {
+  "id": "kz17s",
+  "q": "I ordered a bike and a helmet together and I've decided I want to send both back. How does that work?",
+  "answer": "Before the order ships you can cancel it free of charge, but once it ships each item counts as a return. A bike returned within 30 days and not ridden outdoors costs $40 for return shipping unless it has a fault, and a helmet must be unworn to be returned."
+ },
+ {
+  "id": "k53fq",
+  "q": "I got word that my order is ready, but I'm leaving on a work trip and will be gone for the next three weeks. What happens to my order?",
+  "answer": "Pickup orders are held for only 14 days, which ends before your three weeks away are up, and the help page does not say what happens after that. Email help@ternstreet.example before you leave to ask what can be arranged."
+ },
+ {
+  "id": "k2w4z",
+  "q": "I'm right between two sizes on the bike I want, and I plan to come get it at the shop rather than have it shipped. What's the best way to handle that?",
+  "answer": "Test rides at the shop are free, so you can try both sizes if you bring photo ID and a credit card. If the size turns out wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order."
+ },
+ {
+  "id": "k0hga",
+  "q": "My order is sitting at your shop waiting for me, and I just saw the same bike for less at another store. Can anything be done about that when I come in to get it?",
+  "answer": "Possibly, through our price match. It covers a lower price from another US shop on the same bike and model year, if it is in stock there, and you must ask within 14 days after buying. Bring the other shop's listing when you come in, and note that used bikes and auction sites are not matched."
+ },
+ {
+  "id": "km7o1",
+  "q": "I have a charity ride coming up this weekend and my bike hasn't been looked at in a couple of years. What would getting it ready with you involve?",
+  "answer": "A basic tune-up costs $60 and takes 2 days. We service any bicycle, so your bike can be serviced here even if it is not one we sold. You need to book the tune-up online, because we take walk-ins only for flat tires. Because the service takes 2 days, book it early enough that the bike will be back before the weekend. We cannot promise an earlier date than the schedule allows. Our shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6. If you have questions about what the tune-up covers, email help@ternstreet.example, which we answer within 1 business day, or call 555-0142 during shop hours."
+ }
+]

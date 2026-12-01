@@ -1,0 +1,232 @@
+[
+ {
+  "id": "kvmr1",
+  "q": "Do you take PayPal?",
+  "answer": "Yes, we take PayPal."
+ },
+ {
+  "id": "kytt4",
+  "q": "Do you sell gift cards?",
+  "answer": "Yes, we sell gift cards. They are sent by email in amounts from $25 to $500, do not expire, and can be used online and at the shop."
+ },
+ {
+  "id": "ka8az",
+  "q": "Which cards do you take, and when is the money taken?",
+  "answer": "We take Visa, Mastercard, American Express and PayPal. Your card is charged when the order ships."
+ },
+ {
+  "id": "kzwp6",
+  "q": "Where do I find the size chart?",
+  "answer": "Every bike page has a size chart by rider height, so check the chart on the page for the bike you want. If the size turns out to be wrong, we exchange an unridden bike for another size within 30 days, and exchange shipping is free once per order."
+ },
+ {
+  "id": "kiewt",
+  "q": "How soon after I order does the bike ship?",
+  "answer": "Bikes ship within 2 business days of your order. Delivery then takes 3 to 5 business days."
+ },
+ {
+  "id": "kc0k2",
+  "q": "You replace lost gift cards, so how do I get a new one?",
+  "answer": "You cannot get a replacement, because lost gift cards cannot be replaced. Gift cards also cannot be exchanged for cash."
+ },
+ {
+  "id": "ko9s0",
+  "q": "Do you run repair classes?",
+  "answer": "The help page does not mention repair classes. Please email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kc9ya",
+  "q": "The bike I want costs $450. Can I pay in installments?",
+  "answer": "No. Installment payments are only available on orders over $500. A $450 order is below that, so it must be paid in full. Installments are 4 monthly payments with no interest. Visa, Mastercard, American Express and PayPal are accepted."
+ },
+ {
+  "id": "ki11j",
+  "q": "I ordered on a Monday. What is the latest day my bike should arrive?",
+  "answer": "Orders ship within 2 business days and delivery takes 3 to 5 business days after shipping. A Monday order would ship by Wednesday, so the latest it should arrive is the Wednesday of the following week."
+ },
+ {
+  "id": "k50j5",
+  "q": "The bike I want is $1,200. What would each installment be?",
+  "answer": "A $1,200 order can be paid in 4 monthly installments with no interest, so each installment would be $300. Because the order is over $800, delivery is free. Your card is charged when the order ships. The help page does not give more detail on the installment schedule."
+ },
+ {
+  "id": "k7unr",
+  "q": "What is the fastest way to get a bike: delivery or pickup?",
+  "answer": "Pickup is faster. Pickup orders are ready within 2 business days, and we email you when yours is ready. Pickup at the Tern Street shop is free and you must bring photo ID. Delivery takes longer: a bike ships within 2 business days and then takes 3 to 5 business days to arrive, so 5 to 7 business days in total. Delivery costs $25, free on orders over $800. Electric bikes ship by ground only and take 5 to 8 business days."
+ },
+ {
+  "id": "kwvyo",
+  "q": "Do you deliver on weekends?",
+  "answer": "The help page does not say whether we deliver on weekends. Bikes ship within 2 business days, and delivery takes 3 to 5 business days after that. You can email help@ternstreet.example to ask about weekend delivery."
+ },
+ {
+  "id": "k12wc",
+  "q": "Do you match eBay prices?",
+  "answer": "No. We do not match auction sites such as eBay."
+ },
+ {
+  "id": "kd3hc",
+  "q": "When can I call?",
+  "answer": "You can call 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "k0rr9",
+  "q": "How long do I have to exchange for a different size?",
+  "answer": "You can exchange an unridden bike for another size within 30 days if the size was wrong. Exchange shipping is free once per order. The bike must not have been ridden outdoors. Every bike page has a size chart by rider height to help you choose the right size."
+ },
+ {
+  "id": "ks12k",
+  "q": "Can I mail in my old bike for a trade-in?",
+  "answer": "No, we do not take trade-ins by mail. Bring the used bike to the shop for a trade-in quote, which takes about 15 minutes. Trade-in value is paid as store credit only, and we do not accept bikes with cracked frames."
+ },
+ {
+  "id": "kxq5x",
+  "q": "I have an e-bike from a brand you do not sell. Can I bring it in for a tune-up?",
+  "answer": "No, not unless the brand is one we sell. We service electric bikes only if we sell the brand, so an e-bike from a brand we do not sell cannot be brought in for a tune-up. We do service any other bicycle. A basic tune-up costs $60 and takes 2 days, and bookings are made online."
+ },
+ {
+  "id": "k5qm2",
+  "q": "Can I return an e-bike, and what about its battery?",
+  "answer": "An e-bike can be returned like any other bike: the return must be made within 30 days of delivery, and the bike must not have been ridden outdoors. Return shipping costs $40 unless the bike has a fault, in which case we pay it. As for the battery, it is covered under warranty for 2 years or 500 charge cycles, whichever comes first, but a battery cannot be returned once it has been charged. The help page gives no other rule for returning a battery."
+ },
+ {
+  "id": "k2336",
+  "q": "What amounts do gift cards come in?",
+  "answer": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, and cannot be exchanged for cash. Lost cards cannot be replaced. They can be used online and at the shop."
+ },
+ {
+  "id": "kh2wk",
+  "q": "What is the minimum order for paying in installments?",
+  "answer": "The minimum order for installments is just over $500, since orders over $500 qualify."
+ },
+ {
+  "id": "kt22d",
+  "q": "My bike arrived with a bent wheel. Do I have to pay to send it back?",
+  "answer": "No. We pay return shipping when the bike has a fault, such as a bent wheel."
+ },
+ {
+  "id": "kxl3i",
+  "q": "I bought my bike 14 months ago and the rear derailleur has failed. Is that covered?",
+  "answer": "No, not under warranty. Parts are covered for 1 year, and the warranty is for the first owner only. A rear derailleur that failed 14 months after purchase is past that coverage."
+ },
+ {
+  "id": "kpitj",
+  "q": "Can I spend my trade-in credit online?",
+  "answer": "The help page says trade-in value is paid as store credit only, but it does not say where that credit can be spent online. Email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kcdma",
+  "q": "Do you have a loyalty program?",
+  "answer": "The help page does not mention a loyalty program. Please email help@ternstreet.example, which replies within 1 business day, or call 555-0142 during shop hours."
+ },
+ {
+  "id": "kzyfl",
+  "q": "Since I can cancel at any time for free, can I cancel the order that shipped yesterday?",
+  "answer": "No, once an order ships it counts as a return, which must be made within 30 days of delivery."
+ },
+ {
+  "id": "ki94g",
+  "q": "When will my card be charged?",
+  "answer": "Your card is charged when the order ships. We take Visa, Mastercard, American Express and PayPal."
+ },
+ {
+  "id": "keh03",
+  "q": "Since you answer questions on social media, why have you not replied to my message?",
+  "answer": "We do not answer questions on social media, so we did not see your message there. Please email help@ternstreet.example, and we reply within 1 business day. You can also phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kxlpr",
+  "q": "As the warranty covers tires, how do I claim for a worn one?",
+  "answer": "You cannot claim it. Tires wear out and are not covered by the warranty."
+ },
+ {
+  "id": "k5x2n",
+  "q": "Do you sell gift cards?",
+  "answer": "Yes. Gift cards are sent by email, in amounts from $25 to $500, and they do not expire."
+ },
+ {
+  "id": "kv055",
+  "q": "Can I return an e-bike, and what about its battery?",
+  "answer": "An e-bike can be returned under the usual returns policy, which covers bikes returned within 30 days of delivery that have not been ridden outdoors. A battery cannot be returned once it has been charged, and return shipping costs $40 unless the bike has a fault."
+ },
+ {
+  "id": "ksmd5",
+  "q": "What do you charge to fix a flat tire?",
+  "answer": "The help page does not give a price for fixing a flat tire. Walk-ins are accepted for flat tires, so call 555-0142 during shop hours to ask about the cost."
+ },
+ {
+  "id": "k0ztu",
+  "q": "Can I pay in installments?",
+  "answer": "Yes, but only on orders over $500. The plan is 4 monthly installments with no interest. Orders of $500 or less must be paid in full."
+ },
+ {
+  "id": "kpcqg",
+  "q": "How long after buying can I get the free safety check?",
+  "answer": "The free safety check at the shop is available within 30 days, and it is for bikes you assemble yourself. The help page does not say whether the 30 days counts from purchase or from when you assemble the bike, so check with the shop. Assembly is not available for delivered bikes."
+ },
+ {
+  "id": "knyq6",
+  "q": "How long does it take to put the bike together when it arrives?",
+  "answer": "About 20 minutes, to fit the front wheel, pedals and handlebar, with the tools included in the box."
+ },
+ {
+  "id": "kde9e",
+  "q": "Will you take a bike with a cracked frame as a trade-in?",
+  "answer": "No, we do not take trade-ins of bikes with cracked frames. Trade-ins are paid as store credit only, and quotes are taken in person at the shop and are good for 7 days."
+ },
+ {
+  "id": "kys09",
+  "q": "I wore the helmet on one ride and it does not fit. Can I return it?",
+  "answer": "No, helmets can be returned only if unworn, and you wore this one on a ride."
+ },
+ {
+  "id": "k7ko7",
+  "q": "I got a trade-in quote 9 days ago. Is it still good?",
+  "answer": "No, trade-in quotes are good for 7 days, so a quote from 9 days ago has expired. Bring the bike to the shop for a new quote, which takes about 15 minutes."
+ },
+ {
+  "id": "kp52t",
+  "q": "Can I test ride first, and what are your hours?",
+  "answer": "Yes, you can test ride at the shop for free. Bring photo ID and a credit card. The shop is open Tuesday to Saturday, 10 to 6, at 18 Tern Street. Every bike page also has a size chart by rider height."
+ },
+ {
+  "id": "kgmiu",
+  "q": "Do you repair electric scooters?",
+  "answer": "We service any bicycle and electric bikes only if we sell the brand, and the help page does not cover scooters, so please email help@ternstreet.example."
+ },
+ {
+  "id": "kx51u",
+  "q": "Can I come by on Monday at noon to pick up my order?",
+  "answer": "The shop is open Tuesday to Saturday, 10 to 6, so it is closed on Mondays and you cannot come by at noon on a Monday. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID when you pick up. We hold orders for 14 days. Pickup at the Tern Street shop, at 18 Tern Street, is free. Please come on a Tuesday to Saturday between 10 and 6."
+ },
+ {
+  "id": "kr1fe",
+  "q": "Can I pay with Apple Pay?",
+  "answer": "The help page does not mention Apple Pay. We take Visa, Mastercard, American Express and PayPal, and we do not take cash for online orders."
+ },
+ {
+  "id": "kjkjt",
+  "q": "I ordered on a Monday. What is the latest day my bike should arrive?",
+  "answer": "If it ships on the second business day, the latest arrival would be the following Wednesday, since delivery takes 3 to 5 business days after shipping."
+ },
+ {
+  "id": "kdd6i",
+  "q": "Which cards do you take, and when is the money taken?",
+  "answer": "We take Visa, Mastercard, American Express and PayPal. Your card is charged when the order ships, not when you place it. We do not take checks, or cash for online orders."
+ },
+ {
+  "id": "kejqt",
+  "q": "How long does it take to put the bike together when it arrives?",
+  "answer": "Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box."
+ },
+ {
+  "id": "kbwo1",
+  "q": "Do gift cards work in the shop, and do they expire?",
+  "answer": "Yes, gift cards can be used at the shop and online, and they do not expire."
+ },
+ {
+  "id": "kbflt",
+  "q": "What brands do you carry?",
+  "answer": "The help page does not list the brands we carry. It only says that we service any bicycle, and that we service electric bikes only if we sell that brand. To find out which brands we carry, email help@ternstreet.example or phone 555-0142 during shop hours."
+ }
+]

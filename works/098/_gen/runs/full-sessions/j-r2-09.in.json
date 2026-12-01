@@ -1,0 +1,217 @@
+[
+ {
+  "id": "k7mv1",
+  "q": "My order already shipped. Can I still cancel it?",
+  "answer": "No. Once an order ships it counts as a return, which must be within 30 days of delivery and the bike must not have been ridden outdoors."
+ },
+ {
+  "id": "kjbxl",
+  "q": "Does pickup cost anything?",
+  "answer": "Pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID, and we hold orders for 14 days. The shop is open Tuesday to Saturday, 10 to 6, at 18 Tern Street."
+ },
+ {
+  "id": "kgqzg",
+  "q": "How soon after I order does the bike ship?",
+  "answer": "Bikes ship within 2 business days of your order, and delivery takes 3 to 5 business days after that. Your card is charged when the order ships. Electric bikes ship by ground only and take 5 to 8 business days to deliver."
+ },
+ {
+  "id": "k06e8",
+  "q": "Can I cancel my order?",
+  "answer": "Yes. You can change or cancel an order free of charge until it ships. After it ships it counts as a return, which is subject to the return conditions: within 30 days of delivery, the bike not ridden outdoors, and $40 return shipping unless there is a fault. Custom-built wheels cannot be cancelled once the build has started. To change a delivery address, email help@ternstreet.example before the order ships."
+ },
+ {
+  "id": "kd950",
+  "q": "Delivery takes 2 days, so why is my bike not here yet?",
+  "answer": "The 2 days is only the shipping time before the bike leaves us. Bikes ship within 2 business days, and delivery then takes 3 to 5 business days, so a delivered bike typically arrives 5 to 7 business days after you order. If it is later than that, email help@ternstreet.example."
+ },
+ {
+  "id": "k7f6l",
+  "q": "Can I drop in without booking to get my gears adjusted?",
+  "answer": "No. Servicing must be booked online. We take walk-ins only for flat tires, so a gear adjustment cannot be done without a booking. A basic tune-up costs $60 and takes 2 days."
+ },
+ {
+  "id": "kuz77",
+  "q": "Since you answer questions on social media, why have you not replied to my message?",
+  "answer": "We do not answer questions on social media, so your message there was not seen by the shop. Please email help@ternstreet.example, and we reply within 1 business day, or phone 555-0142 during shop hours."
+ },
+ {
+  "id": "kg5jw",
+  "q": "When is the shop open, and do I need to book a test ride?",
+  "answer": "The shop is open Tuesday to Saturday, 10 to 6. Test rides at the shop are free, and you need to bring photo ID and a credit card. The help page does not say that test rides must be booked in advance. Online booking is required for servicing, not for test rides."
+ },
+ {
+  "id": "k23xf",
+  "q": "I bought a bike from you 10 days ago and now see it $50 cheaper at another shop. Can I get the difference?",
+  "answer": "You may be able to. Price matching covers a lower price from another US shop on the same bike and model year, if it is in stock there, and you can ask within 14 days after buying. Ten days is within that window, but we cannot tell whether that shop qualifies, so email help@ternstreet.example with the details."
+ },
+ {
+  "id": "krjbf",
+  "q": "How do I reach you on a Monday?",
+  "answer": "We are closed on Mondays, because the shop is open Tuesday to Saturday, 10 to 6. Phone calls are answered during shop hours, so there is no phone line on Monday. Email help@ternstreet.example instead, and we reply within 1 business day."
+ },
+ {
+  "id": "kevov",
+  "q": "As the warranty covers tires, how do I claim for a worn one?",
+  "answer": "You cannot claim a worn tire under the warranty. Tires wear out and are not covered. Brake pads and chains are not covered either. The warranty covers frames for 5 years and parts for 1 year, but only for the first owner, and you should keep your receipt. A worn tire is not something you can claim for."
+ },
+ {
+  "id": "kniz8",
+  "q": "How long do I have to exchange for a different size?",
+  "answer": "You have 30 days to exchange an unridden bike for a different size. Exchange shipping is free once per order, and each bike page has a size chart by rider height to help you choose."
+ },
+ {
+  "id": "kuf9l",
+  "q": "Can I pick up my order at the shop?",
+  "answer": "Yes. Pickup at the Tern Street shop is free. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID, and note that we hold orders for 14 days. The shop is at 18 Tern Street and is open Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "k77yk",
+  "q": "Do you take trade-ins?",
+  "answer": "Yes. Bring a used bike to the shop for a trade-in quote. Quotes take about 15 minutes and are good for 7 days. Trade-in value is paid as store credit only. We do not take trade-ins by mail, and we do not take bikes with cracked frames."
+ },
+ {
+  "id": "kgkki",
+  "q": "Do you ship to Canada?",
+  "answer": "No, we do not ship to Canada. We ship within the United States only, and not to PO boxes. Someone must sign for a bike when it arrives. If you are outside the US, you could not have a bike shipped to you from us."
+ },
+ {
+  "id": "k62bs",
+  "q": "What amounts do gift cards come in?",
+  "answer": "Gift cards come in amounts from $25 to $500. They are sent by email, do not expire, and cannot be exchanged for cash. Lost cards cannot be replaced. They can be used online and at the shop."
+ },
+ {
+  "id": "k0ndk",
+  "q": "Can I cancel my order?",
+  "answer": "Yes, you can cancel your order free of charge until it ships. After it ships it counts as a return. Custom-built wheels cannot be cancelled once the build has started."
+ },
+ {
+  "id": "kly11",
+  "q": "Since the parts warranty is 2 years, is my 18-month-old shifter covered?",
+  "answer": "No, parts are covered for 1 year, so an 18-month-old shifter is outside the parts warranty."
+ },
+ {
+  "id": "kuad6",
+  "q": "What is your phone number?",
+  "answer": "Our phone number is 555-0142. You can call during shop hours, Tuesday to Saturday, 10 to 6. You can also email help@ternstreet.example, and we reply within 1 business day. The shop is at 18 Tern Street."
+ },
+ {
+  "id": "kmpq8",
+  "q": "How soon can I pick up after ordering?",
+  "answer": "Orders are ready within 2 business days, and we email you when yours is ready."
+ },
+ {
+  "id": "k0jwi",
+  "q": "I bought my bike 3 weeks ago and just found it cheaper. Can you match the price?",
+  "answer": "No. A price match must be requested before you buy or within 14 days after. Since you bought the bike 3 weeks ago, that window has passed. We also do not match auction sites or used bikes."
+ },
+ {
+  "id": "k6bik",
+  "q": "As trade-ins are paid in cash, when would I get the money?",
+  "answer": "You will not get cash. Trade-in value is paid as store credit only. The help page does not say when the store credit is issued."
+ },
+ {
+  "id": "kyo7q",
+  "q": "Do I need my own tools to put the bike together?",
+  "answer": "No, you do not need your own tools. The bike arrives mostly assembled, and the tools are in the box. You will need about 20 minutes to fit the front wheel, pedals and handlebar. If you prefer, you can pick up the bike at the shop, where full assembly and tuning costs $45."
+ },
+ {
+  "id": "kxyts",
+  "q": "Do you ship internationally?",
+  "answer": "No. We ship within the United States only, and we do not ship to PO boxes."
+ },
+ {
+  "id": "ku2y3",
+  "q": "What does it cost to return a bike I just do not like?",
+  "answer": "You pay $40 return shipping if you simply do not like the bike, since we cover return shipping only for faulty bikes. The bike must be returned within 30 days of delivery and must not have been ridden outdoors. Refunds reach your card in 5 to 7 business days."
+ },
+ {
+  "id": "khu9n",
+  "q": "How long does it take to put the bike together when it arrives?",
+  "answer": "Fitting the front wheel, pedals and handlebar takes about 20 minutes, and the tools are in the box."
+ },
+ {
+  "id": "k2a1u",
+  "q": "Is there a warranty?",
+  "answer": "Yes. Frames are covered for 5 years and parts for 1 year, for the first owner only. Tires, brake pads and chains wear out and are not covered, and you should keep your receipt."
+ },
+ {
+  "id": "k6ndh",
+  "q": "You replace lost gift cards, so how do I get a new one?",
+  "answer": "You cannot get a replacement. Lost gift cards cannot be replaced. Gift cards do not expire and can be used online and at the shop."
+ },
+ {
+  "id": "kditx",
+  "q": "Can I pay part with a gift card and the rest with PayPal?",
+  "answer": "The help page says gift cards can be used online and at the shop. It does not say whether a gift card can be combined with another payment method on the same order. Our accepted payment methods are Visa, Mastercard, American Express and PayPal, and a card is charged when the order ships. For a split payment, email help@ternstreet.example, and we reply within 1 business day."
+ },
+ {
+  "id": "k2fn8",
+  "q": "How long after buying can I get the free safety check?",
+  "answer": "The page says a free safety check at the shop within 30 days is included when you assemble the bike yourself, but it does not say whether the 30 days count from purchase or from assembly. Email help@ternstreet.example to confirm the date before you rely on it."
+ },
+ {
+  "id": "kr031",
+  "q": "Can I come by on Monday at noon to pick up my order?",
+  "answer": "The shop is open Tuesday to Saturday, 10 to 6, so it is closed on Mondays and you cannot come by at noon on a Monday. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID when you pick up. We hold orders for 14 days. Pickup at the Tern Street shop, at 18 Tern Street, is free. Please come on a Tuesday to Saturday between 10 and 6."
+ },
+ {
+  "id": "kl5c9",
+  "q": "Can you deliver to a PO box?",
+  "answer": "No, we do not ship to PO boxes. We ship within the United States only, and someone must sign for a bike when it arrives."
+ },
+ {
+  "id": "keg1f",
+  "q": "Can I mail in my old bike for a trade-in?",
+  "answer": "No, we do not take trade-ins by mail. Bring the used bike to the shop for a trade-in quote, which takes about 15 minutes. Trade-in value is paid as store credit only, and we do not accept bikes with cracked frames."
+ },
+ {
+  "id": "k6wyw",
+  "q": "I opened the box of a bike light but never used it. Can I return it?",
+  "answer": "Yes, if it is unused and still in its packaging, within 30 days. Return shipping for accessories costs $8."
+ },
+ {
+  "id": "kk5hy",
+  "q": "How long will you hold my order at the shop?",
+  "answer": "We hold orders for 14 days at the shop. Orders are ready within 2 business days, and we email you when yours is ready. Bring photo ID when you pick it up."
+ },
+ {
+  "id": "k62a1",
+  "q": "Can I pick up at the shop and have you assemble the bike first?",
+  "answer": "Yes, we can fully assemble and tune a bike before pickup for $45. Pickup at the shop is free and orders are ready within 2 business days, and you will need to bring photo ID."
+ },
+ {
+  "id": "klzmx",
+  "q": "How fast do you reply to emails?",
+  "answer": "We reply to emails within 1 business day at help@ternstreet.example. If you need an answer sooner, phone 555-0142 during shop hours, Tuesday to Saturday, 10 to 6."
+ },
+ {
+  "id": "kpgz0",
+  "q": "Do you sell used bikes?",
+  "answer": "The help page does not list used bikes for sale. We do accept used bikes as trade-ins, for store credit."
+ },
+ {
+  "id": "kmh49",
+  "q": "What do I need to bring to pick up my order?",
+  "answer": "Bring photo ID. Orders are ready within 2 business days, and we email you when yours is ready. We hold orders for 14 days. The shop is open Tuesday to Saturday, 10 to 6, and pickup at 18 Tern Street is free."
+ },
+ {
+  "id": "k3zae",
+  "q": "Do you offer theft insurance?",
+  "answer": "The help page does not mention theft insurance. Please email help@ternstreet.example (we reply within 1 business day) or phone 555-0142 during shop hours to ask."
+ },
+ {
+  "id": "kik5n",
+  "q": "What amounts do gift cards come in?",
+  "answer": "Gift cards come in amounts from $25 to $500."
+ },
+ {
+  "id": "kjgc7",
+  "q": "Since returns are free, how do I send my bike back?",
+  "answer": "Returns are not free. Return shipping is free only if the bike has a fault, and otherwise it costs $40. The help page does not say how to send the bike back, so email help@ternstreet.example to ask."
+ },
+ {
+  "id": "kvvin",
+  "q": "How long does a refund take?",
+  "answer": "Refunds reach your card in 5 to 7 business days."
+ }
+]

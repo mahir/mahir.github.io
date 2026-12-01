@@ -1,0 +1,222 @@
+[
+ {
+  "cell": "c001",
+  "kind": "topic",
+  "topic": "Returns"
+ },
+ {
+  "cell": "c002",
+  "kind": "situation",
+  "topic": "Returns"
+ },
+ {
+  "cell": "c003",
+  "kind": "situation",
+  "topic": "Returns"
+ },
+ {
+  "cell": "c004",
+  "kind": "situation",
+  "topic": "Returns"
+ },
+ {
+  "cell": "c005",
+  "kind": "situation",
+  "topic": "Returns"
+ },
+ {
+  "cell": "c006",
+  "kind": "topic",
+  "topic": "Delivery"
+ },
+ {
+  "cell": "c007",
+  "kind": "situation",
+  "topic": "Delivery"
+ },
+ {
+  "cell": "c008",
+  "kind": "situation",
+  "topic": "Delivery"
+ },
+ {
+  "cell": "c009",
+  "kind": "situation",
+  "topic": "Delivery"
+ },
+ {
+  "cell": "c010",
+  "kind": "situation",
+  "topic": "Delivery"
+ },
+ {
+  "cell": "c011",
+  "kind": "topic",
+  "topic": "Warranty"
+ },
+ {
+  "cell": "c012",
+  "kind": "situation",
+  "topic": "Warranty"
+ },
+ {
+  "cell": "c013",
+  "kind": "situation",
+  "topic": "Warranty"
+ },
+ {
+  "cell": "c014",
+  "kind": "situation",
+  "topic": "Warranty"
+ },
+ {
+  "cell": "c015",
+  "kind": "situation",
+  "topic": "Warranty"
+ },
+ {
+  "cell": "c016",
+  "kind": "topic",
+  "topic": "Pickup at the shop"
+ },
+ {
+  "cell": "c017",
+  "kind": "situation",
+  "topic": "Pickup at the shop"
+ },
+ {
+  "cell": "c018",
+  "kind": "situation",
+  "topic": "Pickup at the shop"
+ },
+ {
+  "cell": "c019",
+  "kind": "situation",
+  "topic": "Pickup at the shop"
+ },
+ {
+  "cell": "c020",
+  "kind": "situation",
+  "topic": "Pickup at the shop"
+ },
+ {
+  "cell": "c081",
+  "kind": "across",
+  "topics": [
+   "Shipping costs and where we ship",
+   "Servicing"
+  ]
+ },
+ {
+  "cell": "c085",
+  "kind": "across",
+  "topics": [
+   "Returns",
+   "Sizing and test rides"
+  ]
+ },
+ {
+  "cell": "c089",
+  "kind": "across",
+  "topics": [
+   "Price match",
+   "Gift cards"
+  ]
+ },
+ {
+  "cell": "c093",
+  "kind": "across",
+  "topics": [
+   "Shipping costs and where we ship",
+   "Returns"
+  ]
+ },
+ {
+  "cell": "c097",
+  "kind": "across",
+  "topics": [
+   "Returns",
+   "Changing or cancelling an order"
+  ]
+ },
+ {
+  "cell": "c101",
+  "kind": "across",
+  "topics": [
+   "Price match",
+   "Pickup at the shop"
+  ]
+ },
+ {
+  "cell": "c105",
+  "kind": "across",
+  "topics": [
+   "Shipping costs and where we ship",
+   "Payment"
+  ]
+ },
+ {
+  "cell": "c109",
+  "kind": "across",
+  "topics": [
+   "Contact",
+   "Warranty"
+  ]
+ },
+ {
+  "cell": "c113",
+  "kind": "across",
+  "topics": [
+   "Payment",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c117",
+  "kind": "across",
+  "topics": [
+   "Trade-in",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c121",
+  "kind": "across",
+  "topics": [
+   "Helmets, locks and other accessories",
+   "Price match"
+  ]
+ },
+ {
+  "cell": "c125",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Returns"
+  ]
+ },
+ {
+  "cell": "c129",
+  "kind": "across",
+  "topics": [
+   "Contact",
+   "Helmets, locks and other accessories"
+  ]
+ },
+ {
+  "cell": "c133",
+  "kind": "across",
+  "topics": [
+   "Returns",
+   "Contact"
+  ]
+ },
+ {
+  "cell": "c137",
+  "kind": "across",
+  "topics": [
+   "Electric bikes",
+   "Payment"
+  ]
+ }
+]
