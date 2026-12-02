@@ -208,7 +208,7 @@
       lat: '~15 ms · offline index',
       pct: 100,
       title: '1. Retrieval',
-      desc: 'Items are encoded ahead of time so nearest-neighbor search can pull a few hundred candidates out of millions in milliseconds.',
+      desc: 'Items are encoded ahead of time so nearest-neighbor search (often paired with a keyword index like BM25) pulls a few hundred candidates out of millions in milliseconds.',
       ways: [['dot', '2 · Dot product'], ['graph', '3 · Graph']],
       papers: 'DSSM, PinSage, DPR, LightGCN, Etsy’s unified embedding retrieval',
     },
@@ -237,7 +237,7 @@
       title: '4. Final List',
       desc: 'Looks at the whole slate at once to prevent near-duplicates, mix formats or ads, and shape the final five items shown.',
       ways: [['list', '5 · Whole list']],
-      papers: 'DLCM, Seq2Slate, SetRank',
+      papers: 'DLCM, Seq2Slate, YouTube’s DPP paper, SetRank',
     },
   ];
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mahir Yavuz · Eight ways to rank (sketch)</title>
-<meta name="description" content="A sketch: eight ways a ranking model brings a person and an item together, each worked through on one small example, and 87 papers from 2005 to 2026 on one timeline.">
+<meta name="description" content="A sketch: eight ways a ranking model brings a person and an item together, each worked through on one small example, and 88 papers from 2005 to 2026 on one timeline.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,7 @@
       <noscript><p class="note">The timeline needs scripts. Every paper on it is also listed under its lane and under the join, below.</p></noscript>
     </div>
     <div class="paper" id="paper" aria-live="polite"></div>
-    <p class="note axis">The time axis is not even. 2005 to 2015 is squeezed and 2025 to 2026 is stretched, because that is where the papers are. The eight papers that are not on arXiv are placed in the year they were published, and so is DRMM, which was posted a year after it came out.</p>
+    <p class="note axis">The time axis is not even. 2005 to 2015 is squeezed and 2025 to 2026 is stretched, because that is where the papers are. The nine papers that are not on arXiv are placed in the year they were published, and so is DRMM, which was posted a year after it came out.</p>
   </section>
 
   <section class="joins" aria-labelledby="h-joins">
@@ -263,10 +263,11 @@
             </dl>
           </div>
           <details>
-            <summary>6 papers, 2018 to 2026</summary>
+            <summary>7 papers, 2018 to 2026</summary>
         <ol class="papers">
           <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1804.05936">DLCM</a>: Re-scores the top results after reading all of them.</span></li>
           <li><span class="yr">2018</span> <span><a href="https://arxiv.org/abs/1810.02019">Seq2Slate</a>: Builds the final list one item at a time.</span></li>
+          <li><span class="yr">2018</span> <span><b>YouTube’s DPP paper</b> <span class="src">(CIKM 2018, not on arXiv)</span>: Uses determinantal point processes so the final list balances relevance against item-to-item repulsion.</span></li>
           <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1904.06813">Personalized Re-ranking</a>: A transformer over the list, for each person.</span></li>
           <li><span class="yr">2019</span> <span><a href="https://arxiv.org/abs/1912.05891">SetRank</a>: Scores a set of results whatever order they arrive in.</span></li>
           <li><span class="yr">Feb 2026</span> <span><a href="https://arxiv.org/abs/2602.07774">Generative Reasoning Re-ranker</a>: A language model, working on item codes, reasons first and then re-ranks the list.</span></li>
@@ -425,7 +426,8 @@
     <h2 id="h-made">How this list was made</h2>
     <ul>
       <li><b>What earns a row.</b> A paper is here because it changed how the two sides meet, or where in the system that happens. The papers were found by searching arXiv and Semantic Scholar in November 2026.</li>
-      <li><b>Eight papers are not on arXiv.</b> They are the hollow dots. The story has holes at its roots without them.</li>
+      <li><b>Nine papers are not on arXiv.</b> They are the hollow dots. The story has holes at its roots without them.</li>
+      <li><b>What is left out on purpose.</b> This page is about how a learned model brings person and item together to score. It starts in 2005, leaving out earlier lexical formulas like BM25, as well as training-loop topics that do not change where the two sides meet: position-bias debiasing (unbiased learning to rank), exploration and reinforcement learning, and ad-auction blending.</li>
       <li><b>2025 and 2026 are read from abstracts only.</b> Each line about those papers is what the authors claim. A company is named only where the abstract says the model was deployed or tested there.</li>
       <li><b>The 2026 papers were not picked by citations.</b> Almost every well-cited 2026 paper is from January to March, so the count measures the month. They were picked by the themes that kept coming up.</li>
       <li><b>The eight lanes are this page’s own sorting,</b> not a published one. Some papers could sit elsewhere: ColBERT could go under Read together, and models with several goals could be a lane of their own.</li>

@@ -65,7 +65,7 @@
       lanes.appendChild(li);
       laneEls[id] = li;
     });
-    const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Timeline of 87 papers in eight lanes, 2005 to 2026' });
+    const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': `Timeline of ${P.PAPERS.length} papers in eight lanes, 2005 to 2026` });
     inner.append(lanes, svg); scroller.appendChild(inner); fig.appendChild(scroller);
     tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; fig.appendChild(tip);
 
@@ -352,7 +352,7 @@
   }
 
   lights.innerHTML = '<p class="lead">Light up</p><div class="chips"></div><p class="what" aria-live="polite"></p>';
-  [[null, 'All 87 papers'], ...P.THEMES.map((t) => [t.id, t.name]), ['at', 'Deployed or tested at a company']].forEach(([id, name]) => {
+  [[null, `All ${P.PAPERS.length} papers`], ...P.THEMES.map((t) => [t.id, t.name]), ['at', 'Deployed or tested at a company']].forEach(([id, name]) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = name; if (id) b.dataset.lit = id;
     b.addEventListener('click', () => { lit = id; if (A) A.click(); light(); });
     lights.querySelector('.chips').appendChild(b);

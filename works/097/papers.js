@@ -136,6 +136,7 @@
     // ---- the whole list
     { in: 'list', id: '1804.05936', name: 'DLCM', label: 1, d: 'Re-scores the top results after reading all of them.' },
     { in: 'list', id: '1810.02019', name: 'Seq2Slate', stage: { way: 'list', alt: 'seq2slate' }, d: 'Builds the final list one item at a time.' },
+    { in: 'list', src: 'CIKM 2018', when: 2018.8, name: 'YouTube’s DPP paper', d: 'Uses determinantal point processes so the final list balances relevance against item-to-item repulsion.' },
     { in: 'list', id: '1904.06813', name: 'Personalized Re-ranking', d: 'A transformer over the list, for each person.' },
     { in: 'list', id: '1912.05891', name: 'SetRank', d: 'Scores a set of results whatever order they arrive in.' },
 
