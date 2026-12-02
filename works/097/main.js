@@ -18,7 +18,7 @@
   const ROWS = [['trees', 46], ['dot', 112], ['graph', 178], ['read', 244], ['list', 310], ['gen', 380], ['seq', 448], ['seqcross', 498], ['cross', 548]];
   const Y = Object.fromEntries(ROWS), AXIS = 594, H = 626;
   const SEG = [[2005, 0], [2015, 0.1], [2025, 0.54], [2027, 1]];
-  const MIN_PLOT = 900, PAD_L = 30, PAD_R = 46;
+  const MIN_PLOT = 900, PAD_L = 30, PAD_R = 68;
   const R = 4.6, STEP = 11.5, LEVELS = [0, -1, 1, -2, 2, -3, 3];
   const MON = P.MONTHS.map((m) => m.slice(0, 3));
 
@@ -112,14 +112,6 @@
       labs.push([i, svgEl('text', { class: 'lab', x: pos[i].x, y: Y[p.in] + top * STEP - 10, 'text-anchor': 'middle' }, svg, P.short(p))]);
     });
 
-    // Company deployment micro-tags (shown when "Deployed or tested at a company" or a theme is active)
-    coTags = [];
-    P.PAPERS.forEach((p, i) => {
-      if (!p.co) return;
-      const t = svgEl('text', { class: 'co-tag', x: pos[i].x + 8, y: pos[i].y + 3.2, opacity: 0 }, svg, p.co);
-      coTags.push([i, t]);
-    });
-
     // Interactive dots (+ dashed orange halo for papers playable in the scene)
     dots = [];
     P.PAPERS.forEach((p, i) => {
@@ -139,6 +131,37 @@
       g.addEventListener('pointerleave', hideTip);
       g.addEventListener('keydown', onKey);
       dots[i] = { g, ...pos[i] };
+    });
+
+    // Company deployment micro-tags rendered above dots with collision-aware placement
+    coTags = [];
+    const placedCo = [];
+    P.PAPERS.forEach((p, i) => {
+      if (!p.co) return;
+      const w = p.co.length * 6.4 + 10, h = 12;
+      const cands = [
+        [pos[i].x + 9, pos[i].y + 3.2, 'start'],
+        [pos[i].x, pos[i].y - 11, 'middle'],
+        [pos[i].x, pos[i].y + 16, 'middle'],
+        [pos[i].x - 9, pos[i].y + 3.2, 'end'],
+        [pos[i].x - 8, pos[i].y - 11, 'end'],
+        [pos[i].x, pos[i].y - 22, 'middle'],
+        [pos[i].x, pos[i].y + 27, 'middle'],
+      ];
+      let chosen = cands[1];
+      for (const cand of cands) {
+        const [cx, cy, anc] = cand;
+        const x0 = anc === 'start' ? cx : anc === 'end' ? cx - w : cx - w / 2;
+        const box = { x0, x1: x0 + w, y0: cy - h, y1: cy + 2 };
+        const hitsLabel = placedCo.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
+        const hitsDot = pos.some((q, j) => j !== i && q && q.x > box.x0 - 6 && q.x < box.x1 + 6 && q.y > box.y0 - 5 && q.y < box.y1 + 5);
+        if (!hitsLabel && !hitsDot) { chosen = cand; break; }
+      }
+      const [cx, cy, anc] = chosen;
+      const x0 = anc === 'start' ? cx : anc === 'end' ? cx - w : cx - w / 2;
+      placedCo.push({ x0, x1: x0 + w, y0: cy - h, y1: cy + 2 });
+      const t = svgEl('text', { class: 'co-tag', x: cx.toFixed(1), y: cy.toFixed(1), 'text-anchor': anc, opacity: 0 }, svg, p.co);
+      coTags.push([i, t]);
     });
 
     veil = svgEl('rect', { class: 'veil', y: 0, height: AXIS - 1 }, svg);

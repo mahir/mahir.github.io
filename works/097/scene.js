@@ -47,9 +47,8 @@
       <svg class="wires" aria-hidden="true"></svg>
       <div class="zone" aria-hidden="true"><span></span></div>
       <p class="hd hd-p">The person</p>
-      <div class="hd hd-m"><div class="nm-row"><p class="nm"></p><span class="meta-badge"></span></div><p class="how"></p></div>
+      <div class="hd hd-m"><div class="nm-row"><p class="nm"></p><span class="meta-badge"></span></div><p class="how"></p><div class="alts" role="group" aria-label="What a paper changed"></div></div>
       <p class="hd hd-i">Five items, in this way&rsquo;s order</p>
-      <div class="alts" role="group" aria-label="What a paper changed"></div>
       <p class="gl gl-q">Searches for</p><p class="gl gl-h">Clicked before, oldest first</p><p class="gl gl-f">About them</p>
       <div class="mech"></div>
       <p class="reads"></p>
@@ -196,13 +195,29 @@
     const wide = W >= 880, full = W >= 1120, it = E.item(pick), L = lane(way), Wy = E.WAYS[way], R = {};
     floor.classList.toggle('tight', !wide);
 
+    // Populate rail, heading, budget badge, and paper variants first so we can measure .hd-m accurately
+    const idx = ids.indexOf(way);
+    [...rail.children].forEach((b, k) => { b.setAttribute('aria-selected', String(k === idx)); b.tabIndex = k === idx ? 0 : -1; });
+    const alts = E.ALTS[way] || [], alt = alts.find((a) => a.id === S.alt[way]);
+    $('.hd-m .nm').innerHTML = `<b${isJoin(way) ? ' class="j"' : ''}>${wayNum(way)}</b>${L.name}`;
+    $('.hd-m .meta-badge').innerHTML = `<i>${L.meetTag || L.tag}</i> · ${L.budget || ''}`;
+    $('.hd-m .how').textContent = alt ? alt.how : L.how;
+    altsEl.hidden = !alts.length;
+    const src = alt && alt.paper && P.PAPERS.find((p) => p.name === alt.paper || p.short === alt.paper);
+    altsEl.innerHTML = alts.length
+      ? '<span>A paper’s change</span>' + [{ id: '', label: 'The way, plain' }, ...alts].map((a) => `<button type="button" data-alt="${a.id}" aria-pressed="${(S.alt[way] || '') === a.id}">${a.label}</button>`).join('') + (src && P.link(src) ? `<a href="${P.link(src)}">${P.short(src)} on arXiv</a>` : '')
+      : '';
+
     let mx, my, mw, mh, H;
     const rect = (id, el, x, y, w, h) => { R[id] = { x, y, w, h }; place(el, x, y, w, h); };
     if (wide) {
       const pw = full ? 236 : 200, iw = full ? Math.round(Math.min(350, Math.max(300, W * 0.25))) : 264, gap = full ? Math.round(Math.min(64, Math.max(28, W * 0.035))) : 24;
-      mx = pw + gap; mw = W - pw - iw - 2 * gap; my = 138; mh = 508; H = my + mh + (full ? 8 : 42);
+      mx = pw + gap; mw = W - pw - iw - 2 * gap;
+      place($('.hd-m'), mx, 0, full ? mw : W - mx);
+      const hdH = Math.ceil($('.hd-m').offsetHeight);
+      my = Math.max(146, hdH + 20); mh = 516; H = my + mh + (full ? 8 : 42);
       const top = full ? 44 : my + 4;
-      place($('.hd-p'), 0, 0, pw); place($('.hd-m'), mx, 0, full ? mw : W - mx); place($('.hd-i'), W - iw, top - 44 + (full ? 0 : 18), iw); place(altsEl, mx, 96, full ? mw : W - mx);
+      place($('.hd-p'), 0, 0, pw); place($('.hd-i'), W - iw, top - 44 + (full ? 0 : 18), iw);
       place($('.gl-q'), 0, 44, pw); rect('q0', tok.q0, 0, 66, full ? 96 : 84, 36); rect('q1', tok.q1, full ? 104 : 90, 66, full ? 132 : 110, 36);
       place($('.gl-h'), 0, 124, pw); E.HISTORY.forEach((h, i) => rect('h' + i, tok['h' + i], 0, 146 + i * 42, pw, 36));
       place($('.gl-f'), 0, 370, pw); E.FACTS.forEach((f, i) => rect('f' + i, tok['f' + i], 0, 392 + i * 42, pw, 36));
@@ -211,12 +226,14 @@
       place($('.tools'), W - iw, top + 5 * 78 + 8, iw);
     } else {
       const c2 = Math.floor((W - 8) / 2);
-      const o = 48;
-      place($('.hd-m'), 0, 0, W); place(altsEl, 0, 130, W); place($('.hd-p'), 0, 136 + o, W);
+      place($('.hd-m'), 0, 0, W);
+      const hdH = Math.ceil($('.hd-m').offsetHeight);
+      const o = Math.max(48, hdH - 114);
+      place($('.hd-p'), 0, 136 + o, W);
       place($('.gl-q'), 0, 168 + o, W); rect('q0', tok.q0, 0, 190 + o, 96, 38); rect('q1', tok.q1, 104, 190 + o, 132, 38);
       place($('.gl-h'), 0, 242 + o, W); E.HISTORY.forEach((h, i) => rect('h' + i, tok['h' + i], (i % 2) * (c2 + 8), 264 + o + Math.floor(i / 2) * 44, c2, 38));
       place($('.gl-f'), 0, 404 + o, W); E.FACTS.forEach((f, i) => rect('f' + i, tok['f' + i], 0, 426 + o + i * 44, W, 38));
-      mx = 0; mw = W; my = 580 + o; mh = 436;
+      mx = 0; mw = W; my = 580 + o; mh = 442;
       place($('.reads'), 0, my + mh + 10, W);
       place($('.hd-i'), 0, my + mh + 64, W);
       R.rows = { x: 0, y: my + mh + 96, w: W, h: 56, step: 62 };
@@ -343,37 +360,44 @@
         }
         // Bespoke 2D Semantic Vector Plane + live 3-number dot product below
         const times = q.v.map((x, i) => E.r2(x * it.v[i]));
-        const pw = sm ? Math.min(mw - 12, 310) : Math.min(mw * 0.64, 340), ph = 186;
-        // Build SVG semantic plane: x = tableware (0..1), y = textile (0..1), blue = glow ring
-        const padL = 28, padR = 20, padT = 18, padB = 26, iw = pw - padL - padR, ih = ph - padT - padB;
-        const sx = (v) => padL + v * iw, sy = (v) => padT + (1 - v) * ih;
+        const pw = sm ? Math.min(mw - 12, 320) : Math.min(mw * 0.68, 360), ph = 196;
+        // Domain padded (-0.14..1.14) so pins at 0 or 1 have generous breathing room from axes
+        const padL = 34, padR = 24, padT = 26, padB = 30, iw = pw - padL - padR, ih = ph - padT - padB;
+        const sx = (v) => padL + ((v + 0.14) / 1.28) * iw;
+        const sy = (v) => padT + (1 - (v + 0.14) / 1.28) * ih;
         const ox = sx(0), oy = sy(0), qx = sx(q.v[0]), qy = sy(q.v[1]);
         const ix = sx(it.v[0]), iy = sy(it.v[1]);
+        // Separate A and C cleanly since both sit at tableware=0.9, textile=0
+        const PIN_OFF = { A: [15, 4], B: [-12, -13], C: [0, -13], D: [16, 4], E: [0, -13] };
+        const PIN_JY = { C: 0.14 };
         const pins = E.ITEMS.map((o) => {
-          const px = sx(o.v[0]), py = sy(o.v[1]), sel = o === it;
+          const px = sx(o.v[0]), py = sy(o.v[1] + (PIN_JY[o.k] || 0)), sel = o === it;
           const blueR = 6 + o.v[2] * 9;
+          const [dx, dy] = PIN_OFF[o.k] || [9, 4];
           return `<g class="pin" data-pick="${o.k}">
             ${o.v[2] > 0.05 ? `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${blueR.toFixed(1)}" fill="rgba(118,169,236,${(0.12 + o.v[2] * 0.28).toFixed(2)})" stroke="rgba(118,169,236,${(0.35 + o.v[2] * 0.45).toFixed(2)})" stroke-width="1"/>` : ''}
             <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${sel ? 6.5 : 4.5}" fill="${sel ? '#ff7b43' : '#f3f0e8'}" stroke="#0e1217" stroke-width="1.5"/>
-            <text x="${(px + (o.k === 'B' ? -12 : 9)).toFixed(1)}" y="${(py + (o.k === 'B' ? 14 : 4)).toFixed(1)}" fill="${sel ? '#ff7b43' : '#c6ccd6'}" font-weight="${sel ? 600 : 400}">${o.k}</text>
+            <text x="${(px + dx).toFixed(1)}" y="${(py + dy).toFixed(1)}" text-anchor="middle" fill="${sel ? '#ff7b43' : '#c6ccd6'}" font-weight="${sel ? 600 : 400}">${o.k}</text>
           </g>`;
         }).join('');
+        const qLblX = q.v[1] > 0.4 ? qx + 14 : qx - 6;
+        const qLblY = q.v[1] > 0.4 ? qy + 4 : qy + 18;
         const planeSvg = `<svg viewBox="0 0 ${pw} ${ph}" role="img" aria-label="2D semantic space showing tableware vs textile">
-          <line x1="${ox}" y1="${padT}" x2="${ox}" y2="${oy}" stroke="rgba(243,240,232,0.18)" stroke-width="1"/>
-          <line x1="${ox}" y1="${oy}" x2="${pw - padR}" y2="${oy}" stroke="rgba(243,240,232,0.18)" stroke-width="1"/>
-          <text x="${pw - padR}" y="${oy + 15}" text-anchor="end">tableware →</text>
-          <text x="${ox + 6}" y="${padT + 8}">↑ textile</text>
-          <text x="${pw - padR}" y="${padT + 8}" text-anchor="end" fill="#76a9ec">blue halo = blue</text>
-          <line x1="${ox}" y1="${oy}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="rgba(243,240,232,0.28)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="${ox.toFixed(1)}" y1="${padT}" x2="${ox.toFixed(1)}" y2="${(ph - padB + 4).toFixed(1)}" stroke="rgba(243,240,232,0.16)" stroke-width="1"/>
+          <line x1="${(padL - 4).toFixed(1)}" y1="${oy.toFixed(1)}" x2="${(pw - padR).toFixed(1)}" y2="${oy.toFixed(1)}" stroke="rgba(243,240,232,0.16)" stroke-width="1"/>
+          <text x="${pw - padR}" y="${ph - 8}" text-anchor="end">tableware →</text>
+          <text x="${padL - 4}" y="15">↑ textile</text>
+          <text x="${pw - padR}" y="15" text-anchor="end" fill="#76a9ec">blue halo = blue</text>
+          <line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="rgba(243,240,232,0.28)" stroke-width="1.2" stroke-dasharray="3 3"/>
           <line x1="${qx.toFixed(1)}" y1="${qy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="rgba(255,123,67,0.55)" stroke-width="1.2" stroke-dasharray="2 3"/>
-          <line x1="${ox}" y1="${oy}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}" stroke="#ff7b43" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}" stroke="#ff7b43" stroke-width="2.2" stroke-linecap="round"/>
           <circle cx="${qx.toFixed(1)}" cy="${qy.toFixed(1)}" r="4.5" fill="#ff7b43"/>
-          <text x="${(qx + 8).toFixed(1)}" y="${(qy - 6).toFixed(1)}" fill="#ffa075" font-weight="600">search</text>
+          <text x="${qLblX.toFixed(1)}" y="${qLblY.toFixed(1)}" text-anchor="${q.v[1] > 0.4 ? 'start' : 'end'}" fill="#ffa075" font-weight="600">search</text>
           ${pins}
         </svg>`;
         box('plane', 0.48, 0.30, pw, ph, planeSvg, 'plane');
-        text('pl', 0.48, 0.525, Math.min(mw, 340), 'items sit pre-indexed in space (click any pin) · search rotates live');
-        qtok.forEach((key) => lead(key, 'plane', 'hot', 0, null, '', true));
+        text('pl', 0.48, 0.535, Math.min(mw, 350), 'items sit pre-indexed in space (click any pin) · search rotates live');
+        qtok.forEach((key) => lead(key, 'plane', 'hot', 0, 'l', '', true));
         wire(pt('it', 'b'), pt('plane', 't'), '', 'v');
 
         cellRow('qc', 0.22, 0.62, q.v);
@@ -586,18 +610,6 @@
     zoneEl.firstChild.textContent = meet.label;
     zoneEl.classList.toggle('flip', meet.x + 14 + meet.label.length * 6.5 > W);
 
-    // ---- rail, heading, budget badge, paper variants, accessibility
-    const i = ids.indexOf(way);
-    [...rail.children].forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    const alts = E.ALTS[way] || [], alt = alts.find((a) => a.id === S.alt[way]);
-    $('.hd-m .nm').innerHTML = `<b${isJoin(way) ? ' class="j"' : ''}>${wayNum(way)}</b>${L.name}`;
-    $('.hd-m .meta-badge').innerHTML = `<i>${L.meetTag || L.tag}</i> · ${L.budget || ''}`;
-    $('.hd-m .how').textContent = alt ? alt.how : L.how;
-    altsEl.hidden = !alts.length;
-    const src = alt && alt.paper && P.PAPERS.find((p) => p.name === alt.paper || p.short === alt.paper);
-    altsEl.innerHTML = alts.length
-      ? '<span>A paper’s change</span>' + [{ id: '', label: 'The way, plain' }, ...alts].map((a) => `<button type="button" data-alt="${a.id}" aria-pressed="${(S.alt[way] || '') === a.id}">${a.label}</button>`).join('') + (src && P.link(src) ? `<a href="${P.link(src)}">${P.short(src)} on arXiv</a>` : '')
-      : '';
     const w = E.working(way, it, S);
     say.textContent = `${L.name}. ${it.name}: ${w ? w[0] + ' = ' + w[1] : Wy.score(it, S) + ' paths'}. Place ${order.indexOf(it) + 1} of 5.`;
     if (drawn !== way && ledger) tell();

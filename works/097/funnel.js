@@ -123,7 +123,7 @@
       const { way, pick, S } = st;
       const ways = Sc.ways;
       const orders = E.allOrders(ways, S);
-      const W = 940, H = 208, padL = 132, padR = 26, padT = 34, padB = 26;
+      const W = 1000, H = 212, padL = 188, padR = 52, padT = 36, padB = 26;
       const stepX = (W - padL - padR) / (ways.length - 1);
       const stepY = (H - padT - padB) / 4;
       const cx = (i) => padL + i * stepX;
@@ -135,18 +135,18 @@
         const nm = Sc.wayNum(id);
         const shortName = {
           trees: 'Trees', dot: 'Dot prod.', graph: 'Graph', read: 'Read tog.',
-          list: 'Whole list', gen: 'Generate', seq: 'Sequence', cross: 'Crosses', seqcross: '7+8 Join',
+          list: 'Whole list', gen: 'Generate', seq: 'Sequence', cross: 'Crosses', seqcross: 'Join',
         }[id];
         return `<g class="cmp-col${isCur ? ' active' : ''}" data-cway="${id}">
           <rect class="cmp-col-bg" x="${(x - stepX / 2).toFixed(1)}" y="4" width="${stepX.toFixed(1)}" height="${H - 12}" rx="6" fill="transparent"/>
           <line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${cy(4)}" stroke="rgba(243,240,232,0.1)" stroke-dasharray="2 3"/>
-          <text x="${x.toFixed(1)}" y="19" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${isCur ? 600 : 500}" fill="${join ? '#ff7b43' : isCur ? '#f3f0e8' : '#8b95a5'}">${nm} · ${shortName}</text>
+          <text x="${x.toFixed(1)}" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${isCur ? 600 : 500}" fill="${join ? '#ff7b43' : isCur ? '#f3f0e8' : '#8b95a5'}">${nm} · ${shortName}</text>
         </g>`;
       }).join('');
 
       // Rank labels on left (1st..5th)
       const ranks = [0, 1, 2, 3, 4].map((r) =>
-        `<text x="${padL - 16}" y="${cy(r) + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#697282">#${r + 1}</text>`
+        `<text x="${padL - 18}" y="${cy(r) + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#697282">#${r + 1}</text>`
       ).join('');
 
       // Draw non-selected items first, then picked item on top
