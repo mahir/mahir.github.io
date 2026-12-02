@@ -110,6 +110,10 @@ window.Works = (() => {
       n: 25, title: 'A sculpture, off its pedestal', date: '2026-11-29', medium: 'Interactive WebGL and Web Audio',
       about: 'Build a sculpture in Brancusi’s studio, piece by piece, then carry it from 1884 to 2100, past the works that changed what a base is, and watch the line between sculpture and pedestal dissolve.',
     },
+    {
+      n: 26, title: 'Two tests, five graders', date: '2026-12-02', medium: 'A judged model test, canvas and HTML',
+      about: 'Three versions of one help desk answer the same questions and a judge scores every answer; five graders, each weighing correct, complete and brief their own way, agree on direct questions and split on open ones. Move the weights and watch who wins.',
+    },
   ];
 
   const pad = (x, w) => String(x).padStart(w, '0');

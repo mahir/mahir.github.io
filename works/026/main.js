@@ -1,4 +1,4 @@
-// Sketch · Two tests, five graders. The page: who wins under each grader, then the questions one at a
+// No. 026 · Two tests, five graders. The page: who wins under each grader, then the questions one at a
 // time as two walls of squares, then the test itself. Every answer is a dot placed by its mark, and a
 // dot can be read: the question, the answer, what the judge said. The triangle of rubrics is the
 // control beside it, and the five graders are five small copies of the test.

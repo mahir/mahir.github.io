@@ -1,4 +1,4 @@
-// Sketch · Two tests, five graders. The tests, with no DOM in it: it runs in the page and in node.
+// No. 026 · Two tests, five graders. The tests, with no DOM in it: it runs in the page and in node.
 //
 // Nothing here is generated. data.js holds a test that was run once: three versions of one system
 // answered the same questions, and a judge read every answer twice and gave it three scores from

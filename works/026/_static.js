@@ -1,4 +1,4 @@
-// node works/098/_static.js : writes what the two tests show into index.html as plain text: the blocks
+// node works/026/_static.js : writes what the two tests show into index.html as plain text: the blocks
 // a reader without scripts sees, and every number the copy quotes. It reads the same data.js and
 // data2.js the page does, over all of their questions, and it stops if a sentence in the copy is no
 // longer true.
@@ -186,7 +186,7 @@ for (const key in out) {
   if (!re.test(html)) throw new Error('no marker for ' + key);
   html = html.replace(re, (_, a, b) => a + out[key] + b);
 }
-const left = (html.match(/<!-- gen:([a-z0-9]+) -->/g) || []).map((m) => m.slice(9, -4)).filter((k) => !(k in out));
+const left = (html.match(/<!-- gen:([a-z0-9]+) -->/g) || []).map((m) => m.slice(9, -4)).filter((k) => !(k in out) && k !== 'ld');   // ld is the site build's (works/_build.py)
 if (left.length) throw new Error('markers with nothing to fill them: ' + [...new Set(left)].join(', '));
 fs.writeFileSync(file, html);
 for (const key in out) if (key !== 'graders') console.log(key.padEnd(13), out[key]);

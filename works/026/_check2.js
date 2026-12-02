@@ -1,4 +1,4 @@
-// Sketch · One test, five graders. What the second test shows. Run with node; it is not published.
+// No. 026 · Two tests, five graders. What the second test shows. Run with node; it is not published.
 // What it prints was fixed in _gen/questions2.js before any answer to these questions existed.
 const M = require('./model.js');
 if (!M.TESTS[1]) throw new Error('no second test yet: data2.js is missing');

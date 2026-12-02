@@ -1,4 +1,4 @@
-// node works/098/_check.js : what the test in data.js says, so the page's copy can be checked against it.
+// node works/026/_check.js : what the test in data.js says, so the page's copy can be checked against it.
 const M = require('./model.js'), D = M.DATA;
 const pct = (x) => (100 * x).toFixed(0).padStart(3) + '%', f2 = (x) => x.toFixed(2);
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
