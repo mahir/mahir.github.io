@@ -113,7 +113,7 @@ need(notedIn(W2, SHORT, 'missing') / N2 > 2 * notedIn(W, SHORT, 'missing') / M.N
 const VC = W.systems.map((s) => 'v-' + s.id);
 const quote = (t) => `&ldquo;${esc(t)}&rdquo;`;
 const gridRow = (t, X, rs, label, ex) => `      <div class="r" role="row">
-        <span class="rl" role="rowheader"><b>${label}</b><small>${quote(X.questions[ex].q)}</small></span>
+        <span class="rl" role="rowheader"><b>${label}</b><small><button type="button" class="ex" data-t="${t}" data-i="${ex}">${quote(X.questions[ex].q)}</button></small></span>
 ${rs.map((r, gi) => `        <span role="cell"><button type="button" class="cell" data-t="${t}" data-g="${gi}"><i class="disc ${VC[r.v.first]}${r.v.clear ? '' : ' close'}"></i><span>${r.v.clear ? W.systems[r.v.first].name + ' wins' : 'Too close'}</span><small>${r.v.clear ? `by ${f2(r.v.gap)}` : `${W.systems[r.v.first].name} ahead`}</small></button></span>`).join('\n')}
       </div>`;
 const grid = `
@@ -128,8 +128,9 @@ ${gridRow(1, W2, rows2, `${N2} open questions`, EX2)}
 `;
 // Three small charts: words, something left out, something wrong; direct beside open.
 const bars = (vals, max, label) => W.systems.map((s, v) => `<div class="bar ${VC[v]}"><span>${s.name}</span><i><i style="width:${(100 * vals[v] / max).toFixed(1)}%"></i></i><b>${label(vals[v])}</b></div>`).join('');
+const pctOf = (n) => (x) => `${Math.round(100 * x)}% <em>(${Math.round(x * n)}/${n})</em>`;
 const panel = (title, note, a, b, la, lb) => { const max = Math.max(...a.map((x, i) => x / (la ? 1 : M.N)), ...b.map((x) => x / (lb ? 1 : N2)));
-  return `      <figure class="pn"><figcaption><b>${title}</b>${note}</figcaption><div class="pair"><div><small>direct</small>${bars(a.map((x) => (la ? x : x / M.N)), max, la || ((x) => `${Math.round(x * M.N)} of ${M.N}`))}</div><div><small>open</small>${bars(b.map((x) => (lb ? x : x / N2)), max, lb || ((x) => `${Math.round(x * N2)} of ${N2}`))}</div></div></figure>`; };
+  return `      <figure class="pn"><figcaption><b>${title}</b>${note}</figcaption><div class="pair"><div><small>direct</small>${bars(a.map((x) => (la ? x : x / M.N)), max, la || pctOf(M.N))}</div><div><small>open</small>${bars(b.map((x) => (lb ? x : x / N2)), max, lb || pctOf(N2))}</div></div></figure>`; };
 const wordsOf = (X) => X.systems.map((_, v) => Math.round(mean(X.rows[v].map((x) => x.w))));
 const figure = `
     <div class="fig">

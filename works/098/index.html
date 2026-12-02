@@ -35,7 +35,7 @@
         <span class="gh" role="columnheader"><i class="dot">5</i><b>Reader in a hurry</b><small class="motto">the answer, now</small><small class="num">20 · 15 · 65</small></span>
       </div>
       <div class="r" role="row">
-        <span class="rl" role="rowheader"><b>230 direct questions</b><small>&ldquo;Why do electric bikes take longer to arrive?&rdquo;</small></span>
+        <span class="rl" role="rowheader"><b>230 direct questions</b><small><button type="button" class="ex" data-t="0" data-i="1">&ldquo;Why do electric bikes take longer to arrive?&rdquo;</button></small></span>
         <span role="cell"><button type="button" class="cell" data-t="0" data-g="0"><i class="disc v-short"></i><span>Short wins</span><small>by 0.07</small></button></span>
         <span role="cell"><button type="button" class="cell" data-t="0" data-g="1"><i class="disc v-short"></i><span>Short wins</span><small>by 0.07</small></button></span>
         <span role="cell"><button type="button" class="cell" data-t="0" data-g="2"><i class="disc v-short"></i><span>Short wins</span><small>by 0.26</small></button></span>
@@ -43,7 +43,7 @@
         <span role="cell"><button type="button" class="cell" data-t="0" data-g="4"><i class="disc v-short"></i><span>Short wins</span><small>by 0.58</small></button></span>
       </div>
       <div class="r" role="row">
-        <span class="rl" role="rowheader"><b>138 open questions</b><small>&ldquo;I&rsquo;ve never had a bike serviced at a shop before. How does servicing work with you?&rdquo;</small></span>
+        <span class="rl" role="rowheader"><b>138 open questions</b><small><button type="button" class="ex" data-t="1" data-i="1">&ldquo;I&rsquo;ve never had a bike serviced at a shop before. How does servicing work with you?&rdquo;</button></small></span>
         <span role="cell"><button type="button" class="cell" data-t="1" data-g="0"><i class="disc v-short close"></i><span>Too close</span><small>Short ahead</small></button></span>
         <span role="cell"><button type="button" class="cell" data-t="1" data-g="1"><i class="disc v-mid"></i><span>Middle wins</span><small>by 0.12</small></button></span>
         <span role="cell"><button type="button" class="cell" data-t="1" data-g="2"><i class="disc v-mid close"></i><span>Too close</span><small>Middle ahead</small></button></span>
@@ -72,11 +72,14 @@
 <section class="lab" id="lab">
   <div class="intro">
     <h2>Change what counts</h2>
-    <p class="do">Every dot below is one answer, placed by its mark. Drag the white dot in the triangle to change the rubric, and the same answers are marked again.</p>
+    <p class="do">Every dot below is one answer, placed by its mark. Drag the white dot in the triangle, or click a grader&rsquo;s number, to mark the same answers again.</p>
+  </div>
+  <div class="labbar" id="labbar" hidden>
+    <div class="seg seg-test" id="tests" role="group" aria-label="Which test"></div>
   </div>
   <div class="bench">
     <div class="map">
-      <canvas id="tri" tabindex="0" role="application" aria-label="The rubric, as a point in a triangle of three weights. Drag it, or use the arrow keys."></canvas>
+      <canvas id="tri" tabindex="0" role="application" aria-label="The rubric, as a point in a triangle of three weights. Drag it, click a grader's number, or use the arrow keys."></canvas>
       <dl class="weights" id="weights" aria-live="polite"></dl>
       <p class="key"><span class="sw solid"></span>a clear win <span class="sw pale"></span>ahead, but too close to call <span class="dot">1</span>a grader&rsquo;s rubric <span class="dot you"></span>your rubric</p>
     </div>
@@ -86,8 +89,8 @@
       <p class="flip" id="flip"></p>
       <p class="tally" id="shares"></p>
       <div class="controls">
-        <div class="seg" id="tests" role="group" aria-label="Which test" hidden></div>
         <div class="seg" id="sizes" role="group" aria-label="Questions in the test"></div>
+        <div class="seg" id="scale" role="group" aria-label="Mark axis range"></div>
       </div>
       <div class="peek" id="peek" aria-live="polite"></div>
     </div>
@@ -121,8 +124,8 @@
 <!-- gen:figure -->
     <div class="fig">
       <figure class="pn"><figcaption><b>Words in an answer</b>on average</figcaption><div class="pair"><div><small>direct</small><div class="bar v-long"><span>Long</span><i><i style="width:40.9%"></i></i><b>45</b></div><div class="bar v-short"><span>Short</span><i><i style="width:15.5%"></i></i><b>17</b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:28.2%"></i></i><b>31</b></div></div><div><small>open</small><div class="bar v-long"><span>Long</span><i><i style="width:100.0%"></i></i><b>110</b></div><div class="bar v-short"><span>Short</span><i><i style="width:31.8%"></i></i><b>35</b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:47.3%"></i></i><b>52</b></div></div></div></figure>
-      <figure class="pn"><figcaption><b>Something left out</b>answers where the judge noted it</figcaption><div class="pair"><div><small>direct</small><div class="bar v-long"><span>Long</span><i><i style="width:4.5%"></i></i><b>6 of 230</b></div><div class="bar v-short"><span>Short</span><i><i style="width:31.5%"></i></i><b>42 of 230</b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:10.5%"></i></i><b>14 of 230</b></div></div><div><small>open</small><div class="bar v-long"><span>Long</span><i><i style="width:22.5%"></i></i><b>18 of 138</b></div><div class="bar v-short"><span>Short</span><i><i style="width:100.0%"></i></i><b>80 of 138</b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:53.7%"></i></i><b>43 of 138</b></div></div></div></figure>
-      <figure class="pn"><figcaption><b>Something wrong</b>answers where the judge noted it</figcaption><div class="pair"><div><small>direct</small><div class="bar v-long"><span>Long</span><i><i style="width:33.7%"></i></i><b>23 of 230</b></div><div class="bar v-short"><span>Short</span><i><i style="width:11.7%"></i></i><b>8 of 230</b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:20.5%"></i></i><b>14 of 230</b></div></div><div><small>open</small><div class="bar v-long"><span>Long</span><i><i style="width:100.0%"></i></i><b>41 of 138</b></div><div class="bar v-short"><span>Short</span><i><i style="width:12.2%"></i></i><b>5 of 138</b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:48.8%"></i></i><b>20 of 138</b></div></div></div></figure>
+      <figure class="pn"><figcaption><b>Something left out</b>answers where the judge noted it</figcaption><div class="pair"><div><small>direct</small><div class="bar v-long"><span>Long</span><i><i style="width:4.5%"></i></i><b>3% <em>(6/230)</em></b></div><div class="bar v-short"><span>Short</span><i><i style="width:31.5%"></i></i><b>18% <em>(42/230)</em></b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:10.5%"></i></i><b>6% <em>(14/230)</em></b></div></div><div><small>open</small><div class="bar v-long"><span>Long</span><i><i style="width:22.5%"></i></i><b>13% <em>(18/138)</em></b></div><div class="bar v-short"><span>Short</span><i><i style="width:100.0%"></i></i><b>58% <em>(80/138)</em></b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:53.7%"></i></i><b>31% <em>(43/138)</em></b></div></div></div></figure>
+      <figure class="pn"><figcaption><b>Something wrong</b>answers where the judge noted it</figcaption><div class="pair"><div><small>direct</small><div class="bar v-long"><span>Long</span><i><i style="width:33.7%"></i></i><b>10% <em>(23/230)</em></b></div><div class="bar v-short"><span>Short</span><i><i style="width:11.7%"></i></i><b>3% <em>(8/230)</em></b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:20.5%"></i></i><b>6% <em>(14/230)</em></b></div></div><div><small>open</small><div class="bar v-long"><span>Long</span><i><i style="width:100.0%"></i></i><b>30% <em>(41/138)</em></b></div><div class="bar v-short"><span>Short</span><i><i style="width:12.2%"></i></i><b>4% <em>(5/138)</em></b></div><div class="bar v-mid"><span>Middle</span><i><i style="width:48.8%"></i></i><b>14% <em>(20/138)</em></b></div></div></div></figure>
     </div>
 <!-- /gen:figure -->
     <p class="claim">On open questions, short answers left things out and long answers got things wrong far more often. The rubric always decides what &ldquo;best&rdquo; means. Whether it changes the winner depended on the questions.</p>
@@ -164,6 +167,7 @@
 
 <footer><p>A sketch by <a href="/">Mahir Yavuz</a>. It is not one of the numbered experiments.</p></footer>
 
+<script src="shop.js"></script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="model.js"></script>
