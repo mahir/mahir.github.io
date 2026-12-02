@@ -7,6 +7,9 @@
 <meta name="description" content="A sketch: eight ways a ranking model brings a person and an item together, each worked through on one small example, and 87 papers from 2005 to 2026 on one timeline.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className = 'js';</script>
 </head>
@@ -15,13 +18,17 @@
 <header class="top">
   <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
   <p class="work"><span>Sketch</span>Eight ways to rank</p>
+  <div class="top-tools">
+    <button type="button" class="pill-btn" id="audio-btn" aria-pressed="false" title="Toggle subtle sound effects">Sound off</button>
+    <button type="button" class="pill-btn" id="share-btn" title="Copy a link to this exact state">Copy link</button>
+  </div>
 </header>
 
 <section class="lede">
   <h1>Eight ways to rank</h1>
   <div class="ask">
     <p class="dek">Someone types two words. A moment later, five things appear. Why these five, in this order?</p>
-    <p class="setup">A model put them in order. To do that it has to bring two sides together: the person, and each item it could show. There are eight ways of doing it on this page. Pick one and watch where the two sides meet.</p>
+    <p class="setup">A model put them in order by bringing two sides together: the person, and each item it could show. Below are eight ways of doing it — plus the 2025 join where two lanes become one. Watch where the two sides meet.</p>
   </div>
 </section>
 
@@ -32,9 +39,16 @@
 </div>
 
 <main>
-  <section class="told" id="told"></section>
   <section class="fine">
-    <p>The person, the five items and every number that goes in are made up and were set by hand. It is no real shop and no real system. The arithmetic on those numbers is done by this page. The eight orders are not a contest: the ways read different things about the person, and they do different jobs in a working system. Ways 3, 6, 7 and 8 never read the search. They go by what the person clicked or by facts about them, as a feed does, so a scarf can come first. The drawings are simplified and were made for this page. They are not figures from the papers.</p>
+    <p>The person, the five items and every number that goes in are made up and were set by hand. It is no real shop and no real system. The arithmetic on those numbers is done live by this page. The orders are not a contest: the ways read different things about the person, and they do different jobs in a working system. Ways 3, 6, 7, 8 and 7 + 8 never read the search; they read what the person clicked or facts about them, as a feed does, so a scarf can come first. The drawings are simplified and were made for this page, not taken from the papers.</p>
+  </section>
+
+  <section class="funnel-sec" id="h-funnel-sec" aria-labelledby="h-funnel">
+    <h2 id="h-funnel">How a working system stacks them</h2>
+    <p class="body">No single way can score ten million items in fifty milliseconds. For twenty years, production search and recommendation systems chained several of the eight ways into a narrowing funnel — cheap, pre-computed ways at the top, slower pair-by-pair ways at the bottom. From 2025, new papers start collapsing those stages into one or two large models.</p>
+    <div class="funnel" id="funnel">
+      <noscript><p class="note">Interactive funnel view requires scripts. A typical system runs retrieval (Way 2 or 3) over millions of items to pick ~500 candidates, ranks them with sequence and feature-cross models (Ways 7, 8, or 1) to pick ~50, re-ranks search relevance (Way 4), and arranges the final list (Way 5). Recent 2025–2026 systems such as OneRec, OneTrans, and OneRanker merge adjacent stages.</p></noscript>
+    </div>
   </section>
 
   <section class="time" aria-labelledby="h-time">
@@ -428,10 +442,12 @@
   <p>A sketch by <a href="/">Mahir Yavuz</a>. It is not one of the numbered experiments.</p>
 </footer>
 
+<script src="audio.js"></script>
 <script src="papers.js"></script>
 <script src="diagrams.js"></script>
 <script src="example.js"></script>
 <script src="scene.js"></script>
+<script src="funnel.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

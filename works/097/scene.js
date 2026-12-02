@@ -6,12 +6,12 @@
 // Everything on the floor is placed by this file from the floor's width, so the lines know where the
 // boxes are without measuring them. Boxes are HTML (their text is real text); lines are one SVG.
 (function () {
-  const P = window.Papers, E = window.Example;
-  const host = document.getElementById('scene'), told = document.getElementById('told');
+  const P = window.Papers, E = window.Example, A = window.RankAudio;
+  const host = document.getElementById('scene');
   if (!host) return;
-  const ids = P.LANES.map((l) => l.id), lane = (id) => P.LANES.find((l) => l.id === id);
+  const ids = P.LANES.map((l) => l.id), lane = (id) => P.LANES.find((l) => l.id === id) || P.JOINS.find((j) => j.id === id);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let S = E.fresh(), way = ids[0], pick = E.DEFAULT, drawn = null, lastW = 0;
+  let S = E.fresh(), way = ids[0], pick = E.DEFAULT, drawn = null, lastW = 0, lastOrderKey = '';
 
   // ---- small drawings of the five items and the five earlier clicks
   const mug = (c, speck) => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h18v17a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4z" fill="${c}"/><path d="M26 15h3a4.5 4.5 0 0 1 0 9h-3" fill="none" stroke="${c}" stroke-width="3"/>${speck ? '<g fill="#5d564a"><circle cx="13" cy="16" r="1"/><circle cx="19" cy="14" r=".9"/><circle cx="22" cy="20" r="1"/><circle cx="14" cy="23" r=".9"/><circle cx="19" cy="26" r="1"/></g>' : ''}</svg>`;
@@ -32,14 +32,16 @@
   const SWAP = '<svg class="swap" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.500h9M9.500 3l2.500 2.500L9.500 8M13 10.500H4M6.500 8L4 10.500 6.500 13" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const WHO = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.400" fill="currentColor"/><path d="M3.500 17.500a6.500 6.500 0 0 1 13 0z" fill="currentColor"/></svg>';
 
-  // ---- the parts that stay: the rail, the person's tokens, the five rows
+  // ---- the parts that stay: the rail, the person's tokens, the five rows, and the editorial ledger
   host.innerHTML = `
-    <div class="rail" role="tablist" aria-label="The eight ways"></div>
+    <div class="rail-wrap">
+      <div class="rail-bar"><div class="rail" role="tablist" aria-label="The eight ways"></div></div>
+    </div>
     <div class="floor">
       <svg class="wires" aria-hidden="true"></svg>
       <div class="zone" aria-hidden="true"><span></span></div>
       <p class="hd hd-p">The person</p>
-      <div class="hd hd-m"><p class="nm"></p><p class="how"></p></div>
+      <div class="hd hd-m"><div class="nm-row"><p class="nm"></p></div><p class="how"></p></div>
       <p class="hd hd-i">Five items, in this way&rsquo;s order</p>
       <div class="alts" role="group" aria-label="What a paper changed"></div>
       <p class="gl gl-q">Searches for</p><p class="gl gl-h">Clicked before, oldest first</p><p class="gl gl-f">About them</p>
@@ -47,10 +49,11 @@
       <p class="reads"></p>
       <p class="tools"><button type="button" class="again">Start again</button><span>Change the search, the clicks or the facts. Pick any item.</span></p>
     </div>
+    <div class="ledger" id="ledger"></div>
     <p class="sr" aria-live="polite"></p>`;
   const $ = (s) => host.querySelector(s);
-  const rail = $('.rail'), floor = $('.floor'), wiresEl = $('.wires'), zoneEl = $('.zone'), mech = $('.mech'), say = $('.sr'), altsEl = $('.alts');
-  altsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.alt[way] = b.dataset.alt || null; paint(true); altsEl.querySelector(`button[data-alt="${S.alt[way] || ''}"]`).focus(); });
+  const rail = $('.rail'), floor = $('.floor'), wiresEl = $('.wires'), zoneEl = $('.zone'), mech = $('.mech'), say = $('.sr'), altsEl = $('.alts'), ledger = $('.ledger');
+  altsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.alt[way] = b.dataset.alt || null; if (A) A.click(); paint(true); altsEl.querySelector(`button[data-alt="${S.alt[way] || ''}"]`).focus(); });
   const make = (cls, html) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; floor.appendChild(b); return b; };
 
   P.LANES.forEach((l, i) => {
@@ -355,45 +358,120 @@
     altsEl.innerHTML = alts.length ? '<span>A paper’s change</span>' + [{ id: '', label: 'The way, plain' }, ...alts].map((a) => `<button type="button" data-alt="${a.id}" aria-pressed="${(S.alt[way] || '') === a.id}">${a.label}</button>`).join('') + (src ? `<a href="${P.link(src)}">${P.short(src)} on arXiv</a>` : '') : '';
     const w = E.working(way, it, S);
     say.textContent = `${L.name}. ${it.name}: ${w ? w[0] + ' = ' + w[1] : Wy.score(it, S) + ' paths'}. Place ${order.indexOf(it) + 1} of 5.`;
-    if (drawn !== way && told) tell();
+    if (drawn !== way && ledger) tell();
     drawn = way;
+    const orderKey = order.map((o) => o.k).join('');
+    if (!laid && lastOrderKey && orderKey !== lastOrderKey && A) A.reorder(true);
+    lastOrderKey = orderKey;
   }
 
-  // The words under the scene: the thread from the way before, what this way is good at, where it stops.
+  // ---- top-bar controls: subtle sound toggle & shareable state URL
+  const audioBtn = document.getElementById('audio-btn');
+  if (audioBtn && A) {
+    audioBtn.addEventListener('click', () => {
+      const active = A.toggle();
+      audioBtn.setAttribute('aria-pressed', String(active));
+      audioBtn.textContent = active ? 'Sound on' : 'Sound off';
+    });
+  }
+  const shareBtn = document.getElementById('share-btn');
+  function stateHash() {
+    const q = new URLSearchParams();
+    q.set('way', way);
+    if (pick !== E.DEFAULT) q.set('pick', pick);
+    if (S.alt[way]) q.set('alt', S.alt[way]);
+    if (!S.blue) q.set('blue', '0');
+    if (S.thing !== 'mug') q.set('thing', S.thing);
+    if (S.clicks.some((c) => !c)) q.set('clicks', S.clicks.map((c) => c ? '1' : '0').join(''));
+    if (S.facts.some((f) => !f)) q.set('facts', S.facts.map((f) => f ? '1' : '0').join(''));
+    if (S.same !== 0.3) q.set('same', String(S.same));
+    return '#' + q.toString();
+  }
+  function loadHash(hash) {
+    const legacy = /^#way-(\w+)$/.exec(hash || '');
+    if (legacy && ids.includes(legacy[1])) { way = legacy[1]; return true; }
+    if (!hash || !hash.includes('=')) return false;
+    const q = new URLSearchParams(hash.slice(1));
+    const w = q.get('way');
+    if (!w || !ids.includes(w)) return false;
+    way = w;
+    if (q.get('pick') && E.item(q.get('pick'))) pick = q.get('pick');
+    if (q.get('alt')) S.alt[w] = q.get('alt');
+    if (q.get('blue') === '0') S.blue = false;
+    if (q.get('thing') && E.THINGS.includes(q.get('thing'))) S.thing = q.get('thing');
+    if (q.get('clicks') && /^[01]{5}$/.test(q.get('clicks'))) S.clicks = [...q.get('clicks')].map((c) => c === '1');
+    if (q.get('facts') && /^[01]{3}$/.test(q.get('facts'))) S.facts = [...q.get('facts')].map((c) => c === '1');
+    if (q.get('same') != null && !isNaN(+q.get('same'))) S.same = Math.max(0, Math.min(0.5, +q.get('same')));
+    return true;
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => {
+      const h = stateHash();
+      history.replaceState(null, '', h);
+      const url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          shareBtn.textContent = 'Link copied'; shareBtn.classList.add('ok');
+          if (A) A.click();
+          setTimeout(() => { shareBtn.textContent = 'Copy link'; shareBtn.classList.remove('ok'); }, 1800);
+        });
+      }
+    });
+  }
+
+  // The words under the scene, now woven into the dark stage ledger.
   function tell() {
     const i = ids.indexOf(way), L = lane(way), ps = P.PAPERS.filter((p) => p.in === way).sort((a, b) => P.when(a) - P.when(b));
     const fact = (h, t) => t ? `<div><h3>${h}</h3><p></p></div>` : '';
-    told.innerHTML = `
-      <div class="head"><h2><span class="n">${i + 1}</span></h2><p class="lead"></p></div>
-      <div class="facts">${fact('Good at', L.good)}${fact('Where it stops', L.stops)}${fact('Further down this lane', L.then)}${fact('Usual place', L.use)}</div>
-      <p class="note"></p>
-      <p class="go"><button type="button" data-to="${i - 1}" ${i ? '' : 'disabled'}>← ${i ? `${i}. ${P.LANES[i - 1].name}` : 'Start'}</button><a href="#h-time"></a>${i < ids.length - 1 ? `<button type="button" class="next" data-to="${i + 1}">${i + 2}. ${P.LANES[i + 1].name} →</button>` : '<a class="next end" href="#h-joins">Where two lanes join →</a>'}</p>`;
-    told.querySelector('h2').append(L.name);
-    told.querySelector('.lead').textContent = L.lead;
-    const use = L.use[0].toUpperCase() + L.use.slice(1) + '.';
-    [L.good, L.stops, L.then, use].filter(Boolean).forEach((t, k) => { told.querySelectorAll('.facts p')[k].textContent = t; });
-    told.querySelector('.note').textContent = E.WAYS[way].note;
-    told.querySelector('.go a:not(.end)').textContent = `${ps.length} papers on the timeline, ${P.year(ps[0])} to ${P.year(ps[ps.length - 1])}`;
-    told.querySelectorAll('.go button').forEach((b) => b.addEventListener('click', () => { open(ids[+b.dataset.to]); if (host.getBoundingClientRect().top < 0) host.scrollIntoView({ block: 'start' }); }));
+    ledger.innerHTML = `
+      <div class="ledger-top">
+        <p class="ledger-lead"></p>
+        <div class="ledger-nav">
+          <button type="button" data-to="${i - 1}" ${i ? '' : 'disabled'}>← ${i ? `${i}. ${P.LANES[i - 1].name}` : 'Start'}</button>
+          ${i < ids.length - 1 ? `<button type="button" data-to="${i + 1}">${i + 2}. ${P.LANES[i + 1].name} →</button>` : '<a class="end" href="#h-joins">Where two lanes join →</a>'}
+        </div>
+      </div>
+      <div class="ledger-grid">${fact('Good at', L.good)}${fact('Where it stops', L.stops)}${fact('Further down this lane', L.then)}${fact('Usual place', L.use)}</div>
+      <p class="ledger-note"><span></span><a href="#h-time"></a></p>`;
+    ledger.querySelector('.ledger-lead').textContent = L.lead || L.how;
+    const use = L.use ? L.use[0].toUpperCase() + L.use.slice(1) + '.' : '';
+    [L.good, L.stops, L.then, use].filter(Boolean).forEach((t, k) => { ledger.querySelectorAll('.ledger-grid p')[k].textContent = t; });
+    ledger.querySelector('.ledger-note span').textContent = E.WAYS[way].note;
+    if (ps.length) ledger.querySelector('.ledger-note a').textContent = `${ps.length} papers on the timeline (${P.year(ps[0])}–${P.year(ps[ps.length - 1])}) ↓`;
+    ledger.querySelectorAll('.ledger-nav button').forEach((b) => b.addEventListener('click', () => { open(ids[+b.dataset.to]); if (host.getBoundingClientRect().top < 0) host.scrollIntoView({ block: 'start' }); }));
   }
 
-  function open(id) { if (!ids.includes(id)) return; const change = id !== way; way = id; paint(change); }
+  function open(id, opts) {
+    if (!ids.includes(id)) return;
+    const change = id !== way;
+    way = id;
+    if (opts && opts.alt !== undefined) S.alt[id] = opts.alt;
+    if (opts && opts.pick && E.item(opts.pick)) pick = opts.pick;
+    if (A && change) A.switchWay(ids.indexOf(id));
+    paint(change || !!(opts && opts.alt !== undefined));
+  }
+
+  // Keyboard shortcuts 1–8 for direct way switching
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    const n = +e.key;
+    if (n >= 1 && n <= ids.length) open(ids[n - 1]);
+  });
 
   // A link to a way (from the timeline's lane names, or from a paper) opens that way here.
   const named = (hash) => { const m = /^#way-(\w+)$/.exec(hash || ''); return m && ids.includes(m[1]) ? m[1] : null; };
-  const go = (id) => { open(id); host.scrollIntoView({ block: 'start' }); };
+  const go = (id, opts) => { open(id, opts); host.scrollIntoView({ block: 'start' }); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#way-"]'), id = a && named(a.getAttribute('href'));
     if (!id) return;
     e.preventDefault(); history.replaceState(null, '', '#way-' + id); go(id);
   });
-  window.addEventListener('hashchange', () => { const id = named(location.hash); if (id) go(id); });
+  window.addEventListener('hashchange', () => { if (loadHash(location.hash)) { paint(true); host.scrollIntoView({ block: 'start' }); } });
   window.Scene = { open: go, ways: ids };
 
   // Draw once now, then again whenever the width changes.
-  const first = named(location.hash);
-  if (first) way = first;
+  const hadHash = loadHash(location.hash);
   paint(true, true);
-  if (first) window.addEventListener('load', () => host.scrollIntoView({ block: 'start' }));
+  if (hadHash) window.addEventListener('load', () => host.scrollIntoView({ block: 'start' }));
   new ResizeObserver(() => { if (floor.clientWidth !== lastW) paint(false, true); }).observe(floor);
 })();
