@@ -1,10 +1,10 @@
-// Sketch · Eight ways to rank. The timeline: one row per lane, one dot per paper, and the place where
-// two lanes join. Above it, a row of buttons that light up one theme of the last year, and the eight
-// ways as tiles that fill in as a handle on the time axis moves through the years. Under it, the
-// paper that is picked, beside the drawing of its lane.
+// Sketch · Eight ways to rank. The 20-year timeline: one row per lane, one dot per paper,
+// an integrated era scrubber bar (with lane activation pips), company deployment tags,
+// and direct coupling back to the interactive scene for landmark papers.
 (function () {
-  const P = window.Papers, D = window.Diagrams;
+  const P = window.Papers, D = window.Diagrams, A = window.RankAudio;
   const fig = document.getElementById('fig'), panel = document.getElementById('paper'), lights = document.getElementById('lights'), by = document.getElementById('by');
+  if (!fig || !panel) return;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, attrs, parent, text) => {
@@ -15,13 +15,11 @@
     return e;
   };
 
-  // The rows, top to bottom. A join sits between the two lanes it is made of.
   const ROWS = [['trees', 46], ['dot', 112], ['graph', 178], ['read', 244], ['list', 310], ['gen', 380], ['seq', 448], ['seqcross', 498], ['cross', 548]];
   const Y = Object.fromEntries(ROWS), AXIS = 594, H = 626;
-  // The time axis is in three stretches: 2005–2015 squeezed, 2025–2026 stretched.
   const SEG = [[2005, 0], [2015, 0.1], [2025, 0.54], [2027, 1]];
-  const MIN_PLOT = 900, PAD_L = 30, PAD_R = 22;
-  const R = 4.5, STEP = 11.5, LEVELS = [0, -1, 1, -2, 2, -3, 3];
+  const MIN_PLOT = 900, PAD_L = 30, PAD_R = 46;
+  const R = 4.6, STEP = 11.5, LEVELS = [0, -1, 1, -2, 2, -3, 3];
   const MON = P.MONTHS.map((m) => m.slice(0, 3));
 
   const lane = (id) => P.LANES.find((l) => l.id === id) || P.JOINS.find((j) => j.id === id);
@@ -29,23 +27,22 @@
   const isJoin = (id) => P.JOINS.some((j) => j.id === id);
   const rowLabel = (id) => isJoin(id) ? lane(id).of.map(laneNo).join(' + ') : String(laneNo(id));
 
-  // Papers by row, in order of time; `order` is every paper's index in reading order.
   const byRow = ROWS.map(([id]) => P.PAPERS.map((p, i) => i).filter((i) => P.PAPERS[i].in === id).sort((a, b) => P.when(P.PAPERS[a]) - P.when(P.PAPERS[b])));
   const rowOf = (i) => ROWS.findIndex(([id]) => id === P.PAPERS[i].in);
 
-  let selected = P.PAPERS.findIndex((p) => p.name === 'OneTrans'), dots = [], labs = [], scroller = null, tip = null, gutter = 0;
-  // Which papers are lit: all of them (null), one theme, or the ones whose abstract names a company.
+  let selected = P.PAPERS.findIndex((p) => p.name === 'OneTrans'), dots = [], labs = [], coTags = [], laneEls = {}, scroller = null, tip = null, gutter = 0;
   let lit = null;
   const isLit = (p) => lit == null || (lit === 'at' ? !!p.at : p.theme === lit);
-  // The handle on the time axis: `now` is where it stands, in years. FIRST is each row's first paper.
+
   const END = 2026.96, FIRST = Object.fromEntries(ROWS.map(([id], r) => [id, P.when(P.PAPERS[byRow[r][0]])]));
   let now = END, geo = null, veil = null, cur = null, playing = 0;
   const scrub = document.createElement('input');
-  scrub.type = 'range'; scrub.className = 'scrub'; scrub.min = 0; scrub.max = 1000; scrub.step = 1; scrub.setAttribute('aria-label', 'Move through the years');
+  scrub.type = 'range'; scrub.className = 'scrub'; scrub.min = 0; scrub.max = 1000; scrub.step = 1;
+  scrub.setAttribute('aria-label', 'Move through the years');
 
   function render() {
-    const narrow = window.matchMedia('(max-width: 700px)').matches;
-    gutter = narrow ? 104 : 208;
+    const narrow = window.matchMedia('(max-width: 720px)').matches;
+    gutter = narrow ? 104 : 212;
     const plot = Math.max(MIN_PLOT, fig.clientWidth - gutter - PAD_L - PAD_R), W = plot + PAD_L + PAD_R;
     const tx = (t) => {
       for (let k = 1; k < SEG.length; k++) if (t <= SEG[k][0] || k === SEG.length - 1) {
@@ -53,24 +50,26 @@
         return PAD_L + plot * (f0 + (f1 - f0) * (t - t0) / (t1 - t0));
       }
     };
-    const END = tx(2026.96);
+    const ENDX = tx(2026.96);
 
     const keep = scroller ? scroller.scrollLeft : 0;
     fig.querySelectorAll('.scroll, .tip').forEach((e) => e.remove());
     scroller = document.createElement('div'); scroller.className = 'scroll';
     const inner = document.createElement('div'); inner.className = 'inner'; inner.style.height = H + 'px';
     const lanes = document.createElement('ol'); lanes.className = 'lanes'; lanes.style.width = gutter + 'px';
+    laneEls = {};
     ROWS.forEach(([id, y]) => {
       const li = document.createElement('li'); li.style.top = y + 'px'; if (isJoin(id)) li.className = 'j';
       li.innerHTML = `<a href="#way-${id}"><b>${rowLabel(id)}</b><span><i></i><small></small></span></a>`;
       li.querySelector('i').textContent = lane(id).name; li.querySelector('small').textContent = lane(id).tag || '';
       lanes.appendChild(li);
+      laneEls[id] = li;
     });
     const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'Timeline of 87 papers in eight lanes, 2005 to 2026' });
     inner.append(lanes, svg); scroller.appendChild(inner); fig.appendChild(scroller);
     tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; fig.appendChild(tip);
 
-    // The stretched part, the two changes of scale, and the axis.
+    // Stretched 2025–2026 backdrop and axis
     svgEl('rect', { class: 'wide', x: tx(2025), y: 0, width: W - tx(2025), height: AXIS }, svg);
     svgEl('text', { class: 'ax strong', x: tx(2025) + 8, y: 15 }, svg, '2025 and 2026, by month');
     [2015, 2025].forEach((t) => svgEl('path', { class: 'brk', d: `M${tx(t)} 0V${AXIS}` }, svg));
@@ -83,7 +82,7 @@
     for (let t = 2015; t <= 2026; t++) tick(t, String(t), true);
     for (let t = 2025; t < 2027; t++) for (let m = 1; m < 12; m++) tick(t + m / 12, m % 3 === 0 ? MON[m] : '', false);
 
-    // Where each dot sits: its month along the row, and a step up or down when two would overlap.
+    // Dot positions
     const pos = [];
     byRow.forEach((ids, r) => {
       const placed = [];
@@ -94,19 +93,18 @@
       });
     });
 
-    // The lanes: a line from the first paper to the last, then dashed to the edge.
+    // Lane lines + 7+8 orange join curves
     ROWS.forEach(([id], r) => {
       const ids = byRow[r], x0 = pos[ids[0]].x, x1 = pos[ids[ids.length - 1]].x, y = Y[id], j = isJoin(id) ? ' j' : '';
       svgEl('path', { class: 'lane' + j, d: `M${x0} ${y}H${x1}` }, svg);
-      svgEl('path', { class: 'lane rest' + j, d: `M${x1} ${y}H${END}` }, svg);
+      svgEl('path', { class: 'lane rest' + j, d: `M${x1} ${y}H${ENDX}` }, svg);
     });
-    // The join: a curve from each of the two lanes to the first paper that puts them together.
     P.JOINS.forEach((j) => {
       const first = pos[byRow[ROWS.findIndex(([id]) => id === j.id)][0]], x1 = first.x, x0 = x1 - 64;
       j.of.forEach((id) => svgEl('path', { class: 'lane j', d: `M${x0} ${Y[id]}C${x0 + 34} ${Y[id]} ${x1 - 34} ${Y[j.id]} ${x1} ${Y[j.id]}` }, svg));
     });
 
-    // The names of a few papers, above their dots, as landmarks.
+    // Landmark paper labels
     labs = [];
     P.PAPERS.forEach((p, i) => {
       if (!p.label) return;
@@ -114,14 +112,27 @@
       labs.push([i, svgEl('text', { class: 'lab', x: pos[i].x, y: Y[p.in] + top * STEP - 10, 'text-anchor': 'middle' }, svg, P.short(p))]);
     });
 
+    // Company deployment micro-tags (shown when "Deployed or tested at a company" or a theme is active)
+    coTags = [];
+    P.PAPERS.forEach((p, i) => {
+      if (!p.co) return;
+      const t = svgEl('text', { class: 'co-tag', x: pos[i].x + 8, y: pos[i].y + 3.2, opacity: 0 }, svg, p.co);
+      coTags.push([i, t]);
+    });
+
+    // Interactive dots (+ dashed orange halo for papers playable in the scene)
     dots = [];
     P.PAPERS.forEach((p, i) => {
-      const g = svgEl('g', { class: 'dot' + (p.id ? '' : ' hollow') + (isJoin(p.in) ? ' join' : ''), role: 'button', tabindex: -1, 'data-i': i,
-        'aria-label': `${P.dated(p)}, ${P.short(p)}, in ${lane(p.in).name}` }, svg);
-      svgEl('circle', { class: 'hit', cx: pos[i].x, cy: pos[i].y, r: 9 }, g);
-      svgEl('circle', { class: 'ring', cx: pos[i].x, cy: pos[i].y, r: 8.5 }, g);
+      const g = svgEl('g', {
+        class: 'dot' + (p.id ? '' : ' hollow') + (isJoin(p.in) ? ' join' : ''),
+        role: 'button', tabindex: -1, 'data-i': i,
+        'aria-label': `${P.dated(p)}, ${P.short(p)}, in ${lane(p.in).name}${p.stage ? ', interactive in scene' : ''}`,
+      }, svg);
+      svgEl('circle', { class: 'hit', cx: pos[i].x, cy: pos[i].y, r: 9.5 }, g);
+      if (p.stage) svgEl('circle', { class: 'halo', cx: pos[i].x, cy: pos[i].y, r: 7.4 }, g);
+      svgEl('circle', { class: 'ring', cx: pos[i].x, cy: pos[i].y, r: 9.2 }, g);
       svgEl('circle', { class: 'mark', cx: pos[i].x, cy: pos[i].y, r: R }, g);
-      g.addEventListener('click', () => select(i, true));
+      g.addEventListener('click', () => { if (A) A.click(); select(i, true); });
       g.addEventListener('focus', () => { select(i, false); showTip(i); });
       g.addEventListener('blur', hideTip);
       g.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showTip(i); });
@@ -129,16 +140,19 @@
       g.addEventListener('keydown', onKey);
       dots[i] = { g, ...pos[i] };
     });
-    // What lies after the handle is veiled, and the handle itself sits on the axis.
-    veil = svgEl('rect', { class: 'veil', y: 0, height: AXIS - 1 }, svg); cur = svgEl('path', { class: 'cur' }, svg);
+
+    veil = svgEl('rect', { class: 'veil', y: 0, height: AXIS - 1 }, svg);
+    cur = svgEl('path', { class: 'cur' }, svg);
     geo = { tx, W, plot };
-    scrub.style.left = (gutter + PAD_L - 10) + 'px'; scrub.style.width = (plot + 20) + 'px'; scrub.style.top = (AXIS - 12) + 'px';
+    scrub.style.left = (gutter + PAD_L - 10) + 'px';
+    scrub.style.width = (plot + 20) + 'px';
+    scrub.style.top = (AXIS - 12) + 'px';
     inner.appendChild(scrub);
     scroller.scrollLeft = keep;
     select(selected, false); light(); setNow(now);
   }
 
-  // ---- the handle: the years it stands for, and the tiles above the figure
+  // ---- Integrated Era Scrubber Bar (replaces the 9 heavy black tiles)
   const fracAt = (t) => (geo.tx(t) - PAD_L) / geo.plot;
   const timeAt = (f) => {
     for (let k = 1; k < SEG.length; k++) if (f <= SEG[k][1] || k === SEG.length - 1) {
@@ -146,7 +160,8 @@
       return t0 + (t1 - t0) * (f - f0) / (f1 - f0);
     }
   };
-  const said = (t) => t < 2025 ? String(Math.floor(t)) : `${P.MONTHS[Math.min(11, Math.floor((t % 1) * 12))]} ${Math.floor(t)}`;
+  const said = (t) => t < 2025 ? String(Math.floor(t)) : `${MON[Math.min(11, Math.floor((t % 1) * 12))]} ${Math.floor(t)}`;
+
   function setNow(t, typed) {
     now = Math.max(2005, Math.min(END, t));
     const x = geo.tx(now), end = now >= END - 0.005;
@@ -154,27 +169,41 @@
     cur.setAttribute('d', `M${x} 0V${AXIS}`); cur.style.display = end ? 'none' : '';
     if (!typed) scrub.value = Math.round(1000 * fracAt(now));
     scrub.setAttribute('aria-valuetext', said(now));
+
     let n = 0;
     ROWS.forEach(([id]) => {
-      const on = FIRST[id] <= now + 1e-6, a = by.querySelector(`[data-id="${id}"]`), yr = Math.floor(FIRST[id]);
+      const on = FIRST[id] <= now + 1e-6;
       if (on && !isJoin(id)) n++;
-      a.classList.toggle('on', on);
-      a.querySelector('small').textContent = on ? 'first paper here: ' + yr : 'no paper here yet';
+      const pip = by.querySelector(`[data-pip="${id}"]`);
+      if (pip) pip.classList.toggle('on', on);
+      if (laneEls[id]) laneEls[id].classList.toggle('not-yet', !on);
     });
     const joined = FIRST.seqcross <= now;
-    by.querySelector('.say').textContent = end ? 'Today all eight ways have papers on this list, and two of them have joined.'
-      : n === 0 ? `In ${said(now)} none of the eight has a paper on this list yet.`
-      : `By ${said(now)}, ${n === 8 ? 'all eight ways have' : `${n} of the eight ways ${n === 1 ? 'has' : 'have'}`} a paper on this list${joined ? ', and two of them have joined' : ''}.`;
+    const readout = by.querySelector('.era-readout');
+    if (readout) {
+      readout.textContent = end ? 'Nov 2026' : said(now);
+      readout.classList.toggle('joined', joined);
+    }
+    by.querySelector('.say').textContent = end
+      ? 'All eight ways are active, and lanes 7 + 8 have joined.'
+      : n === 0 ? `In ${said(now)}, none of the eight has a paper on this list yet.`
+      : `By ${said(now)}: ${n === 8 ? 'all 8 ways active' : `${n} of 8 ways active`}${joined ? ' · 7 + 8 joined' : ''}.`;
   }
-  function stop() { if (still.matches) clearInterval(playing); else cancelAnimationFrame(playing); playing = 0; by.querySelector('.play').textContent = 'Play the years'; }
+
+  function stop() {
+    if (still.matches) clearInterval(playing); else cancelAnimationFrame(playing);
+    playing = 0;
+    by.querySelector('.play').textContent = 'Play the years';
+  }
   function play() {
     if (playing) return stop();
     by.querySelector('.play').textContent = 'Pause';
     const fmax = fracAt(END);
-    // Keep the handle in sight where the figure scrolls sideways.
-    const follow = () => { const x = geo.tx(now) - scroller.scrollLeft, room = scroller.clientWidth - gutter; if (x > room - 30 || x < 20) scroller.scrollLeft = Math.max(0, geo.tx(now) - room * 0.5); };
+    const follow = () => {
+      const x = geo.tx(now) - scroller.scrollLeft, room = scroller.clientWidth - gutter;
+      if (x > room - 30 || x < 20) scroller.scrollLeft = Math.max(0, geo.tx(now) - room * 0.5);
+    };
     if (still.matches) {
-      // No sweep: step from one first paper to the next.
       const stops = [...new Set(Object.values(FIRST))].sort((a, b) => a - b).concat(END);
       let k = now >= END - 0.005 ? 0 : stops.findIndex((s) => s > now + 1e-6);
       setNow(stops[k]); follow();
@@ -183,34 +212,39 @@
     }
     let f = fracAt(now) >= fmax - 0.002 ? 0 : fracAt(now), last = performance.now();
     const tick = (ts) => {
-      f += (ts - last) / 16000; last = ts;
+      f += (ts - last) / 14000; last = ts;
       setNow(timeAt(Math.min(f, fmax))); follow();
       if (f >= fmax) return stop();
       playing = requestAnimationFrame(tick);
     };
     playing = requestAnimationFrame(tick);
   }
-  scrub.addEventListener('input', () => { if (playing) stop(); setNow(timeAt(scrub.value / 1000), true); });
-  by.innerHTML = '<p class="by-top"><button type="button" class="play">Play the years</button><span class="say" aria-live="polite"></span></p><ol class="tiles"></ol>';
-  ROWS.forEach(([id]) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<a href="#way-${id}" data-id="${id}"${isJoin(id) ? ' class="j"' : ''}><b>${rowLabel(id)}</b><span></span><small></small></a>`;
-    li.querySelector('span').textContent = lane(id).name;
-    by.querySelector('.tiles').appendChild(li);
+
+  scrub.addEventListener('input', () => {
+    if (playing) stop();
+    if (A) A.scrub();
+    setNow(timeAt(scrub.value / 1000), true);
   });
+
+  by.innerHTML = `<div class="by-top">
+    <button type="button" class="play">Play the years</button>
+    <span class="era-readout" aria-live="off">Nov 2026</span>
+    <span class="say" aria-live="polite"></span>
+    <div class="era-pips" aria-hidden="true">${ROWS.map(([id]) => `<span data-pip="${id}"${isJoin(id) ? ' class="j"' : ''}>${isJoin(id) ? '7+8' : laneNo(id)}</span>`).join('')}</div>
+  </div>`;
   by.querySelector('.play').addEventListener('click', play);
   by.hidden = false;
 
   function showTip(i) {
     const p = P.PAPERS[i], d = dots[i];
-    tip.textContent = `${P.dated(p)} · ${P.short(p)}`; tip.hidden = false;
+    tip.textContent = `${P.dated(p)} · ${P.short(p)}${p.co ? ' (' + p.co + ')' : ''}${p.stage ? ' · interactive ↑' : ''}`;
+    tip.hidden = false;
     const x = gutter + d.x - scroller.scrollLeft, half = tip.offsetWidth / 2;
     tip.style.left = Math.max(half + 4, Math.min(fig.clientWidth - half - 4, x)) + 'px';
     tip.style.top = (d.y - 16) + 'px';
   }
   function hideTip() { if (tip) tip.hidden = true; }
 
-  // Keep a dot clear of the lane names and of the right edge.
   function reveal(i) {
     const x = dots[i].x - scroller.scrollLeft, room = scroller.clientWidth - gutter;
     if (x < 24) scroller.scrollLeft += x - 24; else if (x > room - 24) scroller.scrollLeft += x - room + 24;
@@ -244,7 +278,11 @@
         <h3></h3>
         <p class="d"></p>
         <p class="more"></p>
-        <p class="nav"><button type="button" data-to="${before}" ${before == null ? 'disabled' : ''}>← Earlier in this lane</button><button type="button" data-to="${after}" ${after == null ? 'disabled' : ''}>Later in this lane →</button></p>
+        <p class="nav">
+          <button type="button" data-to="${before}" ${before == null ? 'disabled' : ''}>← Earlier in this lane</button>
+          <button type="button" data-to="${after}" ${after == null ? 'disabled' : ''}>Later in this lane →</button>
+          ${p.stage ? `<button type="button" class="try-scene" data-try="1">Try ${P.short(p)} in the scene ↑</button>` : ''}
+        </p>
       </div>
       <div class="its${join ? ' two' : ''}">
         <div class="dias">${of.map((id) => `<a class="dia" href="#way-${id}" aria-label="Way ${laneNo(id)}, ${lane(id).name}">${D.draw(id)}</a>`).join('')}</div>
@@ -252,39 +290,52 @@
       </div>`;
     panel.querySelector('.lane-n').textContent = `${rowLabel(p.in)}. ${l.name}`;
     panel.querySelector('.lane-how').textContent = l.how;
-    panel.querySelector('.lane-go').innerHTML = of.map((id) => `<a href="#way-${id}">See way ${laneNo(id)} worked through</a>`).join(' · ');
+    panel.querySelector('.lane-go').innerHTML = join
+      ? `<a href="#way-seqcross">Open 7 + 8 unified model ↑</a> · ` + of.map((id) => `<a href="#way-${id}">Way ${laneNo(id)}</a>`).join(' · ')
+      : `<a href="#way-${p.in}">See way ${laneNo(p.in)} worked through ↑</a>`;
     const when = panel.querySelector('.when');
     when.append(P.dated(p) + ' · ');
     const a = document.createElement('a'); a.href = '#way-' + p.in; a.textContent = `${rowLabel(p.in)}. ${l.name}`; when.append(a);
     panel.querySelector('h3').textContent = p.name;
     panel.querySelector('.d').textContent = p.d + (p.at ? ' ' + p.at : '');
     const more = panel.querySelector('.more');
-    if (p.id) { const m = document.createElement('a'); m.href = P.link(p); m.textContent = `Read it on arXiv (${p.id})`; more.append(m); }
+    if (p.id) { const m = document.createElement('a'); m.href = P.link(p); m.textContent = `arXiv:${p.id}`; more.append(m); }
     else more.append(`${p.src}. Not on arXiv.`);
     if (theme) more.append(` · Theme: ${theme.name.toLowerCase()}`);
-    panel.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => select(+b.dataset.to, false)));
+
+    panel.querySelectorAll('button[data-to]').forEach((b) => b.addEventListener('click', () => { if (A) A.click(); select(+b.dataset.to, false); }));
+    const tryBtn = panel.querySelector('[data-try]');
+    if (tryBtn && window.Scene) {
+      tryBtn.addEventListener('click', () => {
+        window.Scene.open(p.stage.way, { alt: p.stage.alt });
+      });
+    }
   }
 
-  // The row of buttons above the figure. A theme lights up its papers by dimming the rest, so that
-  // orange keeps its one meaning. Themes and company names exist only for the 2025 and 2026 papers.
   function light() {
     dots.forEach((d, i) => d.g.classList.toggle('dim', !isLit(P.PAPERS[i])));
     labs.forEach(([i, t]) => t.classList.toggle('dim', !isLit(P.PAPERS[i])));
+    coTags.forEach(([i, t]) => {
+      const show = lit != null && isLit(P.PAPERS[i]);
+      t.setAttribute('opacity', show ? '1' : '0');
+    });
     lights.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.lit || null) === lit)));
     const n = P.PAPERS.filter(isLit).length, theme = P.THEMES.find((t) => t.id === lit);
-    lights.querySelector('.what').textContent = lit == null ? 'Themes are marked only on papers from the last year, so each button lights up a few dots on the right.'
-      : lit === 'at' ? `${n} papers from 2025 and 2026 whose abstract says the model was deployed or tested at a company. Earlier papers are not marked either way.`
+    lights.querySelector('.what').textContent = lit == null
+      ? 'Themes are marked only on papers from the last year, so each button lights up dots on the right. Dashed halos mark papers playable in the scene.'
+      : lit === 'at'
+      ? `${n} papers from 2025 and 2026 whose abstract says the model was deployed or tested at a company (labeled beside each dot).`
       : `${theme.what} ${n} papers.`;
   }
+
   lights.innerHTML = '<p class="lead">Light up</p><div class="chips"></div><p class="what" aria-live="polite"></p>';
   [[null, 'All 87 papers'], ...P.THEMES.map((t) => [t.id, t.name]), ['at', 'Deployed or tested at a company']].forEach(([id, name]) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = name; if (id) b.dataset.lit = id;
-    b.addEventListener('click', () => { lit = id; light(); });
+    b.addEventListener('click', () => { lit = id; if (A) A.click(); light(); });
     lights.querySelector('.chips').appendChild(b);
   });
   lights.hidden = false;
 
-  // Draw once now, then again whenever the width changes.
   let last = fig.clientWidth;
   render();
   new ResizeObserver(() => { const w = fig.clientWidth; if (w !== last) { last = w; render(); } }).observe(fig);

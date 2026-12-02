@@ -56,7 +56,7 @@
     <p class="note">Each dot is a paper, in its lane, at the month it was posted on arXiv. Pick a dot to read what it changed. Under each lane&rsquo;s name is its usual place in a working system. Drag the handle on the time axis, or play the years, to see which ways had a paper on this list by then. With a keyboard, the arrow keys move between papers.<span class="narrow"> On a phone the timeline scrolls sideways, and it opens at the first join.</span></p>
     <div class="lights" id="lights" hidden></div>
     <div class="by" id="by" hidden></div>
-    <p class="key" aria-hidden="true"><span class="ki"><i class="d"></i>a paper on arXiv</span><span class="ki"><i class="d hollow"></i>a paper that is not on arXiv</span><span class="ki"><i class="d jn"></i>a paper that does two lanes&rsquo; work in one model</span><span class="ki"><i class="ln"></i>no later paper in this list</span></p>
+    <p class="key" aria-hidden="true"><span class="ki"><i class="d"></i>a paper on arXiv</span><span class="ki"><i class="d hollow"></i>not on arXiv</span><span class="ki"><i class="d jn"></i>two lanes in one model</span><span class="ki"><i class="d live"></i>interactive in the scene above</span><span class="ki"><i class="ln"></i>no later paper in this list</span></p>
     <div class="fig" id="fig">
       <noscript><p class="note">The timeline needs scripts. Every paper on it is also listed under its lane and under the join, below.</p></noscript>
     </div>
@@ -140,7 +140,7 @@
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <table class="feat"><tbody><tr class="meet"><td>Words of the search in the title</td><td>0 of 2</td></tr><tr class="meet"><td>Price within what the person usually spends</td><td>no</td></tr><tr><td>Times sold</td><td>96</td></tr></tbody></table>
       <p class="cap">Three features, written by people. The marked ones compare the two sides. Three small trees each read one feature and add or take away points: none, −0.3; no, 0; up to 200, 0.</p><p class="sum">−0.3 + 0 + 0 = <b>−0.30</b></p>
-      <p class="aside">With these three features the model cannot see that a navy cup answers “blue mug”. Someone has to write a feature for that. Real systems have hundreds of features, some of them made by the other seven ways.</p>
+      <p class="aside">With these three features the model cannot see that a navy cup answers “blue mug”. Toggle “+ Synonym rule” to see what it takes: a person has to write a rule for every gap. Real systems have hundreds of features, some made by the other seven ways.</p>
     </div>
       </article>
       <article class="way" id="lane-dot">
@@ -181,7 +181,7 @@
       <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">1.21</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:88%"></i></span><span class="sc">1.06</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:65%"></i></span><span class="sc">0.79</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:46%"></i></span><span class="sc">0.56</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:33%"></i></span><span class="sc">0.40</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <div class="vec"><div class="vrow head"><span></span><i>tableware</i><i>textile</i><i>blue</i></div><div class="vrow"><span>The search, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.70">0.7</i></div><div class="vrow"><span>The item, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.60">0.6</i></div><div class="vrow meet"><span>Multiplied, pair by pair</span><i style="--a:0.64">0.64</i><i style="--a:0.00">0</i><i style="--a:0.42">0.42</i></div></div><p class="sum">0.64 + 0 + 0.42 = <b>1.06</b></p>
-      <p class="aside">The item’s three numbers were worked out before anyone searched. The numbers are named here (tableware, textile, blue) so they can be followed. A model’s numbers have no names, and there are hundreds of them. In the ColBERT drawing each word of a title has its own three numbers, also set by hand. ColBERT compares directions, not plain products as here, and it also gives numbers to padding in the search.</p>
+      <p class="aside">The item’s three numbers were worked out before anyone searched. The 2D plane plots tableware vs. textile and tints pins by blue; real models use hundreds of unnamed dimensions. ColBERT keeps one vector per word so the two sides still meet late, now word by word.</p>
     </div>
       </article>
       <article class="way" id="lane-graph">
@@ -212,7 +212,7 @@
       <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">5</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:60%"></i></span><span class="sc">3</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:40%"></i></span><span class="sc">2</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:20%"></i></span><span class="sc">1</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">0</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <p class="sum"><b>2</b> paths of three steps reach it</p><p class="cap">A path runs from the person to something they clicked, to another person who clicked it, to an item that person clicked.</p>
-      <p class="aside">Nobody near this person has clicked the board, so the graph has nothing to say about it. A graph model does not count paths. It passes each point’s numbers to its neighbors, a few times over, and the count shows in small how much of the person arrives at each item.</p>
+      <p class="aside">Nobody near this person clicked the oak serving board, so it stays a cold-start island with 0 paths. Toggle LightGCN to see degree-normalized neighbor averaging instead of raw path counts.</p>
     </div>
       </article>
       <article class="way" id="lane-read">
@@ -246,7 +246,7 @@
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <table class="pairs"><thead><tr><td></td><th scope="col">navy</th><th scope="col">stoneware</th><th scope="col">cup</th></tr></thead><tbody><tr><th scope="row">blue</th><td style="--a:0.80">0.8</td><td style="--a:0.00">0</td><td style="--a:0.00">0</td></tr><tr><th scope="row">mug</th><td style="--a:0.00">0</td><td style="--a:0.40">0.4</td><td style="--a:0.80">0.8</td></tr></tbody></table>
       <p class="cap">Down the side, the words of the search. Across the top, the words of the title. Each square is how much one word counts for the other, or against it.</p><p class="sum">0.8 + 0.4 + 0.8 = <b>2.00</b></p>
-      <p class="aside">Because one model reads both, “navy” can count for “blue”, “cup” for “mug”, and “scarf” against “mug”. A model does not hold a table like this one. It learns to weigh each word against the others as it reads.</p>
+      <p class="aside">Because one model reads both sides together, “navy” counts for “blue”, “cup” for “mug”, and “scarf” actively pushes against “mug” (−0.4). Hover any cell or word to trace its pull.</p>
     </div>
       </article>
       <article class="way" id="lane-list">
@@ -280,7 +280,7 @@
       <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.90</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:67%"></i></span><span class="sc">0.60</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:61%"></i></span><span class="sc">0.55</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:56%"></i></span><span class="sc">0.50</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:22%"></i></span><span class="sc">0.20</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <p class="cap">Came in 2nd, shown 3rd. One item of its kind already above it.</p><p class="sum">0.85 − 0.3 = <b>0.55</b></p>
-      <p class="aside">Here the five items are a row of suggestions, not search results. A rule stands in for the model: an item loses points for each item of its own kind already above it. A list model learns from data what this rule spells out.</p>
+      <p class="aside">Here the five items are a row of suggestions. Drag the diversity slider to watch same-kind items repel each other; toggle Seq2Slate to trace how a decoder picks the list slot by slot.</p>
     </div>
       </article>
       <article class="way" id="lane-gen">
@@ -333,7 +333,7 @@
       <ol class="order"><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.375</span></div></li><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:64%"></i></span><span class="sc">0.24</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:43%"></i></span><span class="sc">0.16</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:33%"></i></span><span class="sc">0.125</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:27%"></i></span><span class="sc">0.1</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <p class="cap">Each item has a code of three numbers: this one is 3, 1, 7. Items that are alike share the start. The model writes one number at a time, and the chances of the three steps are multiplied.</p><p class="sum">0.5 × 0.8 × 0.4 = <b>0.16</b></p>
-      <p class="aside">The model does not score the five items one by one. It writes a code, and the code names an item. The scarf has its branch to itself, so it keeps the whole chance of 5, while the three cups and mugs share the chance of 3. Here the chance of the first number is counted from the clicks, and the later ones are set by hand. A model learns all of them.</p>
+      <p class="aside">The model writes a 3-digit code naming an item. Notice the May 2026 Expressiveness Limits insight: A, B, and C must split trunk 3’s probability (0.50), while D keeps all of trunk 5 (0.375) to itself.</p>
     </div>
       </article>
       <article class="way" id="lane-seq">
@@ -373,7 +373,7 @@
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <p class="cap">How much each earlier click counts for this item: Tea towel 6%, Bowl 39%, Blanket 5%, Coffee stand 16%, Plate 33%.</p>
       <div class="vec"><div class="vrow head"><span></span><i>tableware</i><i>textile</i><i>blue</i></div><div class="vrow"><span>The person, read for this item</span><i style="--a:0.76">0.76</i><i style="--a:0.09">0.09</i><i style="--a:0.05">0.05</i></div><div class="vrow"><span>The item, as numbers</span><i style="--a:0.80">0.8</i><i style="--a:0.00">0</i><i style="--a:0.60">0.6</i></div><div class="vrow meet"><span>Multiplied, pair by pair</span><i style="--a:0.61">0.61</i><i style="--a:0.00">0</i><i style="--a:0.03">0.03</i></div></div><p class="sum">0.61 + 0 + 0.03 = <b>0.64</b></p>
-      <p class="aside">In way 2 the first side is the same three numbers whatever the item. Here it changes with the item: pick the scarf and the blanket takes over. This small example leaves out one thing the models use, the order of the history. Deep Interest Network does not make its weights add up to 100%; this drawing does. SIM’s histories run to 54,000 actions, and its search step keeps a few hundred of them; with five clicks the step saves nothing.</p>
+      <p class="aside">In Way 2 the person is one fixed vector. Here the candidate item reshapes the person: click D (scarf) and Blanket jumps to 72%; click B (cup) and Bowl + Plate take over. Compare with “Before DIN, 2017” to see the static average it replaced.</p>
     </div>
       </article>
       <article class="way" id="lane-cross">
@@ -414,7 +414,7 @@
       <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.95</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:84%"></i></span><span class="sc">0.80</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:68%"></i></span><span class="sc">0.65</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:53%"></i></span><span class="sc">0.50</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:47%"></i></span><span class="sc">0.45</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <ul class="xs"><li class="on"><span>Often buys tableware</span><i>×</i><span>Kind: tableware</span><b>+0.5</b></li><li><span>Lives in the US</span><i>×</i><span>Ships from the UK</span><b>0</b></li><li><span>Usually spends under $30</span><i>×</i><span>Price: $34</span><b>0</b></li></ul><p class="sum">0.5 = <b>0.50</b></p>
-      <p class="aside">Three crosses, written out by hand. A model holds a great many, and the later papers learn which to keep. The deep network that sits beside the crosses is not shown.</p>
+      <p class="aside">Three hand-aligned crosses sit on the main loom. Toggle AutoInt (2018) to watch self-attention discover a fourth cross across feature columns without manual pairing.</p>
     </div>
       </article>
 <!-- ways:end -->
