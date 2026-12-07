@@ -120,7 +120,7 @@ window.Works = (() => {
     },
     {
       n: 28, title: 'Eight ways to rank', date: '2026-12-07', medium: 'Interactive diagrams, live arithmetic and a 20-year paper timeline',
-      about: 'Eight ways a ranking model brings a person and an item together—plus the late-2025 join where sequence and feature crosses merge into one transformer—worked through live on the same five-item shop alongside a working-system funnel and 88 papers from 2005 to 2026.',
+      about: 'Someone types two words and five items appear. Eight ways a ranking model puts them in order, plus the 2025 models that merge two of those ways into one, worked out on a small shop with 88 papers from 2005 to 2026.',
     },
   ];
 
