@@ -123,7 +123,7 @@
       const { way, pick, S } = st;
       const ways = Sc.ways;
       const orders = E.allOrders(ways, S);
-      const W = 1000, H = 212, padL = 188, padR = 52, padT = 36, padB = 26;
+      const W = 1080, H = 212, padL = 188, padR = 52, padT = 36, padB = 26;
       const stepX = (W - padL - padR) / (ways.length - 1);
       const stepY = (H - padT - padB) / 4;
       const cx = (i) => padL + i * stepX;
@@ -131,16 +131,19 @@
 
       // Column headers + subtle active column band
       const cols = ways.map((id, i) => {
-        const x = cx(i), isCur = id === way, join = id === 'seqcross';
+        const x = cx(i), isCur = id === way, join = id === 'seqcross', ideal = id === 'ideal';
         const nm = Sc.wayNum(id);
         const shortName = {
+          ideal: 'Ideal',
           trees: 'Trees', dot: 'Dot prod.', graph: 'Graph', read: 'Read tog.',
           list: 'Whole list', gen: 'Generate', seq: 'Sequence', cross: 'Crosses', seqcross: 'Join',
         }[id];
+        const sep = ideal ? `<line x1="${(x + stepX / 2).toFixed(1)}" y1="8" x2="${(x + stepX / 2).toFixed(1)}" y2="${H - 10}" stroke="rgba(243,240,232,0.22)" stroke-width="1"/>` : '';
         return `<g class="cmp-col${isCur ? ' active' : ''}" data-cway="${id}">
           <rect class="cmp-col-bg" x="${(x - stepX / 2).toFixed(1)}" y="4" width="${stepX.toFixed(1)}" height="${H - 12}" rx="6" fill="transparent"/>
-          <line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${cy(4)}" stroke="rgba(243,240,232,0.1)" stroke-dasharray="2 3"/>
-          <text x="${x.toFixed(1)}" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${isCur ? 600 : 500}" fill="${join ? '#ff7b43' : isCur ? '#f3f0e8' : '#8b95a5'}">${nm} · ${shortName}</text>
+          <line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${cy(4)}" stroke="${ideal ? 'rgba(243,240,232,0.24)' : 'rgba(243,240,232,0.1)'}" stroke-dasharray="${ideal ? 'none' : '2 3'}"/>
+          <text x="${x.toFixed(1)}" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${isCur || ideal ? 600 : 500}" fill="${join ? '#ff7b43' : isCur || ideal ? '#f3f0e8' : '#8b95a5'}">${ideal ? '0 · Ideal' : `${nm} · ${shortName}`}</text>
+          ${sep}
         </g>`;
       }).join('');
 
@@ -175,7 +178,7 @@
       const picked = E.item(pick);
       cmpPanel.innerHTML = `
         <div class="cmp-head">
-          <h3>Same person, all ways (8 + join), tracing <span style="color:var(--hot)">${picked.k} · ${picked.name}</span></h3>
+          <h3>Ideal order vs. all ways, tracing <span style="color:var(--hot)">${picked.k} · ${picked.name}</span></h3>
           <p>Click any line to trace another item, click any column to open that way, or change the person on the left to bend every order at once.</p>
         </div>
         <div class="cmp-svg-wrap">

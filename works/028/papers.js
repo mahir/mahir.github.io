@@ -10,9 +10,21 @@
 // arXiv. What is said about the 2025 and 2026 papers comes from their abstracts only, and `at` names a
 // company only where the abstract says the model was deployed or tested there.
 (function (root) {
+  const IDEAL = {
+    id: 'ideal', name: 'Ideal order', tag: 'what a person would pick',
+    meetTag: 'human judgment', budget: '5 items · 1 second',
+    step: 'Start here: the order a person who knows the shopper would put these five items in.',
+    how: 'A person reads the search, the past clicks and the facts together, knows that “navy cup” answers “blue mug”, and sorts all five in a second.',
+    good: 'Sees synonyms, intent, price and taste all at once, with no shortcut.',
+    stops: 'Cannot run on ten million items in fifty milliseconds. Every way that follows gives something up to run at scale.',
+    then: 'Step into Way 1 to see the oldest shortcut: writing comparison rules by hand.',
+    use: 'the target the eight ways try to approximate',
+  };
+
   const LANES = [
     { id: 'trees', name: 'Hand-made features', tag: 'ranking',
       meetTag: 'written by hand', budget: 'online · ~500 items',
+      step: 'From Ideal: write down the comparisons a person makes as hand-made features.',
       lead: 'The oldest answer. A person decides what to compare, and writes it down as a feature.',
       how: 'People write the features that compare the two sides. A model, most often boosted trees, turns those features into a score.',
       good: 'It needs little data and it is fast. Every feature can be read and checked by a person.',
@@ -20,6 +32,7 @@
       use: 'the ranking stage' },
     { id: 'dot', name: 'Dot product', tag: 'retrieval',
       meetTag: 'late · pre-computed', budget: 'offline index · 10M+ items',
+      step: 'From Way 1: hand-made rules miss synonyms like “navy cup”, so let a model turn each side into numbers.',
       lead: 'Features have to be written one at a time. So let a model describe each side on its own, in numbers, and compare the numbers.',
       how: 'Each side becomes a list of numbers on its own. The two meet only at the end, in one multiplication.',
       good: 'The item side can be worked out ahead of time and stored. The nearest items among millions are then found in a few milliseconds.',
@@ -28,6 +41,7 @@
       use: 'retrieval, since items can be worked out ahead of time' },
     { id: 'graph', name: 'Graph', tag: 'vectors for retrieval',
       meetTag: 'via neighbors', budget: 'offline graph · millions',
+      step: 'From Way 2: item words say nothing about who likes them, so learn numbers from shared clicks instead.',
       lead: 'Numbers made from an item’s own words say nothing about who likes it. So make them from the clicks.',
       how: 'People and items are points, joined by what was clicked or bought. Each point is described by its neighbors, and by their neighbors.',
       good: 'It uses what other people clicked, so a person or an item with little history still gets a description.',
@@ -36,6 +50,7 @@
       use: 'making the vectors that retrieval uses' },
     { id: 'read', name: 'Read together', tag: 're-ranking, in search',
       meetTag: 'early · word by word', budget: 'online · top ~50 items',
+      step: 'From Ways 2 & 3: separate vectors meet too late, so let one model read search and item together from the start.',
       lead: 'In ways 2 and 3 the two sides meet only at the very end. So let them meet at the start.',
       how: 'The search and the item go through one model as a single input, so any word of one can be weighed against any word of the other.',
       good: 'Nothing is summarized before the two sides meet, so it judges whether an item answers a search more closely than two separate vectors can.',
@@ -44,6 +59,7 @@
       use: 're-ranking the top results in search' },
     { id: 'list', name: 'The whole list at once', tag: 'final re-ranking',
       meetTag: 'list-wide', budget: 'online · top ~20 items',
+      step: 'From Way 4: scoring one item at a time can fill the page with near-duplicates, so reorder the whole list together.',
       lead: 'Every way so far scores one item at a time. But a person sees a list.',
       how: 'A last model reads the results already chosen and puts them in a new order, as a list and not one by one.',
       good: 'It sees what is next to what: two items that are almost the same, or a list that is all one kind.',
@@ -52,6 +68,7 @@
       use: 'the final re-ranking' },
     { id: 'gen', name: 'Learned index, then generation', tag: 'retrieval, then more',
       meetTag: 'code by code', budget: '1 model · catalog tree',
+      step: 'From Ways 1–5: instead of chaining separate stages, give every item a short code and ask one model to write it.',
       lead: 'By now a system has an index, a retriever, rankers and a re-ranker. So ask one model to write the answer.',
       how: 'The model learns its own index of the items. In the later papers each item gets a short code, and the model writes the code of the next item.',
       good: 'One model does the work of an index and a retriever, and is trained as one. Items that are alike share the start of their codes, so what is learned about one helps the other.',
@@ -60,6 +77,7 @@
       use: 'retrieval at first, and now more of the system' },
     { id: 'seq', name: 'Sequence', tag: 'ranking',
       meetTag: 'target attention', budget: 'online · ~500 items',
+      step: 'From static vectors: a person likes both bowls and blankets, so let each candidate item weigh the history its own way.',
       lead: 'A person is more than one fixed summary. So read their history, with the item in mind.',
       how: 'The person is their history, read in order. The item being scored decides which parts of the history matter.',
       good: 'The person is no longer one fixed summary. Someone who looked at bowls and at blankets is read one way for a mug and another way for a scarf.',
@@ -68,6 +86,7 @@
       use: 'the ranking stage' },
     { id: 'cross', name: 'Feature crosses', tag: 'ranking',
       meetTag: 'learned pairs', budget: 'online · ~500 items',
+      step: 'From Way 7: history misses static facts like location and price, so let a model learn which pairs of facts matter.',
       lead: 'Then there are the facts that are not history: where they live, what the item costs. Let the model learn which pairs of facts matter.',
       how: 'Features of both sides go in side by side, and the model learns which combinations of them matter.',
       good: 'It learns combinations that neither side shows alone, such as this kind of person with this kind of item.',
@@ -80,6 +99,7 @@
   const JOINS = [
     { id: 'seqcross', of: ['seq', 'cross'], name: 'Sequence and crosses in one model', tag: 'unified ranking',
       meetTag: '2025 join · 7 + 8', budget: '1 shared transformer',
+      step: 'From Ways 7 & 8: stop running history and feature crosses as two separate modules; feed both into one transformer.',
       lead: 'From late 2025, two separate ranking modules (history and feature crosses) merge into one transformer.',
       how: 'One model reads the history and crosses the features, where there used to be two modules.',
       good: 'History and facts share one set of weights, so making the model larger helps both together.',
@@ -215,6 +235,6 @@
   const link = (p) => p.id ? 'https://arxiv.org/abs/' + p.id : null;
   const short = (p) => p.short || p.name;
 
-  const api = { LANES, JOINS, THEMES, PAPERS, MONTHS, when, year, dated, link, short };
+  const api = { IDEAL, LANES, JOINS, THEMES, PAPERS, MONTHS, when, year, dated, link, short };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Papers = api;
 })(typeof window !== 'undefined' ? window : globalThis);

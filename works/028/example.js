@@ -203,7 +203,44 @@
     return { w, cs, seqScore: w.score, crossScore: crossSum, jointScore, score: r2(w.score + crossSum + jointScore) };
   };
 
+  // ---- 0: human ideal order for the current search, clicks and facts
+  const IDEAL_MAP = {
+    '1:mug': [
+      ['A', 'Right color, right thing, under $30, ships from the US.'],
+      ['B', 'Means “blue mug” in other words; $34, from the UK.'],
+      ['C', 'Right thing, wrong color; $42.'],
+      ['D', 'Right color, wrong thing (matches Blanket in history).'],
+      ['E', 'Tableware, neither blue nor a mug.'],
+    ],
+    '0:mug': [
+      ['A', 'A mug, under $30, ships from the US.'],
+      ['C', 'A mug, ships from the US; $42.'],
+      ['B', 'A cup (same kind of item); $34, from the UK.'],
+      ['E', 'Tableware, not a mug.'],
+      ['D', 'Wrong kind of item for a mug search.'],
+    ],
+    '1:scarf': [
+      ['D', 'Right color, right thing, under $30, ships from the US.'],
+      ['A', 'Right color, wrong thing; fits tableware history.'],
+      ['B', 'Close color (“navy”), wrong thing; $34.'],
+      ['C', 'Neither blue nor a scarf; popular tableware.'],
+      ['E', 'Neither blue nor a scarf.'],
+    ],
+    '0:scarf': [
+      ['D', 'A scarf, under $30, ships from the US.'],
+      ['A', 'Not a scarf, though they buy tableware under $30.'],
+      ['C', 'Not a scarf; popular tableware from the US.'],
+      ['B', 'Not a scarf; $34, from the UK.'],
+      ['E', 'Not a scarf; fewest sales and clicks.'],
+    ],
+  };
+  const idealRows = (S) => IDEAL_MAP[`${S.blue ? 1 : 0}:${S.thing}`].map(([k, why], idx) => ({ it: item(k), rank: idx + 1, why }));
+  const idealRank = (k, S) => idealRows(S).find((r) => r.it.k === k).rank;
+
   const WAYS = {
+    ideal: { reads: 'everything at once: the search, the clicks and the facts', uses: ['q', 'h', 'f'], unit: 'ideal',
+      score: (it, S) => 6 - idealRank(it.k, S),
+      note: 'A person sorts five items in a second because they see the search, the clicks and the facts together. Watch B (Navy stoneware cup) as you step forward: it means the same thing as “blue mug” without sharing a word.' },
     trees: { reads: 'the search, and one fact about them', uses: ['q', 'f2'], unit: 'points',
       score: (it, S) => r2(TREES.reduce((s, t) => s + leafOf(t, it, S)[1], 0)),
       note: 'With these three features the model cannot see that a navy cup answers “blue mug”. Toggle “+ Synonym rule” to see what it takes: a person has to write a rule for every gap. Real systems have hundreds of features, some made by the other seven ways.' },
@@ -237,10 +274,13 @@
 
   const DEFAULT = 'B';
   const fmt = (id, x, S) => {
+    if (id === 'ideal') return '#' + (6 - x);
     if (id === 'graph' && (!S || !(S.alt && S.alt.graph === 'lightgcn'))) return String(x);
     return WAYS[id].fine ? n(x) : n2(x);
   };
-  const order = (id, S) => id === 'list'
+  const order = (id, S) => id === 'ideal'
+    ? idealRows(S).map((r) => r.it)
+    : id === 'list'
     ? shown(S).map((s) => s.it)
     : ITEMS.slice().sort((a, b) => WAYS[id].score(b, S) - WAYS[id].score(a, S));
 
@@ -292,6 +332,6 @@
     </div>`;
   }
 
-  const api = { DIMS, ITEMS, HISTORY, FACTS, THINGS, OTHERS, TREES, WAYS, ALTS, KIND, DEFAULT, maxsim, fresh, query, clicks, leafOf, paths, grid, shown, came, first, chance, weigh, crossed, unified, order, allOrders, working, fmt, n, n2, r2, item, nth, render };
+  const api = { DIMS, ITEMS, HISTORY, FACTS, THINGS, OTHERS, TREES, WAYS, ALTS, KIND, DEFAULT, idealRows, idealRank, maxsim, fresh, query, clicks, leafOf, paths, grid, shown, came, first, chance, weigh, crossed, unified, order, allOrders, working, fmt, n, n2, r2, item, nth, render };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Example = api;
 })(typeof window !== 'undefined' ? window : globalThis);

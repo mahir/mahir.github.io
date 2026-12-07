@@ -6,16 +6,18 @@
   const host = document.getElementById('scene');
   if (!host) return;
 
-  const ALL_WAYS = [...P.LANES, ...P.JOINS];
+  const ALL_WAYS = [P.IDEAL, ...P.LANES, ...P.JOINS];
   const ids = ALL_WAYS.map((l) => l.id);
   const lane = (id) => ALL_WAYS.find((l) => l.id === id);
+  const isIdeal = (id) => id === 'ideal';
   const isJoin = (id) => P.JOINS.some((j) => j.id === id);
-  const wayNum = (id) => isJoin(id) ? '7 + 8' : String(P.LANES.findIndex((l) => l.id === id) + 1);
+  const wayNum = (id) => isIdeal(id) ? '0' : isJoin(id) ? '7 + 8' : String(P.LANES.findIndex((l) => l.id === id) + 1);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let S = E.fresh(), way = ids[0], pick = E.DEFAULT, drawn = null, lastW = 0, lastOrderKey = '', touched = false;
   let genStep = 0, genTimer = 0;
   const RAIL_NAME = {
+    ideal: 'Ideal order',
     trees: 'Hand-made features', dot: 'Dot product', graph: 'Graph', read: 'Read together',
     list: 'Whole list', gen: 'Learned index & gen.', seq: 'Sequence', cross: 'Feature crosses',
     seqcross: 'Sequence + crosses',
@@ -52,7 +54,7 @@
       <svg class="wires" aria-hidden="true"></svg>
       <div class="zone" aria-hidden="true"><span></span></div>
       <p class="hd hd-p">The person</p>
-      <div class="hd hd-m"><div class="nm-row"><p class="nm"></p><span class="meta-badge"></span></div><p class="how"></p><div class="alts" role="group" aria-label="What a paper changed"></div></div>
+      <div class="hd hd-m"><div class="nm-row"><p class="nm"></p><span class="meta-badge"></span></div><p class="step-from"></p><p class="how"></p><div class="alts" role="group" aria-label="What a paper changed"></div></div>
       <p class="hd hd-i">Five items, in this way&rsquo;s order</p>
       <p class="gl gl-q">Searches for</p><p class="gl gl-h">Clicked before, oldest first</p><p class="gl gl-f">About them</p>
       <div class="mech"></div>
@@ -77,11 +79,12 @@
 
   const make = (cls, html) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; floor.appendChild(b); return b; };
 
-  // Build 8 + 1 rail buttons with meeting-point tags
+  // Build 0 (Ideal) + 8 + 1 rail buttons with meeting-point tags
   ALL_WAYS.forEach((l, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'tab-' + l.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'scene');
-    if (isJoin(l.id)) b.className = 'is-join';
+    if (isIdeal(l.id)) b.className = 'is-ideal';
+    else if (isJoin(l.id)) b.className = 'is-join';
     b.innerHTML = `<b>${wayNum(l.id)}</b><span></span><span class="r-sub"></span>`;
     b.children[1].textContent = RAIL_NAME[l.id] || l.name;
     b.children[2].textContent = l.meetTag || l.tag || '';
@@ -108,7 +111,7 @@
   // Right column five ranked item rows
   const row = {};
   E.ITEMS.forEach((it) => {
-    row[it.k] = make('row', `<i class="rk"></i><span class="pic">${ICON[it.k]}</span><span class="nm"><i class="k">${it.k}</i>${it.name}</span><span class="bar"><i></i></span><b class="sc"></b>`);
+    row[it.k] = make('row', `<i class="rk"></i><span class="pic">${ICON[it.k]}</span><span class="nm"><i class="k">${it.k}</i>${it.name}</span><span class="bar"><i></i></span><span class="sc-col"><b class="sc"></b><small class="diff"></small></span>`);
     row[it.k].addEventListener('click', () => { pick = it.k; touched = true; clearGenAnim(); if (A) A.click(); paint(false); });
   });
   $('.again').addEventListener('click', () => { S = E.fresh(); pick = E.DEFAULT; touched = true; clearGenAnim(); if (A) A.click(); paint(false); });
@@ -128,6 +131,12 @@
       clearGenAnim();
       if (A) A.click();
       paint(false);
+      return;
+    }
+    // Step button inside Ideal view to jump into Way 1
+    const goWay = e.target.closest('button[data-go-way]');
+    if (goWay) {
+      open(goWay.dataset.goWay);
       return;
     }
     // Way 6 step-through beam decoder button
@@ -207,9 +216,17 @@
     const idx = ids.indexOf(way);
     [...rail.children].forEach((b, k) => { b.setAttribute('aria-selected', String(k === idx)); b.tabIndex = k === idx ? 0 : -1; });
     const alts = E.ALTS[way] || [], alt = alts.find((a) => a.id === S.alt[way]);
-    $('.hd-m .nm').innerHTML = `<b${isJoin(way) ? ' class="j"' : ''}>${wayNum(way)}</b>${L.name}`;
-    $('.hd-m .meta-badge').innerHTML = `<i>${L.meetTag || L.tag}</i> · ${L.budget || ''}`;
+    const order = E.order(way, S);
+    const idealOrd = E.idealRows(S).map((r) => r.it.k);
+    const matches = order.filter((o, i) => idealOrd[i] === o.k).length;
+    $('.hd-m .nm').innerHTML = `<b${isJoin(way) ? ' class="j"' : isIdeal(way) ? ' class="i0"' : ''}>${wayNum(way)}</b>${L.name}`;
+    $('.hd-m .meta-badge').innerHTML = `<i>${L.meetTag || L.tag}</i> · ${L.budget || ''}` +
+      (isIdeal(way) ? '' : ` <span class="vs${matches === 5 ? ' ok' : ''}">· ${matches}/5 match ideal</span>`);
+    const stepEl = $('.hd-m .step-from');
+    stepEl.textContent = L.step || '';
+    stepEl.hidden = !L.step;
     $('.hd-m .how').textContent = alt ? alt.how : L.how;
+    $('.hd-i').textContent = isIdeal(way) ? 'Five items, in ideal order' : 'Five items, in this way’s order';
     altsEl.hidden = !alts.length;
     const src = alt && alt.paper && P.PAPERS.find((p) => p.name === alt.paper || p.short === alt.paper);
     altsEl.innerHTML = alts.length
@@ -271,16 +288,25 @@
     $('.gl-h').classList.toggle('dim', !usesH);
     $('.gl-f').textContent = usesF ? 'About them' : 'About them · not read';
     $('.gl-f').classList.toggle('dim', !usesF);
-    $('.reads').innerHTML = `<b>${isJoin(way) ? 'Way 7 + 8' : 'Way ' + wayNum(way)} reads</b> ${Wy.reads}.`;
+    $('.reads').innerHTML = `<b>${isIdeal(way) ? 'Ideal' : isJoin(way) ? 'Way 7 + 8' : 'Way ' + wayNum(way)} reads</b> ${Wy.reads}.`;
 
     // ---- five ranked rows
-    const order = E.order(way, S), top = Math.max(1e-9, ...E.ITEMS.map((o) => Wy.score(o, S)));
+    const top = Math.max(1e-9, ...E.ITEMS.map((o) => Wy.score(o, S)));
     order.forEach((o, i) => {
       const b = row[o.k], y = R.rows.y + i * R.rows.step;
       place(b, R.rows.x, y, R.rows.w, R.rows.h);
       b.classList.toggle('on', o === it); b.setAttribute('aria-pressed', String(o === it));
       b.querySelector('.rk').textContent = i + 1;
       b.querySelector('.sc').textContent = E.fmt(way, Wy.score(o, S), S);
+      const idRk = idealOrd.indexOf(o.k) + 1;
+      const diffEl = b.querySelector('.diff');
+      if (isIdeal(way) || idRk === i + 1) {
+        diffEl.textContent = '';
+        diffEl.className = 'diff';
+      } else {
+        diffEl.textContent = `ideal #${idRk}`;
+        diffEl.className = 'diff' + (Math.abs(idRk - (i + 1)) >= 2 ? ' far' : '');
+      }
       b.querySelector('.bar i').style.width = Math.round(100 * Math.max(0, Wy.score(o, S)) / top) + '%';
       if (o === it) R.row = { x: R.rows.x, y, w: R.rows.w, h: R.rows.h };
     });
@@ -352,6 +378,27 @@
     const q = E.query(S), qtok = S.blue ? ['q0', 'q1'] : ['q1'];
 
     const DRAW = {
+      ideal() {
+        const rows = E.idealRows(S);
+        const rw = Math.min(mw - 12, 460), rh = sm ? 52 : 50;
+        box('hm', 0.5, 0.055, Math.min(mw - 8, 340), 30, 'reads search, clicks and facts together', 'blk meet');
+        qtok.forEach((key) => lead(key, 'hm', 'hot', 1.7, 'l', '', true));
+        E.clicks(S).forEach((h) => lead('h' + h, 'hm', '', 1.1, 'l', '', false));
+        E.FACTS.forEach((_, f) => { if (S.facts[f]) lead('f' + f, 'hm', '', 1.1, 'l', '', false); });
+        rows.forEach((r, i) => {
+          const fy = 0.20 + i * 0.145;
+          const sel = r.it === it;
+          box('id' + i, 0.5, fy, rw, rh,
+            `<span class="ir-rk">#${r.rank}</span><i class="k">${r.it.k}</i><span class="ir-txt"><b>${r.it.name}</b><small>${r.why}</small></span>`,
+            'ideal-row' + (sel ? ' on' : ''), '', `data-pick="${r.it.k}" title="Select ${r.it.name}"`);
+          if (sel) fromRow('id' + i, 'hot');
+        });
+        wire(pt('hm', 'b'), pt('id0', 't'), 'hot', 'v');
+        box('res', 0.5, 0.935, Math.min(mw, 500), sm ? 58 : 44,
+          `<span>5 items take a second. 10M need a shortcut.</span><button type="button" class="step-go" data-go-way="trees">Try 1. Hand-made features →</button>`, 'res');
+        zone(['id0', 'id4'], 'Human judgment: all signals at once');
+      },
+
       trees() {
         worked(); chip();
         const fx = sm ? [0.17, 0.5, 0.83] : [0.16, 0.48, 0.82], fw = sm ? 114 : 172, fh = sm ? 82 : 66, sp = sm ? 32 : 48;
@@ -656,7 +703,9 @@
     zoneEl.classList.toggle('flip', meet.x + 14 + meet.label.length * 6.5 > W);
 
     const w = E.working(way, it, S);
-    say.textContent = `${L.name}. ${it.name}: ${w ? w[0] + ' = ' + w[1] : Wy.score(it, S) + ' paths'}. Place ${order.indexOf(it) + 1} of 5.`;
+    say.textContent = isIdeal(way)
+      ? `Ideal order. ${it.name}: place ${order.indexOf(it) + 1} of 5.`
+      : `${L.name}. ${it.name}: ${w ? w[0] + ' = ' + w[1] : Wy.score(it, S) + ' paths'}. Place ${order.indexOf(it) + 1} of 5.`;
     if (drawn !== way && ledger) tell();
     drawn = way;
     const orderKey = order.map((o) => o.k).join('');
@@ -731,7 +780,7 @@
         <p class="ledger-lead"></p>
         <div class="ledger-nav">
           <button type="button" data-to="${i - 1}" ${prevL ? '' : 'disabled'}>← ${prevL ? `${wayNum(prevL.id)}. ${prevL.name}` : 'Start'}</button>
-          ${nextL ? `<button type="button"${isJoin(nextL.id) ? ' class="end"' : ''} data-to="${i + 1}">${wayNum(nextL.id)}. ${isJoin(nextL.id) ? 'The 2025 join' : nextL.name} →</button>` : '<a class="end" href="#h-funnel">How a system stacks them →</a>'}
+          ${nextL ? `<button type="button"${isJoin(nextL.id) || isIdeal(way) ? ' class="end"' : ''} data-to="${i + 1}">${wayNum(nextL.id)}. ${isJoin(nextL.id) ? 'The 2025 join' : nextL.name} →</button>` : '<a class="end" href="#h-funnel">How a system stacks them →</a>'}
         </div>
       </div>
       <div class="ledger-grid">${fact('Good at', L.good)}${fact('Where it stops', L.stops)}${fact('Further down this lane', L.then)}${fact('Usual place', L.use)}</div>
@@ -741,6 +790,7 @@
     [L.good, L.stops, L.then, use].filter(Boolean).forEach((t, k) => { ledger.querySelectorAll('.ledger-grid p')[k].textContent = t; });
     ledger.querySelector('.ledger-note span').textContent = E.WAYS[way].note;
     if (ps.length) ledger.querySelector('.ledger-note a').textContent = `${ps.length} papers on the timeline (${P.year(ps[0])}–${P.year(ps[ps.length - 1])}) ↓`;
+    else ledger.querySelector('.ledger-note a').textContent = 'Jump to the 20-year timeline ↓';
     ledger.querySelectorAll('.ledger-nav button').forEach((b) => b.addEventListener('click', () => { open(ids[+b.dataset.to]); if (host.getBoundingClientRect().top < 0) host.scrollIntoView({ block: 'start' }); }));
   }
 
@@ -760,11 +810,13 @@
     paint(change || !!(opts && opts.alt !== undefined));
   }
 
-  // Keyboard shortcuts 1–9 for direct way switching
+  // Keyboard shortcuts: 0 = Ideal, 1–8 = Ways 1–8, 9 = 7 + 8 join
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
-    const n = +e.key;
-    if (n >= 1 && n <= ids.length) open(ids[n - 1]);
+    if (e.key >= '0' && e.key <= '9') {
+      const n = +e.key;
+      if (n < ids.length) open(ids[n]);
+    }
   });
 
   const named = (hash) => { const m = /^#way-(\w+)$/.exec(hash || ''); return m && ids.includes(m[1]) ? m[1] : null; };
