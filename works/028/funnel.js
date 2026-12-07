@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank.
+// No. 028 · Eight ways to rank.
 // 1) Four one-click guided provocations + live Rank-Shift Bump Chart across all 9 ways.
 // 2) Act II: The Working System Funnel (2019–2024 4-stage pipeline vs 2025–2026 unified collapse).
 (function () {
@@ -39,7 +39,7 @@
         id: 'din',
         label: 'One person, two summaries',
         run() { Sc.set('seq', { fresh: true, pick: 'D', alt: null }); },
-        text: 'In Way 7, the candidate item re-weighs the person: pick D (scarf) and Blanket jumps to 72%; pick B (cup) and Bowl + Plate take over.',
+        text: 'In Way 7, the candidate item re-weighs the person: pick D (scarf) and Blanket jumps to 61%; pick B (cup) and Bowl + Plate take 72%.',
         actions: [
           { label: 'Switch to B (cup)', fn: () => Sc.set('seq', { pick: 'B', alt: null }) },
           { label: 'Compare Before DIN', fn: () => Sc.set('seq', { pick: 'D', alt: 'flat' }) },
@@ -49,7 +49,7 @@
         id: 'join',
         label: 'When 2025 merges two lanes',
         run() { Sc.set('seqcross', { fresh: true, pick: 'B' }); },
-        text: 'Late-2025 models like OneTrans feed both click history and static facts into one transformer. Toggle any click or fact on the left to move one unified score.',
+        text: 'Late-2025 models like OneTrans feed both click history and static facts into one transformer, letting both streams interact. Toggle any click or fact on the left to move one unified score.',
         actions: [
           { label: 'Jump to OneTrans on timeline ↓', fn: () => { const el = document.getElementById('h-time'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } },
         ],
@@ -88,11 +88,11 @@
     cmpBtn.type = 'button';
     cmpBtn.className = 'cmp-toggle';
     cmpBtn.setAttribute('aria-pressed', 'false');
-    cmpBtn.textContent = 'Compare all 9 ways';
+    cmpBtn.textContent = 'Compare all ways';
     cmpBtn.addEventListener('click', () => {
       cmpOpen = !cmpOpen;
       cmpBtn.setAttribute('aria-pressed', String(cmpOpen));
-      cmpBtn.textContent = cmpOpen ? 'Hide comparison' : 'Compare all 9 ways';
+      cmpBtn.textContent = cmpOpen ? 'Hide comparison' : 'Compare all ways';
       cmpPanel.hidden = !cmpOpen;
       if (A) A.click();
       if (cmpOpen) renderCompare(Sc.state());
@@ -175,8 +175,8 @@
       const picked = E.item(pick);
       cmpPanel.innerHTML = `
         <div class="cmp-head">
-          <h3>Same person, nine orders — tracing <span style="color:var(--hot)">${picked.k} · ${picked.name}</span></h3>
-          <p>Click any line to trace another item, click any column to open that way, or change the person on the left to bend all nine at once.</p>
+          <h3>Same person, all ways (8 + join) — tracing <span style="color:var(--hot)">${picked.k} · ${picked.name}</span></h3>
+          <p>Click any line to trace another item, click any column to open that way, or change the person on the left to bend every order at once.</p>
         </div>
         <div class="cmp-svg-wrap">
           <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bump chart comparing item rankings across all nine ways">${cols}${ranks}${lines}</svg>

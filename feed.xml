@@ -5,8 +5,17 @@
   <link href="https://mahiryavuz.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://mahiryavuz.com/" rel="alternate" type="text/html"/>
   <id>https://mahiryavuz.com/</id>
-  <updated>2026-12-06T12:00:00Z</updated>
+  <updated>2026-12-07T12:00:00Z</updated>
   <author><name>Mahir Yavuz</name><uri>https://mahiryavuz.com/</uri></author>
+  <entry>
+    <title>No. 028 · Eight ways to rank</title>
+    <link href="https://mahiryavuz.com/works/028/" rel="alternate" type="text/html"/>
+    <link href="https://mahiryavuz.com/works/028/og.jpg" rel="enclosure" type="image/jpeg"/>
+    <id>https://mahiryavuz.com/works/028/</id>
+    <published>2026-12-07T12:00:00Z</published>
+    <updated>2026-12-07T12:00:00Z</updated>
+    <summary>Eight ways a ranking model brings a person and an item together—plus the late-2025 join where sequence and feature crosses merge into one transformer—worked through live on the same five-item shop alongside a working-system funnel and 88 papers from 2005 to 2026.</summary>
+  </entry>
   <entry>
     <title>No. 027 · One gift, four memories</title>
     <link href="https://mahiryavuz.com/works/027/" rel="alternate" type="text/html"/>

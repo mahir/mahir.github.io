@@ -118,6 +118,10 @@ window.Works = (() => {
       n: 27, title: 'One gift, four memories', date: '2026-12-06', medium: 'Interactive WebGL and recommender simulation',
       about: 'Five thousand made-up listings arranged in six neighborhoods around a hollow middle of generic items. Browse in one neighborhood and buy one birthday gift on the opposite side, then compare four recommender memory designs—average pooling, next-action recency, multi-interest pockets and a fading short-term detour—over fourteen days, when you actually adopt a dog, and when you tell the shop it was a gift.',
     },
+    {
+      n: 28, title: 'Eight ways to rank', date: '2026-12-07', medium: 'Interactive diagrams, live arithmetic and a 20-year paper timeline',
+      about: 'Eight ways a ranking model brings a person and an item together—plus the late-2025 join where sequence and feature crosses merge into one transformer—worked through live on the same five-item shop alongside a working-system funnel and 88 papers from 2005 to 2026.',
+    },
   ];
 
   const pad = (x, w) => String(x).padStart(w, '0');

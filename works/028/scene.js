@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank. The scene: the person on one side, the five items on the other,
+// No. 028 · Eight ways to rank. The scene: the person on one side, the five items on the other,
 // and a bespoke visual instrument for each of the eight ways — plus the 2025 join (7 + 8) — in the
 // space between them. Every number is computed live by example.js.
 (function () {
@@ -13,8 +13,13 @@
   const wayNum = (id) => isJoin(id) ? '7 + 8' : String(P.LANES.findIndex((l) => l.id === id) + 1);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let S = E.fresh(), way = ids[0], pick = E.DEFAULT, drawn = null, lastW = 0, lastOrderKey = '';
+  let S = E.fresh(), way = ids[0], pick = E.DEFAULT, drawn = null, lastW = 0, lastOrderKey = '', touched = false;
   let genStep = 0, genTimer = 0;
+  const RAIL_NAME = {
+    trees: 'Hand-made features', dot: 'Dot product', graph: 'Graph', read: 'Read together',
+    list: 'Whole list', gen: 'Learned index & gen.', seq: 'Sequence', cross: 'Feature crosses',
+    seqcross: 'Sequence + crosses',
+  };
 
   // ---- small icons for the five items and five earlier clicks
   const mug = (c, speck) => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 10h18v17a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4z" fill="${c}"/><path d="M26 15h3a4.5 4.5 0 0 1 0 9h-3" fill="none" stroke="${c}" stroke-width="3"/>${speck ? '<g fill="#5d564a"><circle cx="13" cy="16" r="1"/><circle cx="19" cy="14" r=".9"/><circle cx="22" cy="20" r="1"/><circle cx="14" cy="23" r=".9"/><circle cx="19" cy="26" r="1"/></g>' : ''}</svg>`;
@@ -62,6 +67,7 @@
   altsEl.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     S.alt[way] = b.dataset.alt || null;
+    touched = true;
     if (A) A.click();
     clearGenAnim();
     paint(true);
@@ -77,7 +83,7 @@
     b.type = 'button'; b.id = 'tab-' + l.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'scene');
     if (isJoin(l.id)) b.className = 'is-join';
     b.innerHTML = `<b>${wayNum(l.id)}</b><span></span><span class="r-sub"></span>`;
-    b.children[1].textContent = isJoin(l.id) ? 'Sequence + crosses' : l.name;
+    b.children[1].textContent = RAIL_NAME[l.id] || l.name;
     b.children[2].textContent = l.meetTag || l.tag || '';
     b.addEventListener('click', () => open(l.id));
     b.addEventListener('keydown', (e) => {
@@ -94,18 +100,18 @@
   tok.q1 = make('tok word', `<span></span>${SWAP}`);
   E.HISTORY.forEach((h, i) => { tok['h' + i] = make('tok seen', `${SEEN[i]}<span>${h.name}</span><em></em>`); });
   E.FACTS.forEach((f, i) => { tok['f' + i] = make('tok fact', `<span>${f}</span>`); });
-  tok.q0.addEventListener('click', () => { S.blue = !S.blue; if (A) A.click(); paint(false); });
-  tok.q1.addEventListener('click', () => { S.thing = E.THINGS[(E.THINGS.indexOf(S.thing) + 1) % E.THINGS.length]; if (A) A.click(); paint(false); });
-  E.HISTORY.forEach((h, i) => tok['h' + i].addEventListener('click', () => { S.clicks[i] = !S.clicks[i]; if (A) A.click(); paint(false); }));
-  E.FACTS.forEach((f, i) => tok['f' + i].addEventListener('click', () => { S.facts[i] = !S.facts[i]; if (A) A.click(); paint(false); }));
+  tok.q0.addEventListener('click', () => { S.blue = !S.blue; touched = true; if (A) A.click(); paint(false); });
+  tok.q1.addEventListener('click', () => { S.thing = E.THINGS[(E.THINGS.indexOf(S.thing) + 1) % E.THINGS.length]; touched = true; if (A) A.click(); paint(false); });
+  E.HISTORY.forEach((h, i) => tok['h' + i].addEventListener('click', () => { S.clicks[i] = !S.clicks[i]; touched = true; if (A) A.click(); paint(false); }));
+  E.FACTS.forEach((f, i) => tok['f' + i].addEventListener('click', () => { S.facts[i] = !S.facts[i]; touched = true; if (A) A.click(); paint(false); }));
 
   // Right column five ranked item rows
   const row = {};
   E.ITEMS.forEach((it) => {
     row[it.k] = make('row', `<i class="rk"></i><span class="pic">${ICON[it.k]}</span><span class="nm"><i class="k">${it.k}</i>${it.name}</span><span class="bar"><i></i></span><b class="sc"></b>`);
-    row[it.k].addEventListener('click', () => { pick = it.k; clearGenAnim(); if (A) A.click(); paint(false); });
+    row[it.k].addEventListener('click', () => { pick = it.k; touched = true; clearGenAnim(); if (A) A.click(); paint(false); });
   });
-  $('.again').addEventListener('click', () => { S = E.fresh(); pick = E.DEFAULT; clearGenAnim(); if (A) A.click(); paint(false); });
+  $('.again').addEventListener('click', () => { S = E.fresh(); pick = E.DEFAULT; touched = true; clearGenAnim(); if (A) A.click(); paint(false); });
 
   function clearGenAnim() {
     if (genTimer) { clearInterval(genTimer); genTimer = 0; }
@@ -118,6 +124,7 @@
     const pickEl = e.target.closest('[data-pick]');
     if (pickEl && E.item(pickEl.dataset.pick)) {
       pick = pickEl.dataset.pick;
+      touched = true;
       clearGenAnim();
       if (A) A.click();
       paint(false);
@@ -142,6 +149,7 @@
     const sl = e.target.closest('input[data-same-range]');
     if (sl) {
       S.same = E.r2(+sl.value);
+      touched = true;
       paint(false);
     }
   });
@@ -208,14 +216,15 @@
       ? '<span>A paper’s change</span>' + [{ id: '', label: 'The way, plain' }, ...alts].map((a) => `<button type="button" data-alt="${a.id}" aria-pressed="${(S.alt[way] || '') === a.id}">${a.label}</button>`).join('') + (src && P.link(src) ? `<a href="${P.link(src)}">${P.short(src)} on arXiv</a>` : '')
       : '';
 
-    let mx, my, mw, mh, H;
+    let mx, my, mw, mh, H, gutterX = 0;
     const rect = (id, el, x, y, w, h) => { R[id] = { x, y, w, h }; place(el, x, y, w, h); };
     if (wide) {
       const pw = full ? 236 : 200, iw = full ? Math.round(Math.min(350, Math.max(300, W * 0.25))) : 264, gap = full ? Math.round(Math.min(64, Math.max(28, W * 0.035))) : 24;
       mx = pw + gap; mw = W - pw - iw - 2 * gap;
+      gutterX = pw + gap * 0.45;
       place($('.hd-m'), mx, 0, full ? mw : W - mx);
       const hdH = Math.ceil($('.hd-m').offsetHeight);
-      my = Math.max(146, hdH + 20); mh = 516; H = my + mh + (full ? 8 : 42);
+      my = Math.max(136, hdH + 14); mh = 488; H = my + mh + (full ? 8 : 38);
       const top = full ? 44 : my + 4;
       place($('.hd-p'), 0, 0, pw); place($('.hd-i'), W - iw, top - 44 + (full ? 0 : 18), iw);
       place($('.gl-q'), 0, 44, pw); rect('q0', tok.q0, 0, 66, full ? 96 : 84, 36); rect('q1', tok.q1, full ? 104 : 90, 66, full ? 132 : 110, 36);
@@ -255,6 +264,13 @@
       b.classList.toggle('idle', !u); b.classList.toggle('off', !on[key]); b.disabled = !u;
       if (key !== 'q1') b.setAttribute('aria-pressed', String(!!on[key]));
     });
+    const usesQ = Wy.uses.includes('q'), usesH = Wy.uses.includes('h'), usesF = Wy.uses.includes('f') || Wy.uses.includes('f2');
+    $('.gl-q').textContent = usesQ ? 'Searches for' : 'Searches for · not read';
+    $('.gl-q').classList.toggle('dim', !usesQ);
+    $('.gl-h').textContent = usesH ? 'Clicked before, oldest first' : 'Clicked before · not read';
+    $('.gl-h').classList.toggle('dim', !usesH);
+    $('.gl-f').textContent = usesF ? 'About them' : 'About them · not read';
+    $('.gl-f').classList.toggle('dim', !usesF);
     $('.reads').innerHTML = `<b>${isJoin(way) ? 'Way 7 + 8' : 'Way ' + wayNum(way)} reads</b> ${Wy.reads}.`;
 
     // ---- five ranked rows
@@ -271,7 +287,7 @@
 
     // ---- middle instrument helpers
     const nodes = [], wires = [], go = enter && !still.matches;
-    const delay = (y) => go ? Math.round(70 + Math.max(0, Math.min(1, (y - my) / mh)) * 460) : 0;
+    const delay = (y) => go ? Math.round(40 + Math.max(0, Math.min(1, (y - my) / mh)) * 220) : 0;
     const box = (id, fx, fy, w, h, html, cls, style, attrs) => {
       const x = Math.max(mx, Math.min(mx + mw - w, mx + fx * mw - w / 2)), y = my + fy * mh - h / 2;
       R[id] = { x, y, w, h };
@@ -295,6 +311,24 @@
     };
     const lead = (key, id, cls, sw, side, extraAttr, pulse) => {
       if (!wide) return wire(pt(key, 'b'), pt(id, 't'), cls, 'v', sw, extraAttr, pulse);
+      // Keep wires from the search tokens (above my) strictly inside the empty gutter so they never cross .hd-m
+      if ((key === 'q0' || key === 'q1') && R[id].y > my - 8) {
+        const [x2, y2] = pt(id, 'l');
+        const gx = key === 'q0' ? gutterX - 5 : gutterX + 5;
+        const r = 10;
+        let d;
+        if (key === 'q0') {
+          const [sx, sy] = pt(key, 'b'), yMid = sy + 11;
+          d = `M${sx.toFixed(1)} ${sy.toFixed(1)}L${sx.toFixed(1)} ${(yMid - 5).toFixed(1)}Q${sx.toFixed(1)} ${yMid.toFixed(1)} ${(sx + 6).toFixed(1)} ${yMid.toFixed(1)}L${(gx - r).toFixed(1)} ${yMid.toFixed(1)}Q${gx.toFixed(1)} ${yMid.toFixed(1)} ${gx.toFixed(1)} ${(yMid + r).toFixed(1)}L${gx.toFixed(1)} ${(y2 - r).toFixed(1)}Q${gx.toFixed(1)} ${y2.toFixed(1)} ${(gx + r).toFixed(1)} ${y2.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else {
+          const [sx, sy] = pt(key, 'r');
+          d = `M${sx.toFixed(1)} ${sy.toFixed(1)}L${(gx - r).toFixed(1)} ${sy.toFixed(1)}Q${gx.toFixed(1)} ${sy.toFixed(1)} ${gx.toFixed(1)} ${(sy + r).toFixed(1)}L${gx.toFixed(1)} ${(y2 - r).toFixed(1)}Q${gx.toFixed(1)} ${y2.toFixed(1)} ${(gx + r).toFixed(1)} ${y2.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        }
+        const z = /hot/.test(cls || '') ? 2 : /lit/.test(cls || '') ? 1 : 0;
+        wires.push([z, `<path class="w ${cls || ''}" pathLength="1" style="--d:${delay(y2)}ms${sw ? `;stroke-width:${sw.toFixed(1)}px` : ''}" ${extraAttr || ''} d="${d}"/>`]);
+        if (pulse && !still.matches) wires.push([3, `<path class="w pulse" pathLength="1" d="${d}"/>`]);
+        return;
+      }
       const far = R[id].x + R[id].w / 2 > mx + mw * 0.34, above = R[key].y + R[key].h / 2 < R[id].y;
       const top = side ? side === 't' : far && above;
       wire(pt(key, 'r'), pt(id, top ? 't' : 'l'), cls, top ? 'hv' : 'h', sw, extraAttr, pulse);
@@ -312,7 +346,7 @@
     const worked = () => { const w = E.working(way, it, S); result(`<span>${w[0]} =</span> <b>${w[1]}</b>`); };
     let meet = null;
     const zone = (list, label) => {
-      const rs = list.map((id) => R[id]), x0 = Math.min(...rs.map((r) => r.x)) - 12, y0 = Math.min(...rs.map((r) => r.y)) - 12;
+      const rs = list.map((id) => R[id]), x0 = Math.min(...rs.map((r) => r.x)) - 12, y0 = Math.min(...rs.map((r) => r.y)) - 16;
       meet = { x: x0, y: y0, w: Math.max(...rs.map((r) => r.x + r.w)) + 12 - x0, h: Math.max(...rs.map((r) => r.y + r.h)) + 12 - y0, label };
     };
     const q = E.query(S), qtok = S.blue ? ['q0', 'q1'] : ['q1'];
@@ -342,8 +376,9 @@
       },
 
       dot() {
-        worked(); chip();
+        worked();
         if (S.alt.dot === 'colbert') {
+          chip();
           const m = E.maxsim(it, S), cols = it.words.length, rows = q.words.length, cwd = sm ? 66 : 96, chh = 44, gx = sm ? 0.6 : 0.56, gy = 0.52;
           const colx = (c) => gx + (c - (cols - 1) / 2) * (cwd + 4) / mw, rowy = (r) => gy + (r - (rows - 1) / 2) * (chh + 4) / mh, all = [];
           it.words.forEach((w, c) => { box('c' + c, colx(c), rowy(0) - (chh / 2 + 24) / mh, cwd, 28, w, 'word interactive', '', `data-cw="${c}"`); wire(pt('it', 'b'), pt('c' + c, 't'), '', 'v'); all.push('c' + c); });
@@ -359,8 +394,9 @@
           return;
         }
         // Bespoke 2D Semantic Vector Plane + live 3-number dot product below
+        chip(sm ? 0.5 : undefined, sm ? 0.04 : undefined);
         const times = q.v.map((x, i) => E.r2(x * it.v[i]));
-        const pw = sm ? Math.min(mw - 12, 320) : Math.min(mw * 0.68, 360), ph = 196;
+        const pw = sm ? Math.min(mw - 12, 320) : Math.min(mw * 0.68, 360), ph = sm ? 170 : 182;
         // Domain padded (-0.14..1.14) so pins at 0 or 1 have generous breathing room from axes
         const padL = 34, padR = 24, padT = 26, padB = 30, iw = pw - padL - padR, ih = ph - padT - padB;
         const sx = (v) => padL + ((v + 0.14) / 1.28) * iw;
@@ -395,10 +431,10 @@
           <text x="${qLblX.toFixed(1)}" y="${qLblY.toFixed(1)}" text-anchor="${q.v[1] > 0.4 ? 'start' : 'end'}" fill="#ffa075" font-weight="600">search</text>
           ${pins}
         </svg>`;
-        box('plane', 0.48, 0.30, pw, ph, planeSvg, 'plane');
-        text('pl', 0.48, 0.535, Math.min(mw, 350), 'items sit pre-indexed in space (click any pin) · search rotates live');
+        box('plane', sm ? 0.5 : 0.48, 0.305, pw, ph, planeSvg, 'plane');
+        text('pl', sm ? 0.5 : 0.48, sm ? 0.53 : 0.53, Math.min(mw, 350), 'items sit pre-indexed in space (click any pin) · search rotates live');
         qtok.forEach((key) => lead(key, 'plane', 'hot', 0, 'l', '', true));
-        wire(pt('it', 'b'), pt('plane', 't'), '', 'v');
+        if (!sm) wire(pt('it', 'b'), pt('plane', 't'), '', 'v');
 
         cellRow('qc', 0.22, 0.62, q.v);
         cellRow('ic', 0.78, 0.62, it.v);
@@ -420,21 +456,21 @@
         } else {
           result(count === 0 ? '<span>No path reaches it (cold start)</span>' : `<b>${count}</b> <span>path${count === 1 ? '' : 's'} of three steps reach${count === 1 ? 'es' : ''} it</span>`);
         }
-        text('gl', 0.5, 0.21, sm ? 260 : 360, lgcn ? 'hover a shopper · each vote normalized by how busy they are' : 'hover a shopper · taste hops from your clicks through neighbors');
+        text('gl', 0.5, 0.045, sm ? 290 : 380, lgcn ? 'hover a shopper · each vote normalized by how busy they are' : 'hover a shopper · taste hops from your clicks through neighbors', 'pill');
         const px = [0.22, 0.5, 0.78], ix = [0.1, 0.3, 0.5, 0.7, 0.9];
         E.OTHERS.forEach((o, p) => {
           const hit = hot.find((h) => h.p === p);
-          box('p' + p, px[p], 0.37, 38, 38, WHO, 'who' + (hit ? ' on' : ''), '', `data-shopper="${p}" title="${o.name}"`);
-          text('pl' + p, px[p], 0.455, 96, lgcn && hit ? `+${E.n(hit.norm)}` : o.name, hit ? 'tiny strong' : 'tiny');
+          box('p' + p, px[p], 0.39, 38, 38, WHO, 'who' + (hit ? ' on' : ''), '', `data-shopper="${p}" title="${o.name}"`);
+          text('pl' + p, px[p], 0.29, 86, lgcn && hit ? `+${E.n(hit.norm)}` : o.name, (hit ? 'tiny strong' : 'tiny') + ' pill');
         });
         E.ITEMS.forEach((o, i) => {
           const reach = E.paths(o, S).length > 0;
           letter('i' + o.k, ix[i], 0.72, o, reach ? '' : 'cold');
-          if (!reach) text('icold' + o.k, ix[i], 0.805, 76, 'cold start', 'tiny');
+          if (!reach) text('icold' + o.k, ix[i], 0.805, 76, 'cold start', 'tiny pill');
         });
         E.OTHERS.forEach((o, p) => {
           const live = hot.some((h) => h.p === p);
-          o.shares.filter((h) => S.clicks[h]).forEach((h) => lead('h' + h, 'p' + p, live ? 'hot' : '', 0, 't', `data-p="${p}"`, live));
+          o.shares.filter((h) => S.clicks[h]).forEach((h) => lead('h' + h, 'p' + p, live ? 'hot' : '', 0, 'l', `data-p="${p}"`, live));
           [...o.clicked].forEach((k) => wire(pt('p' + p, 'b'), pt('i' + k, 't'), live && k === it.k ? 'hot' : '', 'v', 0, `data-p="${p}"`, live && k === it.k));
         });
         wire(pt('i' + it.k, 'b'), pt('res', 't'), 'lit', 'v');
@@ -515,8 +551,11 @@
             tree.push('t' + key);
             const a = pt(up, 'b'), b = pt('t' + key, 't'), len = Math.hypot(b[0] - a[0], b[1] - a[1]), side = b[0] < a[0] ? -1 : 1;
             wire(a, b, hit ? 'hot' : '', '', 0, '', hit && (!genStep || genStep === d));
-            const lxp = (a[0] + b[0]) / 2 + side * (b[1] - a[1]) / len * 18, lyp = (a[1] + b[1]) / 2 - Math.abs(b[0] - a[0]) / len * 11;
-            box('c' + key, (lxp - mx) / mw, (lyp - my) / mh, 40, 16, E.n(p), 'txt tiny' + (hit ? ' strong' : ''));
+            const tFrac = (d === 1 && key === '5') ? (sm ? 0.72 : 0.62) : (d === 1 && key === '8') ? (sm ? 0.34 : 0.42) : 0.5;
+            const perp = (d === 1 && key === '5') ? (sm ? -14 : 12) : (d === 1 && key === '8') ? (sm ? 16 : 18) : side * (sm ? 12 : 18);
+            const lxp = a[0] + (b[0] - a[0]) * tFrac + perp * (b[1] - a[1]) / len;
+            const lyp = a[1] + (b[1] - a[1]) * tFrac - Math.abs(b[0] - a[0]) / len * (sm ? 4 : 10);
+            box('c' + key, (lxp - mx) / mw, (lyp - my) / mh, sm ? 36 : 40, 16, E.n(p), 'txt tiny pill' + (hit ? ' strong' : ''));
           }
           letter('i' + o.k, lx[i], Y[4], o);
           wire(pt('t' + o.code.join(''), 'b'), pt('i' + o.k, 't'), o === it ? 'hot' : '');
@@ -529,29 +568,32 @@
           box('gctl', 0.5, 0.83, 250, 30, `<button type="button" data-genstep="1">Step code: ${it.code.join(' → ')}</button>`, 'ctl');
         }
         wire(pt('i' + it.k, 'b'), pt('res', 't'), 'lit', 'v');
-        E.HISTORY.forEach((h, i) => { notes['h' + i] = 'code ' + h.c + '…'; });
+        E.HISTORY.forEach((h, i) => { notes['h' + i] = h.c + '-·-·'; });
         zone(tree, limits ? 'Tree cap: siblings split one branch budget' : 'The model writes the item’s code');
       },
 
       seq() {
         worked(); chip();
         const w = E.weigh(it, S), tw = sm ? 160 : 196, flat = S.alt.seq === 'flat', sim = S.alt.seq === 'sim';
-        box('wg', 0.22, 0.2, sm ? 156 : 196, 34, flat ? 'every click counts the same' : sim ? 'searched, then weighed' : 'weighed by the item', flat ? 'blk' : 'blk meet');
+        box('wg', 0.22, 0.225, sm ? 156 : 196, 34, flat ? 'every click counts the same' : sim ? 'searched, then weighed' : 'weighed by the item', flat ? 'blk' : 'blk meet');
         w.kept.forEach((h) => {
           const sw = flat ? 1.2 : 1.1 + 7.5 * w.w[h];
           lead('h' + h, 'wg', flat ? '' : 'hot', sw, null, '', !flat && w.w[h] >= 0.25);
         });
         E.HISTORY.forEach((h, i) => { if (S.clicks[i]) notes['h' + i] = w.kept.includes(i) ? Math.round(100 * w.w[i]) + '%' : 'left out'; });
-        if (!flat) wire(pt('it', 'l'), pt('wg', 'r'), 'hot', 'h', 2, '', true);
-        text('ql', 0.22, 0.34, tw, 'the person, read for this item'); text('il', 0.8, 0.345, tw, 'the item, as numbers');
-        cellRow('qc', 0.22, 0.45, w.person); cellRow('ic', 0.8, 0.455, it.v); cellRow('pc', 0.5, 0.71, w.times, 'meet');
+        if (!flat) {
+          const a = pt('it', 'b'), b = pt('wg', 'r');
+          wire([a[0] - 28, a[1]], [b[0], b[1] + 5], 'hot', 'hv', 2, '', true);
+        }
+        text('ql', 0.22, 0.355, tw, 'the person, read for this item'); text('il', 0.8, 0.355, tw, 'the item, as numbers');
+        cellRow('qc', 0.22, 0.46, w.person); cellRow('ic', 0.8, 0.46, it.v); cellRow('pc', 0.5, 0.71, w.times, 'meet');
         text('dl', 0.5, 0.80, 230, E.DIMS.join(' · '));
         wire(pt('wg', 'b'), pt('ql', 't')); wire(pt('ql', 'b'), pt('qc1', 't'));
         wire(pt('it', 'b'), pt('il', 't')); wire(pt('il', 'b'), pt('ic1', 't'));
         [0, 1, 2].forEach((i) => { wire(pt('qc' + i, 'b'), pt('pc' + i, 't'), 'hot', 'v'); wire(pt('ic' + i, 'b'), pt('pc' + i, 't'), 'hot', 'v'); });
         wire(pt('dl', 'b'), pt('res', 't'), 'lit');
         if (flat) zone(['pc0', 'pc2'], 'Before DIN: they meet only at the last step');
-        else zone(['wg'], sim ? 'SIM: filters history first, then attends' : 'DIN: the item reaches into the history');
+        else zone(['wg'], sim ? 'SIM: filter first, then attend' : 'DIN: the item reaches into history');
       },
 
       cross() {
@@ -587,15 +629,18 @@
         });
         wire(pt('it', 'b'), pt('ut', 't'), 'hot', 'v', 2, '', true);
 
-        // Two synchronized heads read out from the shared backbone
-        const bw = sm ? 132 : 176;
-        box('sh', 0.26, 0.67, bw, 62, `<span>History signal</span><b>+${E.n2(u.seqScore)}</b>`, 'feat meet');
-        box('sc', 0.70, 0.67, bw, 62, `<span>Active crosses (${u.cs.filter((c) => c.on).length}/3)</span><b>+${E.n2(u.crossScore)}</b>`, 'feat meet');
+        // Three synchronized readouts from the shared backbone (history, crosses, and cross-stream interaction)
+        const bw = sm ? 108 : 148;
+        box('sh', sm ? 0.17 : 0.18, 0.67, bw, 62, `<span>History signal</span><b>+${E.n2(u.seqScore)}</b>`, 'feat meet');
+        box('sj', 0.50, 0.67, bw, 62, `<span>Shared (7 × 8)</span><b>+${E.n2(u.jointScore)}</b>`, 'feat' + (u.jointScore > 0 ? ' meet' : ''));
+        box('sc', sm ? 0.83 : 0.82, 0.67, bw, 62, `<span>Crosses (${u.cs.filter((c) => c.on).length}/3)</span><b>+${E.n2(u.crossScore)}</b>`, 'feat' + (u.crossScore > 0 ? ' meet' : ''));
         wire(pt('ut', 'b'), pt('sh', 't'), 'hot', 'v', 1.8, '', true);
-        wire(pt('ut', 'b'), pt('sc', 't'), u.crossScore > 0 ? 'hot' : '', 'v', u.crossScore > 0 ? 1.8 : 1.2, '', u.crossScore > 0);
+        wire(pt('ut', 'b'), pt('sj', 't'), u.jointScore > 0 ? 'hot' : '', 'v', u.jointScore > 0 ? 2 : 1.1, '', u.jointScore > 0);
+        wire(pt('ut', 'b'), pt('sc', 't'), u.crossScore > 0 ? 'hot' : '', 'v', u.crossScore > 0 ? 1.8 : 1.1, '', u.crossScore > 0);
         wire(pt('sh', 'b'), pt('res', 't'), 'lit', 'v');
+        wire(pt('sj', 'b'), pt('res', 't'), u.jointScore > 0 ? 'hot' : 'lit', 'v');
         wire(pt('sc', 'b'), pt('res', 't'), 'lit', 'v');
-        zone(['ut', 'sh', 'sc'], 'Late 2025: Lanes 7 + 8 merge inside one model');
+        zone(['ut', 'sh', 'sj', 'sc'], 'Late 2025: Lanes 7 + 8 meet inside one model');
       },
     };
     DRAW[way]();
@@ -617,6 +662,7 @@
     const orderKey = order.map((o) => o.k).join('');
     if (!laid && lastOrderKey && orderKey !== lastOrderKey && A) A.reorder(true);
     lastOrderKey = orderKey;
+    if (touched) history.replaceState(null, '', stateHash());
     notify();
   }
 
@@ -702,6 +748,7 @@
     if (!ids.includes(id)) return;
     const change = id !== way;
     way = id;
+    touched = true;
     clearGenAnim();
     if (opts && opts.fresh) S = E.fresh();
     if (opts && opts.alt !== undefined) S.alt[id] = opts.alt;
@@ -740,6 +787,7 @@
     onChange: (fn) => { listeners.push(fn); fn({ way, pick, S }); },
   };
 
+  if (new URLSearchParams(location.search).has('bare')) document.documentElement.classList.add('bare');
   const hadHash = loadHash(location.hash);
   paint(true, true);
   if (hadHash) window.addEventListener('load', () => host.scrollIntoView({ block: 'start' }));

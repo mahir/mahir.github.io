@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank. Optional subtle synthesized audio feedback (off by default).
+// No. 028 · Eight ways to rank. Optional subtle synthesized audio feedback (off by default).
 // Short, quiet mechanical ticks and harmonic pings when switching ways, reordering items,
 // stepping through semantic IDs, or scrubbing through twenty years of papers.
 (function (root) {

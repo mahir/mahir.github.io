@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank. The lanes, the papers and the 2026 themes. No DOM in it: it runs in
+// No. 028 · Eight ways to rank. The lanes, the papers and the 2026 themes. No DOM in it: it runs in
 // the page and in node (_static.js writes the lists into index.html from it).
 //
 // A lane is one way of bringing the person (or the query) together with the item. The sorting into
@@ -172,7 +172,7 @@
 
     // ---- sequence
     { in: 'seq', id: '1511.06939', name: 'GRU4Rec', label: 1, d: 'A recurrent network reads a session.' },
-    { in: 'seq', id: '1706.06978', name: 'Deep Interest Network', short: 'DIN', stage: { way: 'seq', alt: 'flat' }, d: 'The candidate item decides which parts of the history matter.' },
+    { in: 'seq', id: '1706.06978', name: 'Deep Interest Network', short: 'DIN', stage: { way: 'seq', alt: null }, d: 'The candidate item decides which parts of the history matter.' },
     { in: 'seq', id: '1808.09781', name: 'SASRec', label: 1, d: 'Self-attention over the history.' },
     { in: 'seq', id: '1904.06690', name: 'BERT4Rec', d: 'Reads the history in both directions.' },
     { in: 'seq', id: '1905.06874', name: 'Behavior Sequence Transformer', d: 'A transformer over the history inside a production ranker.' },

@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank. One made-up search, worked through by each of the eight ways
+// No. 028 · Eight ways to rank. One made-up search, worked through by each of the eight ways
 // plus the late-2025 join (7 + 8: sequence and crosses in one model).
 //
 // Everything in the data below is made up and set by hand: the person, the five items, every number.
@@ -34,7 +34,7 @@
       { id: 'lightgcn', label: 'LightGCN, 2020', paper: 'LightGCN', how: 'Instead of counting raw paths, each neighbor’s vote is divided by how busy that neighbor is — preventing high-click hubs from drowning out sharper tastes.' },
     ],
     list: [
-      { id: 'seq2slate', label: 'Seq2Slate, 2018', paper: 'Seq2Slate', how: 'Builds the list one slot at a time: after picking slot 1, it re-scores the remaining items conditioned on what is already placed.' },
+      { id: 'seq2slate', label: 'Seq2Slate, 2018', paper: 'Seq2Slate', how: 'Builds the list one slot at a time: repeating the immediately previous slot’s kind carries a heavier penalty (1.5×), while separating duplicates with another kind eases it (0.5×).' },
     ],
     gen: [
       { id: 'limits', label: 'Expressiveness Limits, 2026', paper: 'Expressiveness Limits', how: 'Writing a code step by step ties each item to its branch budget: A, B, and C must split branch 3’s probability, while D keeps all of branch 5.' },
@@ -120,14 +120,27 @@
   // ---- way 4: word-by-word cross-attention grid
   const grid = (it, S) => query(S).words.map((q) => it.words.map((w) => PAIRS[q][w] || 0));
 
-  // ---- way 5: whole-list diversity re-ranking
+  // ---- way 5: whole-list diversity re-ranking (+ Seq2Slate adjacent-conditioned decoder)
   const shown = (S) => {
+    const seq2slate = !!(S.alt && S.alt.list === 'seq2slate');
     const left = ITEMS.slice().sort((a, b) => b.came - a.came), out = [];
     while (left.length) {
-      const worth = (it) => r2(it.came - S.same * out.filter((o) => o.it.kind === it.kind).length);
+      const prev = out.length ? out[out.length - 1].it : null;
+      const pen = (it) => {
+        const same = out.filter((o) => o.it.kind === it.kind);
+        if (!seq2slate) return same.map(() => S.same);
+        const adj = prev && prev.kind === it.kind ? 1 : 0;
+        const earlier = same.length - adj;
+        const ps = [];
+        if (adj) ps.push(r2(S.same * 1.5));
+        for (let k = 0; k < earlier; k++) ps.push(r2(S.same * 0.5));
+        return ps;
+      };
+      const worth = (it) => r2(it.came - pen(it).reduce((s, x) => s + x, 0));
       left.sort((a, b) => worth(b) - worth(a) || b.came - a.came);
       const it = left.shift();
-      out.push({ it, worth: worth(it), above: out.filter((o) => o.it.kind === it.kind).map((o) => o.it) });
+      const ps = pen(it);
+      out.push({ it, worth: worth(it), above: out.filter((o) => o.it.kind === it.kind).map((o) => o.it), pens: ps, adj: !!(seq2slate && prev && prev.kind === it.kind) });
     }
     return out;
   };
@@ -181,12 +194,13 @@
 
   // ---- way 7 + 8: OneTrans unified sequence + feature crosses in one model
   const unified = (it, S) => {
-    // Uses standard DIN-style target attention over history + explicit crosses in one token stream
+    // Shared attention over history + static context yields individual signals plus a cross-stream interaction
     const sPlain = Object.assign({}, S, { alt: {} });
     const w = weigh(it, sPlain);
     const cs = CROSSES.map((c, i) => ({ w: c.w, item: c.item(it), on: S.facts[i] && c.holds(it) }));
     const crossSum = r2(cs.reduce((s, c) => s + (c.on ? c.w : 0), 0));
-    return { w, cs, seqScore: w.score, crossScore: crossSum, score: r2(w.score + crossSum) };
+    const jointScore = r2(0.5 * w.score * crossSum);
+    return { w, cs, seqScore: w.score, crossScore: crossSum, jointScore, score: r2(w.score + crossSum + jointScore) };
   };
 
   const WAYS = {
@@ -212,13 +226,13 @@
       note: 'The model writes a 3-digit code naming an item. Notice the May 2026 Expressiveness Limits insight: A, B, and C must split trunk 3’s probability (0.50), while D keeps all of trunk 5 (0.375) to itself.' },
     seq: { reads: 'the history. It does not read the search', uses: ['h'], unit: 'product',
       score: (it, S) => weigh(it, S).score,
-      note: 'In Way 2 the person is one fixed vector. Here the candidate item reshapes the person: click D (scarf) and Blanket jumps to 72%; click B (cup) and Bowl + Plate take over. Compare with “Before DIN, 2017” to see the static average it replaced.' },
+      note: 'In Way 2 the person is one fixed vector. Here the candidate item reshapes the person: click D (scarf) and Blanket jumps to 61% (with Tea towel at 29%); click B (cup) and Bowl + Plate take 72%. Compare with “Before DIN, 2017” to see the static average it replaced.' },
     cross: { reads: 'three facts about them. It does not read the search', uses: ['f'], unit: 'sum',
       score: (it, S) => r2(crossed(it, S).reduce((s, c) => s + (c.on ? c.w : 0), 0)),
       note: 'Three hand-aligned crosses sit on the main loom. Toggle AutoInt (2018) to watch self-attention discover a fourth cross across feature columns without manual pairing.' },
     seqcross: { reads: 'both the history and the facts, in one model. It does not read the search', uses: ['h', 'f'], unit: 'unified',
       score: (it, S) => unified(it, S).score,
-      note: 'The late-2025 convergence (OneTrans, HyFormer, Kunlun): instead of running Way 7 and Way 8 as two separate modules, past clicks and static context enter one shared transformer stream. Toggle any click or any fact to watch both sides move one score.' },
+      note: 'The late-2025 convergence (OneTrans, HyFormer, Kunlun): instead of running Way 7 and Way 8 as two separate modules, past clicks and static context enter one shared transformer stream—adding a joint history × context interaction (0.5 × history × crosses) when both agree.' },
   };
 
   const DEFAULT = 'B';
@@ -239,8 +253,8 @@
     if (id === 'gen') return [chance(it.code, S).map(n).join(' × '), total];
     if (id === 'seq') return [added(weigh(it, S).times), total];
     if (id === 'cross') return [added(crossed(it, S).filter((c) => c.on).map((c) => c.w)), total];
-    if (id === 'list') { const s = shown(S).find((q) => q.it === it); return [added([it.came, ...s.above.map(() => -S.same).filter((x) => x !== 0)]), total]; }
-    if (id === 'seqcross') { const u = unified(it, S); return [`${n2(u.seqScore)} (history) + ${n2(u.crossScore)} (crosses)`, total]; }
+    if (id === 'list') { const s = shown(S).find((q) => q.it === it); return [added([it.came, ...s.pens.map((p) => -p).filter((x) => x !== 0)]), total]; }
+    if (id === 'seqcross') { const u = unified(it, S); return [`${n2(u.seqScore)} (history) + ${n2(u.crossScore)} (crosses) + ${n2(u.jointScore)} (shared)`, total]; }
     return null;
   };
 

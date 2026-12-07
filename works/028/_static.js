@@ -1,4 +1,4 @@
-// node works/097/_static.js : writes the lists that work without scripts into index.html, from
+// node works/028/_static.js : writes the lists that work without scripts into index.html, from
 // papers.js, diagrams.js and example.js: the eight lanes with their drawings and the worked example, the
 // join, and the themes of the last year. Run it after changing any of the three. Running it twice changes nothing.
 const fs = require('fs'), path = require('path');
@@ -19,7 +19,7 @@ const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const fact = (dt, dd) => dd ? `              <div><dt>${dt}</dt><dd>${esc(dd)}</dd></div>\n` : '';
 const ways = P.LANES.map((l, i) => {
   const ps = sorted(l.id);
-  return `      <article class="way" id="lane-${l.id}">
+  return `      <article class="way" id="way-${l.id}">
         <div class="about">
           <h3><span class="n">${i + 1}</span>${esc(l.name)}</h3>
           <p class="how">${esc(l.how)}</p>

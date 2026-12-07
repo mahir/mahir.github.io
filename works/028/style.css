@@ -1,4 +1,4 @@
-/* Sketch · Eight ways to rank
+/* No. 028 · Eight ways to rank
    An obsidian drafting stage for the live machine, warm archival paper for the reading and history,
    and one terracotta/amber orange. Orange always means the same thing: where two sides meet.
    In the scene it is where the person and the item meet; on the timeline it is where two lanes join. */
@@ -112,8 +112,8 @@ b { font-weight: 600; }
 
 .lede {
   display: grid; grid-template-columns: minmax(0, 1fr);
-  gap: 12px clamp(28px, 4vw, 72px); align-items: center;
-  padding: clamp(18px, 2.2vw, 30px) var(--margin) clamp(16px, 2vw, 24px);
+  gap: 10px clamp(24px, 3.6vw, 64px); align-items: center;
+  padding: clamp(14px, 1.8vw, 24px) var(--margin) clamp(12px, 1.6vw, 20px);
 }
 .lede h1 {
   font: 400 clamp(40px, 4.7vw, 68px)/0.98 var(--serif);
@@ -142,12 +142,12 @@ b { font-weight: 600; }
   min-width: 0;
 }
 .rail button {
-  position: relative;
+  position: relative; min-width: 0; overflow: hidden;
   display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
-  gap: 2px 7px; align-items: baseline; align-content: start;
-  padding: 11px 10px 11px; border: 0; border-right: 1px solid rgba(243, 240, 232, .06);
+  gap: 2px 6px; align-items: baseline; align-content: start;
+  padding: 9px 8px; border: 0; border-right: 1px solid rgba(243, 240, 232, .06);
   background: none; color: var(--s-soft);
-  font: 400 14.5px/1.18 var(--serif); text-align: left; cursor: pointer;
+  font: 400 13.5px/1.18 var(--serif); text-align: left; cursor: pointer;
   transition: background .2s var(--ease), color .2s var(--ease);
 }
 .rail button:last-child { border-right: 0; }
@@ -232,7 +232,7 @@ b { font-weight: 600; }
 .cmp-col.active .cmp-col-bg { fill: rgba(255, 123, 67, .07); }
 
 /* ---------- the floor (placed by scene.js) ---------- */
-.floor { position: relative; margin-top: 18px; }
+.floor { position: relative; margin-top: 14px; }
 .floor > * { position: absolute; left: 0; top: 0; margin: 0; }
 .wires { overflow: visible; pointer-events: none; }
 .w { fill: none; stroke: var(--s-line); stroke-width: 1.25; stroke-linecap: round; transition: opacity .25s, stroke .25s; }
@@ -248,7 +248,7 @@ b { font-weight: 600; }
   opacity: .85;
 }
 @keyframes pulseFlow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.wires.in .w:not(.pulse) { stroke-dasharray: 1; animation: draw .65s var(--ease) both; animation-delay: var(--d); }
+.wires.in .w:not(.pulse) { stroke-dasharray: 1; animation: draw .42s var(--ease) both; animation-delay: var(--d); }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(7px); } }
 
@@ -267,7 +267,8 @@ b { font-weight: 600; }
 .hd-m .meta-badge i { font-style: normal; color: var(--hot-soft); }
 .hd-m .how { max-width: 74ch; font-size: 14px; line-height: 1.42; color: var(--s-soft); text-wrap: pretty; }
 
-.gl { font-size: 11px; font-weight: 500; color: var(--s-mute); }
+.gl { font-size: 11px; font-weight: 500; color: var(--s-mute); transition: opacity .2s; }
+.gl.dim { opacity: .62; font-style: italic; }
 .alts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--s-soft); }
 .alts[hidden] { display: none; }
 .alts span { margin-right: 3px; color: var(--s-mute); }
@@ -377,6 +378,7 @@ b { font-weight: 600; }
 .nd.chip .k { flex: none; background: var(--s-ink); color: var(--stage); }
 .nd.chip.plain { justify-content: center; border-color: var(--s-line); font-size: 12px; color: var(--s-soft); }
 .nd.txt { font-size: 11px; line-height: 1.25; color: var(--s-soft); text-wrap: balance; }
+.nd.txt.pill { background: rgba(14, 18, 23, .9); border-radius: 4px; padding: 1px 6px; }
 .nd.txt.strong { font: 500 12.5px/1.2 var(--mono); color: var(--s-ink); }
 .nd.txt.tiny { font: 500 10.5px/1 var(--mono); color: var(--s-soft); }
 .nd.txt.tiny.strong { font-weight: 600; color: var(--hot-soft); }
@@ -566,8 +568,8 @@ h2 {
   border-radius: 20px; background: var(--paper-2);
 }
 .fn-seg button {
-  height: 30px; padding: 0 14px; border: 0; border-radius: 16px;
-  background: none; color: var(--soft); font-size: 13px; font-weight: 500; cursor: pointer;
+  min-height: 30px; padding: 5px 13px; border: 0; border-radius: 16px;
+  background: none; color: var(--soft); font-size: 13px; font-weight: 500; line-height: 1.25; cursor: pointer;
   transition: background .2s, color .2s;
 }
 .fn-seg button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
@@ -684,7 +686,7 @@ h2 {
 .key .d.live { background: var(--ink); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3.5px var(--join); }
 .key .ln { width: 22px; border-top: 1.5px dashed var(--soft); }
 
-.fig { position: relative; margin-top: 10px; }
+.fig { position: relative; margin-top: 10px; user-select: none; -webkit-user-select: none; }
 .scroll {
   overflow-x: auto; overflow-y: hidden;
   border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
@@ -914,7 +916,9 @@ footer a { color: var(--ink); }
   .lanes small, .lanes .j i { display: none; }
   .lights { grid-template-columns: minmax(0, 1fr); }
   .lights .what { grid-column: 1; }
-  .chips { flex-wrap: nowrap; margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin) 2px; overflow-x: auto; scrollbar-width: none; }
+  .fn-seg { max-width: 100%; }
+  .fn-seg button { font-size: 12px; padding: 6px 10px; }
+  .chips { flex-wrap: nowrap; margin: 0 calc(-1 * var(--margin)); padding: 0 calc(var(--margin) + 16px) 2px var(--margin); overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%); }
   .chips::-webkit-scrollbar { display: none; }
   .chips button { flex: none; min-height: 34px; }
   .era-pips { margin-left: 0; flex-wrap: wrap; }
@@ -937,3 +941,11 @@ footer a { color: var(--ink); }
   .mech.in .nd, .wires.in .w, .w.pulse { animation: none; }
   .w.pulse { display: none; }
 }
+
+/* Clean frameless capture mode (?bare) for og.jpg */
+html.bare .top, html.bare .lede, html.bare .rail-wrap, html.bare .cmp-panel, html.bare .ledger, html.bare main, html.bare footer { display: none; }
+html.bare, html.bare body, html.bare .dark { background: var(--stage); height: 100vh; overflow: hidden; border: 0; }
+html.bare .stage { padding: 10px 26px 0; }
+html.bare .floor { margin-top: 0; }
+html.bare .mech.in .nd, html.bare .wires.in .w { animation: none !important; }
+html.bare .w.pulse { display: none; }

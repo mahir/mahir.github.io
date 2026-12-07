@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank. One small drawing per lane: where the person (or the query) and the
+// No. 028 · Eight ways to rank. One small drawing per lane: where the person (or the query) and the
 // item meet. They are simplified drawings made for this page, not figures from the papers.
 // No DOM in it: draw(id) returns an SVG string, for _static.js to write into index.html.
 (function (root) {

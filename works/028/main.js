@@ -1,4 +1,4 @@
-// Sketch · Eight ways to rank. The 20-year timeline: one row per lane, one dot per paper,
+// No. 028 · Eight ways to rank. The 20-year timeline: one row per lane, one dot per paper,
 // an integrated era scrubber bar (with lane activation pips), company deployment tags,
 // and direct coupling back to the interactive scene for landmark papers.
 (function () {
@@ -106,10 +106,13 @@
 
     // Landmark paper labels
     labs = [];
+    const placedLabs = [];
     P.PAPERS.forEach((p, i) => {
       if (!p.label) return;
       const top = Math.min(...byRow[rowOf(i)].filter((k) => Math.abs(pos[k].x - pos[i].x) < 34).map((k) => pos[k].level));
-      labs.push([i, svgEl('text', { class: 'lab', x: pos[i].x, y: Y[p.in] + top * STEP - 10, 'text-anchor': 'middle' }, svg, P.short(p))]);
+      const lx = pos[i].x, ly = Y[p.in] + top * STEP - 10, lw = P.short(p).length * 6.2 + 8;
+      placedLabs.push({ x0: lx - lw / 2, x1: lx + lw / 2, y0: ly - 11, y1: ly + 2 });
+      labs.push([i, svgEl('text', { class: 'lab', x: lx, y: ly, 'text-anchor': 'middle' }, svg, P.short(p))]);
     });
 
     // Interactive dots (+ dashed orange halo for papers playable in the scene)
@@ -133,30 +136,50 @@
       dots[i] = { g, ...pos[i] };
     });
 
-    // Company deployment micro-tags rendered above dots with collision-aware placement
+    // Company deployment micro-tags rendered near dots with collision-aware placement
     coTags = [];
     const placedCo = [];
     P.PAPERS.forEach((p, i) => {
       if (!p.co) return;
-      const w = p.co.length * 6.4 + 10, h = 12;
+      const w = p.co.length * 6.8 + 12, h = 13;
+      const x = pos[i].x, y = pos[i].y;
       const cands = [
-        [pos[i].x + 9, pos[i].y + 3.2, 'start'],
-        [pos[i].x, pos[i].y - 11, 'middle'],
-        [pos[i].x, pos[i].y + 16, 'middle'],
-        [pos[i].x - 9, pos[i].y + 3.2, 'end'],
-        [pos[i].x - 8, pos[i].y - 11, 'end'],
-        [pos[i].x, pos[i].y - 22, 'middle'],
-        [pos[i].x, pos[i].y + 27, 'middle'],
+        [x, y - 12, 'middle'],
+        [x, y + 17, 'middle'],
+        [x + 10, y + 3.5, 'start'],
+        [x - 10, y + 3.5, 'end'],
+        [x + 8, y - 12, 'start'],
+        [x - 8, y - 12, 'end'],
+        [x + 8, y + 17, 'start'],
+        [x - 8, y + 17, 'end'],
+        [x, y - 24, 'middle'],
+        [x, y + 29, 'middle'],
+        [x + 16, y - 18, 'start'],
+        [x - 16, y - 18, 'end'],
+        [x + 16, y + 22, 'start'],
+        [x - 16, y + 22, 'end'],
+        [x, y - 34, 'middle'],
+        [x, y + 36, 'middle'],
+        [x - 14, y - 28, 'end'],
+        [x + 14, y - 28, 'start'],
+        [x - 14, y + 30, 'end'],
+        [x + 14, y + 30, 'start'],
       ];
-      let chosen = cands[1];
-      for (const cand of cands) {
+      let chosen = null;
+      const fits = (cand, checkLabs, checkDots) => {
         const [cx, cy, anc] = cand;
         const x0 = anc === 'start' ? cx : anc === 'end' ? cx - w : cx - w / 2;
+        if (x0 < PAD_L - 8 || x0 + w > W - 4 || cy - h < 18 || cy > AXIS - 4) return false;
         const box = { x0, x1: x0 + w, y0: cy - h, y1: cy + 2 };
-        const hitsLabel = placedCo.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
-        const hitsDot = pos.some((q, j) => j !== i && q && q.x > box.x0 - 6 && q.x < box.x1 + 6 && q.y > box.y0 - 5 && q.y < box.y1 + 5);
-        if (!hitsLabel && !hitsDot) { chosen = cand; break; }
-      }
+        const hitCo = placedCo.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
+        const hitDot = checkDots && pos.some((q, j) => j !== i && q && q.x > box.x0 - 6 && q.x < box.x1 + 6 && q.y > box.y0 - 5 && q.y < box.y1 + 5);
+        const hitLab = checkLabs && placedLabs.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
+        return !hitCo && !hitDot && !hitLab;
+      };
+      for (const cand of cands) { if (fits(cand, true, true)) { chosen = cand; break; } }
+      if (!chosen) for (const cand of cands) { if (fits(cand, false, true)) { chosen = cand; break; } }
+      if (!chosen) for (const cand of cands) { if (fits(cand, false, false)) { chosen = cand; break; } }
+      if (!chosen) chosen = cands[0];
       const [cx, cy, anc] = chosen;
       const x0 = anc === 'start' ? cx : anc === 'end' ? cx - w : cx - w / 2;
       placedCo.push({ x0, x1: x0 + w, y0: cy - h, y1: cy + 2 });
