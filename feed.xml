@@ -5,8 +5,17 @@
   <link href="https://mahiryavuz.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://mahiryavuz.com/" rel="alternate" type="text/html"/>
   <id>https://mahiryavuz.com/</id>
-  <updated>2026-12-02T12:00:00Z</updated>
+  <updated>2026-12-06T12:00:00Z</updated>
   <author><name>Mahir Yavuz</name><uri>https://mahiryavuz.com/</uri></author>
+  <entry>
+    <title>No. 027 · One gift, four memories</title>
+    <link href="https://mahiryavuz.com/works/027/" rel="alternate" type="text/html"/>
+    <link href="https://mahiryavuz.com/works/027/og.jpg" rel="enclosure" type="image/jpeg"/>
+    <id>https://mahiryavuz.com/works/027/</id>
+    <published>2026-12-06T12:00:00Z</published>
+    <updated>2026-12-06T12:00:00Z</updated>
+    <summary>Five thousand made-up listings arranged in six neighborhoods around a hollow middle of generic items. Browse in one neighborhood and buy one birthday gift on the opposite side, then compare four recommender memory designs—average pooling, next-action recency, multi-interest pockets and a fading short-term detour—over fourteen days, when you actually adopt a dog, and when you tell the shop it was a gift.</summary>
+  </entry>
   <entry>
     <title>No. 026 · Two tests, five graders</title>
     <link href="https://mahiryavuz.com/works/026/" rel="alternate" type="text/html"/>

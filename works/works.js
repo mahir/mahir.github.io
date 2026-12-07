@@ -114,6 +114,10 @@ window.Works = (() => {
       n: 26, title: 'Two tests, five graders', date: '2026-12-02', medium: 'A judged model test, canvas and HTML',
       about: 'Three versions of one help desk answer the same questions and a judge scores every answer; five graders, each weighing correct, complete and brief their own way, agree on direct questions and split on open ones. Move the weights and watch who wins.',
     },
+    {
+      n: 27, title: 'One gift, four memories', date: '2026-12-06', medium: 'Interactive WebGL and recommender simulation',
+      about: 'Five thousand made-up listings arranged in six neighborhoods around a hollow middle of generic items. Browse in one neighborhood and buy one birthday gift on the opposite side, then compare four recommender memory designs—average pooling, next-action recency, multi-interest pockets and a fading short-term detour—over fourteen days, when you actually adopt a dog, and when you tell the shop it was a gift.',
+    },
   ];
 
   const pad = (x, w) => String(x).padStart(w, '0');
