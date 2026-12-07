@@ -39,7 +39,7 @@ SPOKEN = ('he has spoken at events such as TEDx Istanbul and Vienna, Microsoft B
 GUEST_LECTURES = 'guest lectures at MIT, NYU and SVA'
 ROLE = 'Engineering and product leader. Teacher and advisor. Turning data into products since 1998.'
 BIO = (
-    'Head of Engineering at AirOps. Before that, Mahir was Head of Engineering for Search, Recommendations '
+    'Most recently Head of Engineering at AirOps. Before that, Mahir was Head of Engineering for Search, Recommendations '
     'and Ads at Etsy, co-founder and CTO of Topos, Director of Data Science at R/GA and Senior Researcher at '
     'Ars Electronica Futurelab in Linz, and his teams have taken on data problems for companies including '
     'Nike, SAP, Siemens, PwC, Google and Microsoft. He has taught since 2003, at schools including Columbia '
@@ -62,10 +62,10 @@ STACK_OVERFLOW_PODCAST = 'https://stackoverflow.blog/2025/07/29/that-custom-gift
 COLUMBIA = 'https://www.columbia.edu/'
 COLUMBIA_NEWS = 'https://www.engineering.columbia.edu/about/news/preparing-engineers-ai-driven-world'
 PRESS_TITLE = 'Talks and press'  # the page at /press/, which the short bio points to
-# The short version opens the homepage: what Mahir does now and did before, and the press about it, then teaching,
+# The short version opens the homepage: what Mahir has led and the press about it, then teaching,
 # lectures and talks. Its lists are examples, not every one. [words](url) becomes a link.
 SHORT_BIO = (
-    f'Head of Engineering at [AirOps]({AIROPS}). Before that, Mahir led engineering for Search, Recommendations and '
+    f'Most recently Head of Engineering at [AirOps]({AIROPS}). Before that, Mahir led engineering for Search, Recommendations and '
     f'Ads at [Etsy]({ETSY}), co-founded [Topos]({TOPOS}) as its CTO, directed data science at [R/GA]({RGA}) and was a '
     f'senior researcher at [Ars Electronica Futurelab]({FUTURELAB}) in Linz. His teams have taken on data problems for '
     'companies including Nike, SAP, Siemens, PwC, Google and Microsoft, and his work at Etsy has been featured in '
@@ -240,9 +240,9 @@ def org(name, link, kind='Organization'):
     return {'@type': kind, 'name': name, 'url': link}
 
 
-# What search engines and AI assistants are told about Mahir. Only what the bios above already say: where he works
-# now, where he teaches, and where he worked before (schema.org has no "former employer", so those go under alumniOf,
-# which takes any organization). His degrees are not here; add the schools to alumniOf as CollegeOrUniversity.
+# What search engines and AI assistants are told about Mahir. Only what the bios above already say: where he teaches,
+# and where he worked before (schema.org has no "former employer", so those go under alumniOf, which takes any
+# organization). His degrees are not here; add the schools to alumniOf as CollegeOrUniversity.
 PERSON = {
     '@type': 'Person',
     '@id': f'{SITE}/#person',
@@ -251,10 +251,11 @@ PERSON = {
     # the photo on the homepage; /profile.jpg is the older, smaller one that No. 001 and No. 002 are drawn from
     'image': f'{SITE}/portrait.jpg',
     'description': ROLE,
-    'jobTitle': 'Head of Engineering',
-    'worksFor': org('AirOps', AIROPS),
     'affiliation': org('Columbia University', COLUMBIA, 'CollegeOrUniversity'),
-    'alumniOf': [org('Etsy', ETSY), org('Topos', TOPOS), org('R/GA', RGA), org('Ars Electronica Futurelab', FUTURELAB)],
+    'alumniOf': [
+        org('AirOps', AIROPS), org('Etsy', ETSY), org('Topos', TOPOS), org('R/GA', RGA),
+        org('Ars Electronica Futurelab', FUTURELAB),
+    ],
     'knowsAbout': [
         'AI products', 'Search', 'Recommendation systems', 'Advertising platforms', 'Data science',
         'Machine learning', 'Product management', 'Data visualization', 'Media art',
@@ -538,7 +539,7 @@ def main():
     # llms.txt (llmstxt.org): the same facts as plain text for AI assistants
     lines = [
         '# Mahir Yavuz', '',
-        f'> {ROLE} Head of Engineering at AirOps. The homepage has his bio and his experiments, a new one some '
+        f'> {ROLE} Most recently Head of Engineering at AirOps. The homepage has his bio and his experiments, a new one some '
         'days, with the latest on view; every experiment has its own page.', '',
         BIO, '',
         'Assistants are welcome to read, quote and link these pages to answer questions about Mahir. They are not '
