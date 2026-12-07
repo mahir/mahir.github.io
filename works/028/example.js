@@ -25,13 +25,13 @@
 
   const ALTS = {
     trees: [
-      { id: 'synonym', label: '+ Synonym rule', how: 'A human engineer adds one rule: treat “navy” as “blue” and “cup” as “mug”. The navy cup jumps immediately — until the next unwritten word arrives.' },
+      { id: 'synonym', label: '+ Synonym rule', how: 'Someone adds one rule: treat “navy” as “blue” and “cup” as “mug”. The navy cup jumps right away, until the next synonym nobody wrote down.' },
     ],
     dot: [
       { id: 'colbert', label: 'ColBERT, 2020', paper: 'ColBERT', how: 'Each word keeps its own numbers. For each word of the search the best match in the title is kept, and the bests are added up.' },
     ],
     graph: [
-      { id: 'lightgcn', label: 'LightGCN, 2020', paper: 'LightGCN', how: 'Instead of counting raw paths, each neighbor’s vote is divided by how busy that neighbor is — preventing high-click hubs from drowning out sharper tastes.' },
+      { id: 'lightgcn', label: 'LightGCN, 2020', paper: 'LightGCN', how: 'Instead of counting raw paths, each neighbor’s vote is divided by how many items they clicked, so one busy shopper does not outweigh quieter ones.' },
     ],
     list: [
       { id: 'seq2slate', label: 'Seq2Slate, 2018', paper: 'Seq2Slate', how: 'Builds the list one slot at a time: repeating the immediately previous slot’s kind carries a heavier penalty (1.5×), while separating duplicates with another kind eases it (0.5×).' },
@@ -214,25 +214,25 @@
       score: (it, S) => (S.alt && S.alt.graph === 'lightgcn')
         ? r2(paths(it, S).reduce((s, o) => s + o.norm, 0))
         : paths(it, S).reduce((s, o) => s + o.via.length, 0),
-      note: 'Nobody near this person clicked the oak serving board, so it stays a cold-start island with 0 paths. Toggle LightGCN to see degree-normalized neighbor averaging instead of raw path counts.' },
+      note: 'Nobody near this person clicked the oak serving board, so it stays at 0 paths (a cold-start item). Toggle LightGCN to see degree-normalized neighbor averaging instead of raw path counts.' },
     read: { reads: 'the search', uses: ['q'], unit: 'sum of the grid',
       score: (it, S) => r2(grid(it, S).flat().reduce((s, x) => s + x, 0)),
-      note: 'Because one model reads both sides together, “navy” counts for “blue”, “cup” for “mug”, and “scarf” actively pushes against “mug” (−0.4). Hover any cell or word to trace its pull.' },
+      note: 'Because one model reads both sides together, “navy” counts for “blue”, “cup” for “mug”, and “scarf” pushes against “mug” (−0.4). Hover any cell or word to trace its pull.' },
     list: { reads: 'nothing directly. It reads the five items together, with the scores an earlier stage gave them', uses: [], unit: 'after the rule',
       score: (it, S) => shown(S).find((s) => s.it === it).worth,
       note: 'Here the five items are a row of suggestions. Drag the diversity slider to watch same-kind items repel each other; toggle Seq2Slate to trace how a decoder picks the list slot by slot.' },
     gen: { reads: 'the history, as the codes of the things clicked. It does not read the search', uses: ['h'], unit: 'chance', fine: 1,
       score: (it, S) => r3(chance(it.code, S).reduce((s, x) => s * x, 1)),
-      note: 'The model writes a 3-digit code naming an item. Notice the May 2026 Expressiveness Limits insight: A, B, and C must split trunk 3’s probability (0.50), while D keeps all of trunk 5 (0.375) to itself.' },
+      note: 'The model writes a 3-digit code naming an item. As Expressiveness Limits (May 2026) points out, A, B, and C must split trunk 3’s 0.50 share, while D keeps all of trunk 5’s 0.375 to itself.' },
     seq: { reads: 'the history. It does not read the search', uses: ['h'], unit: 'product',
       score: (it, S) => weigh(it, S).score,
       note: 'In Way 2 the person is one fixed vector. Here the candidate item reshapes the person: click D (scarf) and Blanket jumps to 61% (with Tea towel at 29%); click B (cup) and Bowl + Plate take 72%. Compare with “Before DIN, 2017” to see the static average it replaced.' },
     cross: { reads: 'three facts about them. It does not read the search', uses: ['f'], unit: 'sum',
       score: (it, S) => r2(crossed(it, S).reduce((s, c) => s + (c.on ? c.w : 0), 0)),
-      note: 'Three hand-aligned crosses sit on the main loom. Toggle AutoInt (2018) to watch self-attention discover a fourth cross across feature columns without manual pairing.' },
+      note: 'Three pairs of features are crossed here. Toggle AutoInt (2018) to let attention pick a fourth cross across columns without pairing them by hand.' },
     seqcross: { reads: 'both the history and the facts, in one model. It does not read the search', uses: ['h', 'f'], unit: 'unified',
       score: (it, S) => unified(it, S).score,
-      note: 'The late-2025 convergence (OneTrans, HyFormer, Kunlun): instead of running Way 7 and Way 8 as two separate modules, past clicks and static context enter one shared transformer stream—adding a joint history × context interaction (0.5 × history × crosses) when both agree.' },
+      note: 'In OneTrans, HyFormer and Kunlun, past clicks and facts go into one transformer instead of two separate modules. Here that adds a shared term (0.5 × history × crosses) when both agree.' },
   };
 
   const DEFAULT = 'B';

@@ -29,7 +29,7 @@
         id: 'scarf',
         label: 'Why did a scarf win?',
         run() { Sc.set('gen', { fresh: true, pick: 'D', alt: 'limits' }); },
-        text: 'Ways 3, 6, 7, 8 and 7 + 8 never read the search — and in Way 6, A, B, and C split branch 3’s probability (0.50) while D keeps all of branch 5 (0.375).',
+        text: 'Ways 3, 6, 7, 8 and 7 + 8 never read the search. In Way 6, A, B, and C split branch 3’s probability (0.50) while D keeps all of branch 5 (0.375).',
         actions: [
           { label: 'Inspect B on branch 3', fn: () => Sc.set('gen', { pick: 'B', alt: 'limits' }) },
           { label: 'See Way 7 (Sequence) →', fn: () => Sc.set('seq', { pick: 'D', alt: null }) },
@@ -175,7 +175,7 @@
       const picked = E.item(pick);
       cmpPanel.innerHTML = `
         <div class="cmp-head">
-          <h3>Same person, all ways (8 + join) — tracing <span style="color:var(--hot)">${picked.k} · ${picked.name}</span></h3>
+          <h3>Same person, all ways (8 + join), tracing <span style="color:var(--hot)">${picked.k} · ${picked.name}</span></h3>
           <p>Click any line to trace another item, click any column to open that way, or change the person on the left to bend every order at once.</p>
         </div>
         <div class="cmp-svg-wrap">
@@ -226,7 +226,7 @@
       lat: '~20 ms · pair-by-pair',
       pct: 32,
       title: '3. Search Re-ranking',
-      desc: 'Too expensive for millions of items, so it runs only on the top survivors — reading query and item together word by word.',
+      desc: 'Too slow for millions of items, so it runs only on the top few dozen, reading the search and the item together word by word.',
       ways: [['read', '4 · Read together']],
       papers: 'DRMM, BERT re-ranking, monoT5, RankGPT',
     },
@@ -244,11 +244,11 @@
   const UNIFIED = [
     {
       scale: '10,000,000 → 20',
-      lat: '1 unified backbone · scaling laws',
+      lat: '1 model · scaling laws',
       pct: 100,
       fused: true,
       title: 'Unified Retrieval + Ranking',
-      desc: 'Two convergences happen at once: generative models (OneRec, OneSearch, OneRanker) replace retrieve-then-rank by writing semantic IDs directly, while unified rankers (OneTrans, HyFormer, Kunlun, MixFormer) merge sequence history and feature crosses into a single scalable transformer.',
+      desc: 'Two splits collapse at once. Generative models (OneRec, OneSearch, OneRanker) replace retrieve-then-rank by writing item codes directly, and unified rankers (OneTrans, HyFormer, Kunlun, MixFormer) put history and feature crosses into one transformer.',
       ways: [['gen', '6 · Generation'], ['seqcross', '7 + 8 · OneTrans Join']],
       papers: 'OneRec (Feb 2025), OneSearch (Sep 2025), OneTrans (Oct 2025), Kunlun & MixFormer (Feb 2026), OneRanker (Mar 2026), LazUnirec (Nov 2026)',
     },
@@ -258,7 +258,7 @@
       pct: 28,
       fused: true,
       title: 'Generative Final List',
-      desc: 'Even the final stage — long written with small models and hand-tuned business rules — gives way to large decoders that reason over item codes and write the final slate item by item.',
+      desc: 'Even the final stage, long built with small models and hand-made rules, starts moving to large decoders that write the final list item by item from item codes.',
       ways: [['list', '5 · Whole list']],
       papers: 'Generative Reasoning Re-ranker (Feb 2026), OneTrans-GSR (Nov 2026)',
     },

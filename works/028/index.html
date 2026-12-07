@@ -315,7 +315,7 @@
   <h1>Eight ways to rank</h1>
   <div class="ask">
     <p class="dek">Someone types two words. A moment later, five things appear. Why these five, in this order?</p>
-    <p class="setup">A model puts them in order by bringing two sides together: the person, and each item it could show. Below are eight ways of doing it — plus the 2025 join where two lanes become one. Some read a search; others read only clicks or facts, as a feed does. Watch where the two sides meet.</p>
+    <p class="setup">A model puts them in order by bringing two sides together: the person, and each item it could show. Below are eight ways of doing it, plus the 2025 join where two lanes become one. Some read a search; others read only clicks or facts, as a feed does. Watch where the two sides meet.</p>
   </div>
 </section>
 
@@ -332,7 +332,7 @@
 
   <section class="funnel-sec" id="h-funnel-sec" aria-labelledby="h-funnel">
     <h2 id="h-funnel">How a working system stacks them</h2>
-    <p class="body">No single way can score ten million items in fifty milliseconds. For twenty years, production search and recommendation systems chained several of the eight ways into a narrowing funnel — cheap, pre-computed ways at the top, slower pair-by-pair ways at the bottom. From 2025, new papers start collapsing those stages into one or two large models.</p>
+    <p class="body">No single way can score ten million items in fifty milliseconds. For twenty years, production search and recommendation systems chained several of the eight ways into a narrowing funnel: cheap, pre-computed ways at the top, slower pair-by-pair ways at the bottom. From 2025, new papers start collapsing those stages into one or two large models.</p>
     <div class="funnel" id="funnel">
       <noscript><p class="note">Interactive funnel view requires scripts. A typical system runs retrieval (Way 2 or 3) over millions of items to pick ~500 candidates, ranks them with sequence and feature-cross models (Ways 7, 8, or 1) to pick ~50, re-ranks search relevance (Way 4), and arranges the final list (Way 5). Recent 2025–2026 systems such as OneRec, OneTrans, and OneRanker merge adjacent stages.</p></noscript>
     </div>
@@ -499,7 +499,7 @@
       <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">5</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:60%"></i></span><span class="sc">3</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:40%"></i></span><span class="sc">2</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:20%"></i></span><span class="sc">1</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:0%"></i></span><span class="sc">0</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <p class="sum"><b>2</b> paths of three steps reach it</p><p class="cap">A path runs from the person to something they clicked, to another person who clicked it, to an item that person clicked.</p>
-      <p class="aside">Nobody near this person clicked the oak serving board, so it stays a cold-start island with 0 paths. Toggle LightGCN to see degree-normalized neighbor averaging instead of raw path counts.</p>
+      <p class="aside">Nobody near this person clicked the oak serving board, so it stays at 0 paths (a cold-start item). Toggle LightGCN to see degree-normalized neighbor averaging instead of raw path counts.</p>
     </div>
       </article>
       <article class="way" id="way-read">
@@ -533,7 +533,7 @@
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <table class="pairs"><thead><tr><td></td><th scope="col">navy</th><th scope="col">stoneware</th><th scope="col">cup</th></tr></thead><tbody><tr><th scope="row">blue</th><td style="--a:0.80">0.8</td><td style="--a:0.00">0</td><td style="--a:0.00">0</td></tr><tr><th scope="row">mug</th><td style="--a:0.00">0</td><td style="--a:0.40">0.4</td><td style="--a:0.80">0.8</td></tr></tbody></table>
       <p class="cap">Down the side, the words of the search. Across the top, the words of the title. Each square is how much one word counts for the other, or against it.</p><p class="sum">0.8 + 0.4 + 0.8 = <b>2.00</b></p>
-      <p class="aside">Because one model reads both sides together, “navy” counts for “blue”, “cup” for “mug”, and “scarf” actively pushes against “mug” (−0.4). Hover any cell or word to trace its pull.</p>
+      <p class="aside">Because one model reads both sides together, “navy” counts for “blue”, “cup” for “mug”, and “scarf” pushes against “mug” (−0.4). Hover any cell or word to trace its pull.</p>
     </div>
       </article>
       <article class="way" id="way-list">
@@ -621,7 +621,7 @@
       <ol class="order"><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.375</span></div></li><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:64%"></i></span><span class="sc">0.24</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:43%"></i></span><span class="sc">0.16</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:33%"></i></span><span class="sc">0.125</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:27%"></i></span><span class="sc">0.1</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <p class="cap">Each item has a code of three numbers: this one is 3, 1, 7. Items that are alike share the start. The model writes one number at a time, and the chances of the three steps are multiplied.</p><p class="sum">0.5 × 0.8 × 0.4 = <b>0.16</b></p>
-      <p class="aside">The model writes a 3-digit code naming an item. Notice the May 2026 Expressiveness Limits insight: A, B, and C must split trunk 3’s probability (0.50), while D keeps all of trunk 5 (0.375) to itself.</p>
+      <p class="aside">The model writes a 3-digit code naming an item. As Expressiveness Limits (May 2026) points out, A, B, and C must split trunk 3’s 0.50 share, while D keeps all of trunk 5’s 0.375 to itself.</p>
     </div>
       </article>
       <article class="way" id="way-seq">
@@ -702,7 +702,7 @@
       <ol class="order"><li><div class="it"><i class="k">A</i><span class="nm">Blue ceramic mug</span><span class="bar"><i style="width:100%"></i></span><span class="sc">0.95</span></div></li><li><div class="it"><i class="k">C</i><span class="nm">Speckled mug</span><span class="bar"><i style="width:84%"></i></span><span class="sc">0.80</span></div></li><li><div class="it"><i class="k">E</i><span class="nm">Oak serving board</span><span class="bar"><i style="width:68%"></i></span><span class="sc">0.65</span></div></li><li><div class="it on"><i class="k">B</i><span class="nm">Navy stoneware cup</span><span class="bar"><i style="width:53%"></i></span><span class="sc">0.50</span></div></li><li><div class="it"><i class="k">D</i><span class="nm">Blue wool scarf</span><span class="bar"><i style="width:47%"></i></span><span class="sc">0.45</span></div></li></ol>
       <p class="for">Worked out for <i class="k">B</i> <b>Navy stoneware cup</b></p>
       <ul class="xs"><li class="on"><span>Often buys tableware</span><i>×</i><span>Kind: tableware</span><b>+0.5</b></li><li><span>Lives in the US</span><i>×</i><span>Ships from the UK</span><b>0</b></li><li><span>Usually spends under $30</span><i>×</i><span>Price: $34</span><b>0</b></li></ul><p class="sum">0.5 = <b>0.50</b></p>
-      <p class="aside">Three hand-aligned crosses sit on the main loom. Toggle AutoInt (2018) to watch self-attention discover a fourth cross across feature columns without manual pairing.</p>
+      <p class="aside">Three pairs of features are crossed here. Toggle AutoInt (2018) to let attention pick a fourth cross across columns without pairing them by hand.</p>
     </div>
       </article>
 <!-- ways:end -->

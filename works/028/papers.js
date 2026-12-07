@@ -80,10 +80,10 @@
   const JOINS = [
     { id: 'seqcross', of: ['seq', 'cross'], name: 'Sequence and crosses in one model', tag: 'unified ranking',
       meetTag: '2025 join · 7 + 8', budget: '1 shared transformer',
-      lead: 'From late 2025, two separate ranking modules — history attention and feature crossing — merge into one transformer token stream.',
+      lead: 'From late 2025, two separate ranking modules (history and feature crosses) merge into one transformer.',
       how: 'One model reads the history and crosses the features, where there used to be two modules.',
-      good: 'History actions and static context features share one backbone, so scaling compute improves both together.',
-      stops: 'Merging them naively can dilute the sequence signal (TokenFormer, Apr 2026); the token layout has to be designed carefully.',
+      good: 'History and facts share one set of weights, so making the model larger helps both together.',
+      stops: 'Merging them naively can hurt the sequence part (TokenFormer, Apr 2026), so the token layout has to be chosen carefully.',
       then: 'Kunlun (Feb 2026) and MixFormer (Feb 2026) show predictable scaling laws once both share parameters.',
       use: 'unified ranking stage (late 2025 onward)' },
   ];
