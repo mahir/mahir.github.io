@@ -39,7 +39,7 @@ SPOKEN = ('he has spoken at events such as TEDx Istanbul and Vienna, Microsoft B
 GUEST_LECTURES = 'guest lectures at MIT, NYU and SVA'
 ROLE = 'Engineering and product leader. Teacher and advisor. Turning data into products since 1998.'
 BIO = (
-    'Vice President at Wayfair. Before that, Mahir was Head of Engineering at AirOps, Head of Engineering for Search, '
+    'Vice President, Head of Science for Customer Technology at Wayfair. Before that, Mahir was Head of Engineering at AirOps, Head of Engineering for Search, '
     'Recommendations and Ads at Etsy, co-founder and CTO of Topos, Director of Data Science at R/GA and Senior Researcher at '
     'Ars Electronica Futurelab in Linz, and his teams have taken on data problems for companies including '
     'Nike, SAP, Siemens, PwC, Google and Microsoft. He has taught since 2003, at schools including Columbia '
@@ -66,7 +66,7 @@ PRESS_TITLE = 'Talks and press'  # the page at /press/, which the short bio poin
 # The short version opens the homepage: what Mahir does now and did before, and the press about it, then teaching,
 # lectures and talks. Its lists are examples, not every one. [words](url) becomes a link.
 SHORT_BIO = (
-    f'Vice President at [Wayfair]({WAYFAIR}). Before that, Mahir was Head of Engineering at [AirOps]({AIROPS}), led '
+    f'Vice President, Head of Science for Customer Technology at [Wayfair]({WAYFAIR}). Before that, Mahir was Head of Engineering at [AirOps]({AIROPS}), led '
     f'engineering for Search, Recommendations and Ads at [Etsy]({ETSY}), co-founded [Topos]({TOPOS}) as its CTO, directed data science at [R/GA]({RGA}) and was a '
     f'senior researcher at [Ars Electronica Futurelab]({FUTURELAB}) in Linz. His teams have taken on data problems for '
     'companies including Nike, SAP, Siemens, PwC, Google and Microsoft, and his work at Etsy has been featured in '
@@ -252,7 +252,7 @@ PERSON = {
     # the photo on the homepage; /profile.jpg is the older, smaller one that No. 001 and No. 002 are drawn from
     'image': f'{SITE}/portrait.jpg',
     'description': ROLE,
-    'jobTitle': 'Vice President',
+    'jobTitle': 'Vice President, Head of Science for Customer Technology',
     'worksFor': org('Wayfair', WAYFAIR),
     'affiliation': org('Columbia University', COLUMBIA, 'CollegeOrUniversity'),
     'alumniOf': [
@@ -542,7 +542,7 @@ def main():
     # llms.txt (llmstxt.org): the same facts as plain text for AI assistants
     lines = [
         '# Mahir Yavuz', '',
-        f'> {ROLE} Vice President at Wayfair. The homepage has his bio and his experiments, a new one some '
+        f'> {ROLE} Vice President, Head of Science for Customer Technology at Wayfair. The homepage has his bio and his experiments, a new one some '
         'days, with the latest on view; every experiment has its own page.', '',
         BIO, '',
         'Assistants are welcome to read, quote and link these pages to answer questions about Mahir. They are not '
