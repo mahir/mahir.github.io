@@ -59,6 +59,26 @@ test('ignoring a tag, or one of its words, widens or narrows the pile', async ()
   const [whole, noColor, noTeal] = [await n([]), await n(['0']), await n(['0:teal'])];
   assert.ok(noColor > whole && noTeal < whole);
 });
+test('every way of editing without typing leaves a search the page can read', async () => {
+  const [U, S, E] = await all, D = await at('edit.js'), shop = U.open(S.rows, S.shops);
+  const fine = (q) => { const R = U.read(q); assert.ok(!R.tags.some((t) => t.kind === 'unknown'), q); U.find(R, shop); return R; };
+  for (const { q } of E.EXAMPLES) {
+    const R = U.read(q);
+    for (const t of R.tags) {
+      const s = D.swaps(t, R), d = D.dial(t, R);
+      if (s) for (const w of s.set) { const next = fine(D.swap(q, t, R, w)); assert.equal(next.tags.length, R.tags.length, `${q} / ${w}`); }
+      if (d) for (const v of [5, d.max]) { const next = fine(D.turn(q, R, d.at, v)); assert.equal(D.dial(next.tags[t.id], next).v, v); }
+      assert.ok(fine(D.without(q, t, R)).tags.length < R.tags.length, `${q} without ${t.words}`);
+    }
+    for (const bit of D.additions(R)) assert.ok(fine(D.append(q, bit)).tags.length > R.tags.length, q + bit);
+  }
+  assert.ok(D.additions(U.read('')).length > 2);
+});
+test('a word still being typed is not judged yet', async () => {
+  const [U] = await all;
+  assert.equal(U.read('blue mug und', { typing: true }).tags.length, 2);
+  assert.equal(U.read('strpd', { typing: true }).fixes.length, 0);
+});
 test('odd input does not break it', async () => {
   for (const q of ['', '   ', '$', ',,,', 'not', 'or', 'under', '$20', 'and and and', 'drone with camera', '💐', 'no no no mug', 'mug mug mug mug mug mug', '<b>mug</b>', 'constructor __proto__ toString', 'to go with', 'loves', 'hates', 'two', 'not not blue', 'vase for', 'a'.repeat(200)]) { const { U, shop } = await go(q); U.literal(q, shop); }
 });

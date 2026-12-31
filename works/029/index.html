@@ -316,25 +316,30 @@
 <main>
   <section class="lede">
     <h1>A shopping search, taken apart</h1>
-    <p>A shop cannot search for a sentence. First it has to work out what the thing is, what must hold, what is only a wish, and what to leave out. Pick a search, or write your own over it.</p>
+    <p>A shop cannot search for a sentence. First it has to work out what the thing is, what must hold, what is only a wish, and what to leave out. Change any word and watch what fits change with it.</p>
   </section>
 
   <ol class="rungs live" id="rungs" aria-label="Eight searches, from two words to all of it at once"></ol>
 
   <section class="bench live" id="bench" aria-label="The search and how it is read">
     <svg class="strings" id="strings" aria-hidden="true"></svg>
+    <div class="shelf">
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="wall" id="wall" aria-label="What fits right now"></ul>
+    </div>
     <div class="field">
       <div class="mirror" id="mirror" aria-hidden="true"></div>
       <textarea id="q" rows="1" maxlength="200" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Your search" placeholder="Type a search"></textarea>
+      <button type="button" class="clear" id="clear" hidden>Clear</button>
     </div>
+    <div class="adds" id="adds" role="group" aria-label="Add to the search"></div>
     <ul class="tags" id="tags" aria-label="What each part of the search means"></ul>
   </section>
 
-  <section class="sec understood live" aria-labelledby="found-h">
+  <section class="sec understood live" id="understood" aria-labelledby="found-h">
     <h2 id="found-h">What it looks for</h2>
     <p id="found-say" aria-live="polite"></p>
     <div class="found" id="found"></div>
-    <div class="set" id="set"></div>
   </section>
 
   <section class="sec bywords live" aria-labelledby="literal-h">

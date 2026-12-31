@@ -48,7 +48,7 @@ function respell(w) {
   return best && !tied ? best : null;
 }
 
-function tokenize(text) {
+function tokenize(text, typing) {
   const out = [];
   for (const m of text.matchAll(/\$?\d+(?:\.\d{1,2})?|\p{L}+(?:['’-]\p{L}+)*|[,;.!?&+\u2013\u2014-]/gu)) {
     const raw = m[0], low = raw.toLowerCase().replace(/’/g, "'");
@@ -57,6 +57,11 @@ function tokenize(text) {
     else if (/\d/.test(raw)) { t.num = parseFloat(raw.replace('$', '')); t.cash = raw[0] === '$'; }
     else { const fix = respell(low); if (fix) { t.w = fix; t.fixed = fix; } t.s = singular(t.w); if (L.NUMBERS[t.w]) t.num = L.NUMBERS[t.w]; }
     out.push(t);
+  }
+  const last = out[out.length - 1];
+  if (typing && last && last.end === text.length && last.s) {
+    if (last.fixed) { last.w = last.raw.toLowerCase(); last.s = singular(last.w); delete last.fixed; }
+    last.half = !known(last.w);
   }
   return out;
 }
@@ -135,7 +140,7 @@ function spot(T) {
     if (T[i].w === 'and' || T[i].w === 'plus') { out.push({ k: 'and', at: i, n: 1 }); i++; continue; }
     if (T[i].w === 'or' || T[i].w === 'nor') { out.push({ k: 'or', at: i, n: 1 }); i++; continue; }
     if (T[i].w === 'but') { out.push({ k: 'but', at: i, n: 1 }); i++; continue; }
-    out.push({ k: vocabulary.has(T[i].w) || vocabulary.has(T[i].s) ? 'filler' : 'unknown', at: i, n: 1, word: T[i].w, too: T[i].w === 'too', article: /^(a|an|the|one|some)$/.test(T[i].w) });
+    out.push({ k: T[i].half || vocabulary.has(T[i].w) || vocabulary.has(T[i].s) ? 'filler' : 'unknown', at: i, n: 1, word: T[i].w, too: T[i].w === 'too', article: /^(a|an|the|one|some)$/.test(T[i].w) });
     i++;
   }
   return out;
@@ -147,19 +152,22 @@ export const optionName = (o) => (o.axis === 'craft' ? CRAFTS[+o.id.slice(1)].pl
 
 const LOOK = new Set(['color', 'surface', 'mood', 'thing', 'interest', 'size']);
 
-export function read(text) {
-  const T = tokenize(text), S = spot(T);
+// typing: the last word may be half written, so it is neither corrected nor reported as unknown yet
+export function read(text, { typing = false } = {}) {
+  const T = tokenize(text, typing), S = spot(T);
   const tags = [], wanted = [];           // wanted: the things to look for, each a part (or an "or" of things)
   let neg = null, ctx = null, love = null; // what the words being read hang from
   let lead = [];                          // describing words waiting for the thing they describe
   let count = null, lastPart = -1, orNext = false, joint = false;
+  let now = null; // the word being read, so a tag knows which of its words can be swapped
   const cover = (s, from) => [from ? from.at : s.at, s.at + s.n - 1];
   const say = (a, b) => T.slice(a, b + 1).map((t) => t.w).join(' ').replace(/ ([,.])/g, '$1');
-  const add = (t) => { t.id = tags.length; t.words = say(t.span[0], t.span[1]); t.part = t.part ?? null; tags.push(t); return t; };
+  const add = (t) => { t.id = tags.length; t.words = say(t.span[0], t.span[1]); t.part = t.part ?? null; t.val = [now.at, now.at + now.n - 1]; t.from = now.k; tags.push(t); return t; };
   const next = (i) => { let j = i + 1; while (S[j] && (S[j].k === 'filler' || S[j].k === 'love')) j++; return S[j]; };
   const place = (t) => { if (lastPart < 0 || t.lead) lead.push(t); else t.part = lastPart; };
 
   S.forEach((s, i) => {
+    now = s;
     const prev = S[i - 1];
     // a "not" holds for the words after it, and across "or" and "and" while they stay the same kind of word
     if (neg && neg.used) {
@@ -252,7 +260,7 @@ export function read(text) {
       // "blue or green": one wish with two ways to meet it
       if (last && last.look === s.k && prev && prev.k === 'or' && !last.against) {
         for (const o of pick(s.value)) { const had = last.opts.find((x) => x.id === o.id); if (had) had.w = Math.max(had.w, o.w); else last.opts.push(o); }
-        last.span[1] = s.at + s.n - 1; last.words = say(...last.span); return;
+        last.span[1] = s.at + s.n - 1; last.val = [...last.span]; last.words = say(...last.span); return;
       }
       const t = s.k === 'size' ? { kind: 'size', size: s.value, span: cover(s), opts: [] } : { kind: s.k === 'mood' ? 'wish' : 'look', soft: s.k === 'mood', span: cover(s), opts: pick(s.value) };
       t.look = s.k; t.lead = ahead(); add(t); place(t);
@@ -407,13 +415,23 @@ export function find(R, shop, off = new Set(), n = 5) {
       gone.push(next.t.id); kept = kept.filter((m) => m !== next);
     }
     const steps = []; let run = shop.items;
-    for (const m of kept) { run = run.filter(m.ok); steps.push({ tag: m.t.id, left: run.length }); }
+    for (const m of kept) {
+      const stay = [], out = [];
+      for (const l of run) (m.ok(l) ? stay : out).push(l);
+      run = stay; steps.push({ tag: m.t.id, left: stay.length, out });
+    }
     const score = scorer(mine.filter((t) => !gone.includes(t.id)), off);
     const scored = new Map(pile.map((l) => [l.id, score(l)]));
     const sorted = [...pile].sort((a, b) => scored.get(b.id) - scored.get(a.id) || a.id - b.id);
     return { part, steps, gone, pile: sorted, scored, top: varied(sorted, n, !part.crafts.length) };
   });
   return { parts, set: parts.length > 1 ? together(R, parts, off) : null };
+}
+
+// How many listings one search leaves, without putting them in order.
+export function fits(R, shop, off = new Set()) {
+  const { must } = tests(R, R.parts[0], shop, off);
+  return shop.items.reduce((n, l) => n + must.every((m) => m.ok(l)), 0);
 }
 
 // Several things, one budget: the best-scoring set whose total fits.

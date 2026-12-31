@@ -36,7 +36,7 @@ export const COLOR_WORDS = {
 
 // ---- surfaces
 export const SURFACE_WORDS = {
-  plain: { plain: 1 }, solid: { plain: 1 }, unpatterned: { plain: 1 }, striped: { striped: 1 }, stripe: { striped: 1 }, stripy: { striped: 1 },
+  plain: { plain: 1 }, solid: { plain: 1 }, unpatterned: { plain: 1 }, striped: { striped: 1 }, stripe: { striped: 1 }, stripy: { striped: 1 }, strip: { striped: 1 },
   speckled: { speckled: 1 }, speckle: { speckled: 1 }, spotted: { speckled: 0.9 }, dotted: { speckled: 0.8 }, checked: { checked: 1 }, checkered: { checked: 1 }, check: { checked: 1 }, plaid: { checked: 0.8 }, gingham: { checked: 1 },
   botanical: { botanical: 1 }, floral: { botanical: 1 }, flower: { botanical: 1 }, leafy: { botanical: 1 }, leaf: { botanical: 1 }, geometric: { geometric: 1 }, abstract: { geometric: 0.8 },
   patterned: { striped: 0.8, speckled: 0.8, checked: 1, botanical: 1, geometric: 1 }, pattern: { striped: 0.8, speckled: 0.8, checked: 1, botanical: 1, geometric: 1 },
