@@ -5,8 +5,17 @@
   <link href="https://mahiryavuz.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://mahiryavuz.com/" rel="alternate" type="text/html"/>
   <id>https://mahiryavuz.com/</id>
-  <updated>2026-12-07T12:00:00Z</updated>
+  <updated>2026-12-31T12:00:00Z</updated>
   <author><name>Mahir Yavuz</name><uri>https://mahiryavuz.com/</uri></author>
+  <entry>
+    <title>No. 029 · A shopping search, taken apart</title>
+    <link href="https://mahiryavuz.com/works/029/" rel="alternate" type="text/html"/>
+    <link href="https://mahiryavuz.com/works/029/og.jpg" rel="enclosure" type="image/jpeg"/>
+    <id>https://mahiryavuz.com/works/029/</id>
+    <published>2026-12-31T12:00:00Z</published>
+    <updated>2026-12-31T12:00:00Z</updated>
+    <summary>Type a shopping search and it comes apart: each phrase is tied by a string to a tag that says how the shop reads it, as a thing, a limit, a wish or something to leave out. Eight searches run from “blue mug” to three matching things on one budget, each set beside what plain word matching finds in the same imaginary shop.</summary>
+  </entry>
   <entry>
     <title>No. 028 · Eight ways to rank</title>
     <link href="https://mahiryavuz.com/works/028/" rel="alternate" type="text/html"/>

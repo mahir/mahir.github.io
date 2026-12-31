@@ -122,6 +122,10 @@ window.Works = (() => {
       n: 28, title: 'Eight ways to rank', date: '2026-12-07', medium: 'Interactive diagrams, live arithmetic and a 20-year paper timeline',
       about: 'Someone types two words and five items appear. Eight ways a ranking model puts them in order, plus the 2025 models that merge two of those ways into one, worked out on a small shop with 88 papers from 2005 to 2026.',
     },
+    {
+      n: 29, title: 'A shopping search, taken apart', date: '2026-12-31', medium: 'Interactive type and a live query parser',
+      about: 'Type a shopping search and it comes apart: each phrase is tied by a string to a tag that says how the shop reads it, as a thing, a limit, a wish or something to leave out. Eight searches run from “blue mug” to three matching things on one budget, each set beside what plain word matching finds in the same imaginary shop.',
+    },
   ];
 
   const pad = (x, w) => String(x).padStart(w, '0');
